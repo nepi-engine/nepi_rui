@@ -398,7 +398,6 @@ class NavPoseMgr extends Component {
               <NepiIFNavPose
                 navposeNamespace={this.state.selected_frame_topic + '/navpose'}
                 title={live_solution.frame_name}
-                show_pt_values={false}
                 show_line={false}
                 make_section={false}
                 read_only={true}

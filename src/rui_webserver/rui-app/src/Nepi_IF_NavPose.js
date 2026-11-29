@@ -57,7 +57,7 @@ class NepiIFNavPose extends Component {
 
       connected: false,
 
-      show_pt_values: null,
+      show_pt_values: true,
 
       needs_update: true,
       data_needs_update: true  
@@ -100,7 +100,7 @@ class NepiIFNavPose extends Component {
     const last_navpose_msg = this.state.navpose_msg
     
      const has_pan_tilt = message.has_pan_tilt
-     const show_pt_values = (this.props.show_pt_values !== undefined) ? this.props.show_pt_values && has_pan_tilt : has_pan_tilt
+     const show_pt_values = (this.props.show_pt_values !== undefined) ? this.props.show_pt_values && has_pan_tilt : has_pan_tilt && this.state.show_pt_values
      var navpose_msg_from_msg = null
      if (show_pt_values === true) {
         navpose_msg_from_msg = {
@@ -427,7 +427,8 @@ class NepiIFNavPose extends Component {
 
           const disabled = navpose_control_restricted === true && allow_updates === true
           const mk_disabled = (has_flag) => read_only || disabled || (!force_enable && !has_flag)
-
+          
+          const show_pt_values = this.state.show_pt_values
 
           return (
 
@@ -558,21 +559,22 @@ class NepiIFNavPose extends Component {
                     />
                   </Label>
 
+                { (has_pan_tilt === true ) ?    
+                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                : null }
+                { (has_pan_tilt === true ) ?    
+                  <Label title={"Pan (degs)"}>
+                    <Input
+                      id={"pan_deg"}
+                      disabled={mk_disabled(has_pan_tilt)}
+                      style={{ width: "45%", float: "left" }}
+                      value={this.dirtyFields.has('pan_deg') ? navpose_msg.pan_deg : round(pan_deg, 2)}
+                      onChange= {(event) => this.onUpdateInputNavposeValue(event,"pan_deg")}
+                      onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"pan_deg")}
+                    />
+                  </Label>
 
-                        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-
-                        <Label title={"Pan (degs)"}>
-                          <Input
-                            id={"pan_deg"}
-                            disabled={mk_disabled(has_pan_tilt)}
-                            style={{ width: "45%", float: "left" }}
-                            value={this.dirtyFields.has('pan_deg') ? navpose_msg.pan_deg : round(pan_deg, 2)}
-                            onChange= {(event) => this.onUpdateInputNavposeValue(event,"pan_deg")}
-                            onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"pan_deg")}
-                          />
-                        </Label>
-
-
+                : null }
                   </Column>
                 <Column>
 
@@ -610,18 +612,34 @@ class NepiIFNavPose extends Component {
                   </Label>
 
 
-                    <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                { (has_pan_tilt === true ) ? 
+                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                : null}
 
-                    <Label title={"Tilt (deg)"}>
-                      <Input
-                        id={"tilt_deg"}
-                        disabled={mk_disabled(has_pan_tilt)}
-                        style={{ width: "45%", float: "left" }}
-                        value={this.dirtyFields.has('tilt_deg') ? navpose_msg.tilt_deg : round(tilt_deg, 2)}
-                        onChange= {(event) => this.onUpdateInputNavposeValue(event,"tilt_deg")}
-                        onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"tilt_deg")}
-                      />
-                    </Label>
+                { (has_pan_tilt === true ) ?       
+                  <Label title={"Tilt (deg)"}>
+                    <Input
+                      id={"tilt_deg"}
+                      disabled={mk_disabled(has_pan_tilt)}
+                      style={{ width: "45%", float: "left" }}
+                      value={this.dirtyFields.has('tilt_deg') ? navpose_msg.tilt_deg : round(tilt_deg, 2)}
+                      onChange= {(event) => this.onUpdateInputNavposeValue(event,"tilt_deg")}
+                      onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"tilt_deg")}
+                    />
+                  </Label>
+
+                    : null}
+
+
+                    { (has_pan_tilt === true ) ?       
+                          <Label title={"Show PT Frame"}>
+                            <Toggle
+                              checked={show_pt_values}
+                              onClick={() => this.setState({ show_pt_values: !show_pt_values })}
+                            />
+                          </Label>
+                    : null}
+
 
 
                 </Column>
