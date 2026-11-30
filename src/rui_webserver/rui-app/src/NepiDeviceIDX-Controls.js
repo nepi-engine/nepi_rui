@@ -132,17 +132,17 @@ class NepiDeviceIDXControls extends Component {
     if (data_product === 'color_image'){
       width_deg = message.color_image_width_deg
       height_deg = message.color_image_height_deg
-      resolutionString : message.color_image_resolution_current
+      resolutionString = message.color_image_resolution_current
     }
     if (data_product === 'depth_map'){
       width_deg = message.depth_map_width_deg
       height_deg = message.depth_map_height_deg
-      resolutionString : message.depth_map_resolution_current
+      resolutionString = message.depth_map_resolution_current
     }
     if (data_product === 'pointcloud'){
       width_deg = message.pointcloud_width_deg
       height_deg = message.pointcloud_height_deg
-      resolutionString : message.pointcloud_resolution_current
+      resolutionString = message.pointcloud_resolution_current
     }        
 
     this.setState({max_framerate: message.max_framerate,
