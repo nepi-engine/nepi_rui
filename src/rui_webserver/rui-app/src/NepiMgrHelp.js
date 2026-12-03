@@ -20,31 +20,23 @@
 import React from "react"
 import {Link} from "react-router-dom"
 
-import Styles from "./Styles"
-
-const styles = Styles.Create({
-    link_style: {
-      color: Styles.vars.colors.blue,
-      fontSize: Styles.vars.fontSize.large,
-      lineHeight: Styles.vars.lineHeights.xl 
-    }
-})
+import "./NepiMgrHelp.css"
 
 const NepiHelp = () => {
     return (
       <div>
         <div>
-            <Link to={{ pathname: "https://nepi.com/documentation/" }} target="_blank" style={styles.link_style}>
+            <Link to={{ pathname: "https://nepi.com/documentation/" }} target="_blank" className="nepi-mgr-help__link">
                 NEPI Online Docs (will open in new tab)
             </Link>
         </div>
         <div>
-            <Link to={{ pathname: "https://nepi.com/tutorials/" }} target="_blank" style={styles.link_style}>
+            <Link to={{ pathname: "https://nepi.com/tutorials/" }} target="_blank" className="nepi-mgr-help__link">
                 NEPI Online Tutorials (will open in new tab)
               </Link>
         </div>
         <div>
-            <Link to={{ pathname: "https://nepi.com/videos/" }} target="_blank" style={styles.link_style}>
+            <Link to={{ pathname: "https://nepi.com/videos/" }} target="_blank" className="nepi-mgr-help__link">
               NEPI Online Videos (will open in new tab)
             </Link>
         </div>

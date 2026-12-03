@@ -82,7 +82,7 @@ const save_all_config_ids = ['idx','ptx','lsx','npx','rbx']
         return (
 
           <React.Fragment>
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
 
                   <Columns>
                     <Column>

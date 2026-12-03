@@ -1,0 +1,453 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  Design tokens for the RUI: every color, spacing step, font size, line
+  height, shape and shared dimension, as CSS custom properties. This file is
+  the source of truth. Stylesheets use these tokens through var(); JavaScript
+  reaches them through Styles.js (Styles.vars for var() references,
+  Styles.values for the literal colors), and tools/style_check.py fails if
+  Styles.js disagrees with anything here.
+
+  The values are Direction A, the refined dark console, defined in
+  tools/reference/direction-a-spec.txt. tools/contrast_check.py checks
+  every pair of roles the RUI draws together (tools/contrast-pairs.json)
+  against WCAG 2.2 AA: 4.5:1 for text, 3:1 for control boundaries,
+  indicators, focus marks and slider tracks.
+
+  Two tiers of color:
+    --nepi-palette-*  raw values, named by what they are. Only this file and
+                      Styles.js use them.
+    --nepi-color-*    roles, each pointing at a palette value. Components and
+                      classes use these. Several roles share a palette value
+                      on purpose, so one can change without the others.
+
+  Color carries meaning: red is a problem (invalid, danger, warning), amber
+  is not committed yet (edited, unvalidated) or pending, green is on or
+  linked, and blue is current, selected, focused or pressed. State is shown
+  by shape as well as color (STYLEGUIDE.md).
+*/
+
+:root {
+  /* ---- Palette ---------------------------------------------------- */
+  /* Ink: the neutrals, darkest first. */
+  --nepi-palette-ink-950: #0b0f14;
+  --nepi-palette-ink-925: #0d1319;
+  --nepi-palette-ink-900: #121922;
+  --nepi-palette-ink-850: #1a2330;
+  --nepi-palette-ink-800: #1f2a37;
+  --nepi-palette-ink-775: #222c38;
+  --nepi-palette-ink-750: #2a3646;
+  --nepi-palette-ink-700: #3a4757;
+  --nepi-palette-ink-600: #5b6b7d;
+  --nepi-palette-ink-400: #9aa8b6;
+  --nepi-palette-ink-300: #c9d4de;
+  --nepi-palette-ink-100: #e6edf3;
+  /* The Numurus logo blue (src/assets/logo.webp), a lighter step for hover,
+     and a dark tint for selected fills. */
+  --nepi-palette-brand-blue: #00aceb;
+  --nepi-palette-brand-blue-light: #5ccbf3;
+  --nepi-palette-brand-blue-tint: #0e3a52;
+  --nepi-palette-green: #34c77b;
+  --nepi-palette-amber: #f5b841;
+  --nepi-palette-red: #ff6b6b;
+  --nepi-palette-red-soft: #ff8a8a;
+  --nepi-palette-red-tint: #2a1517;
+  --nepi-palette-red-deep: #5c2626;
+  /* Glows and halos. */
+  --nepi-palette-brand-blue-alpha-30: rgba(0, 172, 235, 0.3);
+  --nepi-palette-green-alpha-18: rgba(52, 199, 123, 0.18);
+  --nepi-palette-red-alpha-18: rgba(255, 107, 107, 0.18);
+  --nepi-palette-black-alpha-40: rgba(0, 0, 0, 0.4);
+  --nepi-palette-transparent: transparent;
+
+  /* ---- Page, surfaces and text ------------------------------------- */
+  /* The page behind everything (Page.css; public/index.html repeats it). */
+  --nepi-color-page-bg: var(--nepi-palette-ink-950);
+  /* Card background: Section, the message panel. */
+  --nepi-color-surface: var(--nepi-palette-ink-900);
+  /* The header band behind the logo and nav (Nav.css). */
+  --nepi-color-header-bg: var(--nepi-palette-ink-950);
+  /* Body text. base.css sets it on body and it inherits. */
+  --nepi-color-text: var(--nepi-palette-ink-100);
+  /* Secondary text: transform editor captions and expander, the NavPose
+     "None" label, the style guide's notes. */
+  --nepi-color-text-muted: var(--nepi-palette-ink-400);
+  /* Field captions in the NavPose frame editor (same as muted). */
+  --nepi-color-text-subtle: var(--nepi-palette-ink-400);
+  /* Label captions (Label.css) and nepi-field-label: the body text white,
+     so the text in a section reads clearly. */
+  --nepi-color-field-label: var(--nepi-palette-ink-100);
+  /* Section titles: regular size, medium weight, uppercase, tracked
+     (Section.css). The body text white; size and uppercase set them apart
+     from the field labels under them. */
+  --nepi-color-section-title: var(--nepi-palette-ink-100);
+  /* Inline warnings (stale A/B file system, motor speed, clock skew) and
+     the license banner. */
+  --nepi-color-text-warning: var(--nepi-palette-red-soft);
+  /* Destructive text actions: Clear Transform. */
+  --nepi-color-text-danger: var(--nepi-palette-red);
+  /* Group label beside a row of grouped controls (Nepi_IF_Control.js).
+     White, like the field labels. */
+  --nepi-color-control-group-label: var(--nepi-palette-ink-100);
+  /* Small captions beside a control: the nav sim app's Simulator, Instance
+     and Name captions and its port readout. */
+  --nepi-color-text-caption: var(--nepi-palette-ink-400);
+  /* Read-only values in small type: the nav sim app's GPS position. */
+  --nepi-color-text-readout: var(--nepi-palette-ink-100);
+  /* Links in text: help and license links. */
+  --nepi-color-link: var(--nepi-palette-brand-blue);
+  /* Text color of the image viewer's canvas (set, but nothing draws text). */
+  --nepi-color-canvas-text: var(--nepi-palette-red);
+  /* The license banner (UNLICENSED, EDUCATION): a pill. */
+  --nepi-color-warning-bg: var(--nepi-palette-red-tint);
+  --nepi-color-warning-border: var(--nepi-palette-red-deep);
+
+  /* ---- Header and navigation --------------------------------------- */
+  /* Nav items that are not the current page. */
+  --nepi-color-nav-text: var(--nepi-palette-ink-400);
+  /* The current top-level nav item's text, and any item on hover. */
+  --nepi-color-nav-text-active: var(--nepi-palette-ink-100);
+  /* The current item's underline; the current submenu item's text. */
+  --nepi-color-nav-active: var(--nepi-palette-brand-blue);
+  /* Nav submenu background. */
+  --nepi-color-nav-menu-bg: var(--nepi-palette-ink-850);
+  /* The rule under the header (HorizontalDivider). */
+  --nepi-color-page-rule: var(--nepi-palette-ink-775);
+
+  /* ---- Borders and dividers (decorative) --------------------------- */
+  /* Card, menu and list borders; the line beside the powered-by logo. */
+  --nepi-color-border: var(--nepi-palette-ink-750);
+  /* The 1px rule between groups of controls (nepi-divider). */
+  --nepi-color-divider: var(--nepi-palette-ink-775);
+  /* The divider above the process selector (same as divider). */
+  --nepi-color-divider-muted: var(--nepi-palette-ink-775);
+  /* Dividers that keep only their spacing (Predict, TimeSeries, Tracking,
+     NavPose frame config): transparent, so nothing shows on a card. */
+  --nepi-color-divider-blend: var(--nepi-palette-transparent);
+  /* The nav sim app's section divider (same as divider). */
+  --nepi-color-divider-subtle: var(--nepi-palette-ink-775);
+
+  /* ---- Focus -------------------------------------------------------- */
+  /* The :focus-visible ring on every focusable element (base.css). */
+  --nepi-color-focus-ring: var(--nepi-palette-brand-blue);
+  /* The glow around a focused Input or Select. */
+  --nepi-color-focus-halo: var(--nepi-palette-brand-blue-alpha-30);
+
+  /* ---- Controls: Button, Select, Option, DragList ------------------ */
+  --nepi-color-control-bg: var(--nepi-palette-ink-850);
+  --nepi-color-control-text: var(--nepi-palette-ink-100);
+  /* The outline of a Button, Select or Input. */
+  --nepi-color-control-border: var(--nepi-palette-ink-600);
+  /* Hover: Button, Select, pick-list and menu items. */
+  --nepi-color-control-bg-hover: var(--nepi-palette-ink-775);
+  --nepi-color-control-border-hover: var(--nepi-palette-ink-400);
+  /* A Button while pressed. */
+  --nepi-color-control-bg-pressed: var(--nepi-palette-brand-blue);
+  --nepi-color-control-text-pressed: var(--nepi-palette-ink-950);
+  /* A disabled Button. */
+  --nepi-color-control-disabled-bg: var(--nepi-palette-ink-900);
+  --nepi-color-control-disabled-text: var(--nepi-palette-ink-600);
+  --nepi-color-control-disabled-border: var(--nepi-palette-ink-750);
+  /* The nav sim app's native selects, which take the shared Select look. */
+  --nepi-color-select-compact-bg: var(--nepi-palette-ink-850);
+  --nepi-color-select-compact-text: var(--nepi-palette-ink-100);
+  --nepi-color-select-compact-border: var(--nepi-palette-ink-600);
+
+  /* ---- Inputs ----------------------------------------------------- */
+  /* Input text, and the color an edited input returns to once sent. */
+  --nepi-color-input-text: var(--nepi-palette-ink-100);
+  /* Editable Input fields. */
+  --nepi-color-input-bg: var(--nepi-palette-ink-925);
+  /* Read-only (disabled) values, and the adjustment value boxes: Slate. */
+  --nepi-color-input-disabled-bg: var(--nepi-palette-ink-800);
+  --nepi-color-input-disabled-border: var(--nepi-palette-ink-700);
+  /* Edited, not sent yet: text (bold) and border (setElementStyleModified). */
+  --nepi-color-input-modified: var(--nepi-palette-amber);
+  /* Subnet and gateway boxes (NepiSystemSetup.js) until a valid entry is
+     committed: not committed yet, so the same as edited. */
+  --nepi-color-input-unvalidated: var(--nepi-palette-amber);
+  /* A non-numeric entry in a nested float field (Utilities.js): text and
+     border. */
+  --nepi-color-input-invalid: var(--nepi-palette-red);
+
+  /* ---- Status and indicators --------------------------------------- */
+  /* On: a filled dot with a halo (BooleanIndicator on, NavPose connected). */
+  --nepi-color-status-ok: var(--nepi-palette-green);
+  --nepi-color-status-ok-halo: var(--nepi-palette-green-alpha-18);
+  /* Off: a thin ring, no fill. */
+  --nepi-color-status-off: var(--nepi-palette-ink-600);
+  /* Pending: a thick ring, no fill (NavPose connecting or available). */
+  --nepi-color-status-pending: var(--nepi-palette-amber);
+  /* Error: a filled square with a halo. */
+  --nepi-color-status-error: var(--nepi-palette-red);
+  --nepi-color-status-error-halo: var(--nepi-palette-red-alpha-18);
+  /* Text on a ColoredIndicator (Utilities.rgbToIindicatorColor). */
+  --nepi-color-indicator-text: var(--nepi-palette-ink-950);
+  /* Nav sim app: linked (same as status-ok). */
+  --nepi-color-status-linked: var(--nepi-palette-green);
+  /* Nav sim app: running with no client yet, moving (same as pending). */
+  --nepi-color-status-active: var(--nepi-palette-amber);
+  /* Nav sim app: the not-linked and not-moving text (muted). */
+  --nepi-color-status-idle: var(--nepi-palette-ink-400);
+  /* Nav sim app: a disabled instance's dot (the off ring). */
+  --nepi-color-status-disabled: var(--nepi-palette-ink-600);
+
+  /* ---- Pick lists (expanding selectors, nepi-pick-list) ------------ */
+  /* The header bar above a list. */
+  --nepi-color-pick-list-header-bg: var(--nepi-palette-ink-850);
+  --nepi-color-pick-list-header-text: var(--nepi-palette-ink-400);
+  /* The list body and plain items. */
+  --nepi-color-pick-list-bg: var(--nepi-palette-ink-925);
+  --nepi-color-pick-list-text: var(--nepi-palette-ink-100);
+  /* The item whose settings are shown: a tint and an outline. */
+  --nepi-color-pick-list-selected-bg: var(--nepi-palette-brand-blue-tint);
+  --nepi-color-pick-list-selected-border: var(--nepi-palette-brand-blue);
+  /* Items that are on (active, included or current) keep the plain fill
+     and get a dot before the name. */
+  --nepi-color-pick-list-active-bg: var(--nepi-palette-ink-925);
+  --nepi-color-pick-list-active-marker: var(--nepi-palette-green);
+  /* The "Connecting" placeholder item in the app selector (italic). */
+  --nepi-color-pick-list-pending-text: var(--nepi-palette-ink-400);
+  /* The read-only comms order list (NepiSystemConnect.js): Slate. */
+  --nepi-color-pick-list-readonly-bg: var(--nepi-palette-ink-800);
+  --nepi-color-pick-list-readonly-border: var(--nepi-palette-ink-700);
+
+  /* ---- ListBox ---------------------------------------------------- */
+  --nepi-color-listbox-bg: var(--nepi-palette-ink-925);
+  --nepi-color-listbox-text: var(--nepi-palette-ink-300);
+  --nepi-color-listbox-border: var(--nepi-palette-ink-750);
+  --nepi-color-listbox-selected-bg: var(--nepi-palette-brand-blue-tint);
+  --nepi-color-listbox-selected-text: var(--nepi-palette-ink-100);
+  --nepi-color-listbox-selected-border: var(--nepi-palette-brand-blue);
+
+  /* ---- Scroll boxes and logs (nepi-scroll-box) ---------------------- */
+  --nepi-color-scroll-box-bg: var(--nepi-palette-ink-925);
+  --nepi-color-scroll-box-border: var(--nepi-palette-ink-775);
+  --nepi-color-scroll-box-text: var(--nepi-palette-ink-300);
+
+  /* ---- Sliders ---------------------------------------------------- */
+  /* Behind a disabled adjustment row: transparent, so it sits on the card. */
+  --nepi-color-slider-disabled-bg: var(--nepi-palette-transparent);
+
+  /* ---- rc-slider (third-party.css) --------------------------------- */
+  /* Every slider and the value bubble above a dragged handle. */
+  --nepi-color-slider-tap-highlight: var(--nepi-palette-transparent);
+  --nepi-color-slider-rail: var(--nepi-palette-ink-750);
+  --nepi-color-slider-track: var(--nepi-palette-brand-blue);
+  --nepi-color-slider-handle-bg: var(--nepi-palette-ink-100);
+  --nepi-color-slider-handle-border: var(--nepi-palette-brand-blue);
+  /* The handle's border while hovered, focused or dragged. */
+  --nepi-color-slider-handle-border-active: var(--nepi-palette-brand-blue-light);
+  /* The keyboard focus ring around a handle. */
+  --nepi-color-slider-handle-focus-ring: var(--nepi-palette-brand-blue);
+  /* The glow around a hovered, focused or dragged handle. */
+  --nepi-color-slider-handle-press-glow: var(--nepi-palette-brand-blue-alpha-30);
+  /* Mark labels under a slider; active ones are within the value. */
+  --nepi-color-slider-mark-text: var(--nepi-palette-ink-400);
+  --nepi-color-slider-mark-text-active: var(--nepi-palette-ink-100);
+  --nepi-color-slider-step-bg: var(--nepi-palette-transparent);
+  --nepi-color-slider-dot-bg: var(--nepi-palette-ink-900);
+  --nepi-color-slider-dot-border: var(--nepi-palette-ink-750);
+  --nepi-color-slider-dot-border-active: var(--nepi-palette-brand-blue);
+  /* rc-slider's own disabled background: transparent. */
+  --nepi-color-slider-disabled-default-bg: var(--nepi-palette-transparent);
+  --nepi-color-slider-disabled-track: var(--nepi-palette-ink-700);
+  --nepi-color-slider-disabled-handle-border: var(--nepi-palette-ink-600);
+  --nepi-color-slider-disabled-handle-bg: var(--nepi-palette-ink-700);
+  /* The value bubble over a dragged handle, and its arrow. */
+  --nepi-color-slider-tooltip-text: var(--nepi-palette-ink-100);
+  --nepi-color-slider-tooltip-bg: var(--nepi-palette-ink-850);
+  --nepi-color-slider-tooltip-shadow: var(--nepi-palette-black-alpha-40);
+  /* The three sides of the arrow that do not show. */
+  --nepi-color-slider-tooltip-arrow-clear: var(--nepi-palette-transparent);
+
+  /* ---- rc-tooltip (third-party.css) -------------------------------- */
+  /* The hover tooltips on adjustment labels and value boxes, and their
+     arrows. tooltip-shadow also colors every popover shadow. */
+  --nepi-color-tooltip-text: var(--nepi-palette-ink-100);
+  --nepi-color-tooltip-bg: var(--nepi-palette-ink-850);
+  --nepi-color-tooltip-border: var(--nepi-palette-ink-750);
+  --nepi-color-tooltip-shadow: var(--nepi-palette-black-alpha-40);
+  /* The three sides of the arrow that do not show. */
+  --nepi-color-tooltip-arrow-clear: var(--nepi-palette-transparent);
+
+  /* ---- Base element styles (base.css) ------------------------------ */
+  /* The body element's color, which every element inherits. */
+  --nepi-color-body-text: var(--nepi-palette-ink-100);
+  /* <a> background (normalize.css). */
+  --nepi-color-link-bg: var(--nepi-palette-transparent);
+  /* <mark> highlight (normalize.css). The RUI renders none. */
+  --nepi-color-mark-bg: var(--nepi-palette-amber);
+  --nepi-color-mark-text: var(--nepi-palette-ink-950);
+  /* Firefox's dotted focus ring on buttons (normalize.css). */
+  --nepi-color-button-focus-ring: var(--nepi-palette-brand-blue);
+  /* <fieldset> border (normalize.css). The RUI renders none. */
+  --nepi-color-fieldset-border: var(--nepi-palette-ink-750);
+  /* <hr> rule. The RUI renders none. */
+  --nepi-color-hr: var(--nepi-palette-ink-775);
+  /* Dotted underline of <abbr> and <acronym>. The RUI renders none. */
+  --nepi-color-abbr-underline: var(--nepi-palette-ink-400);
+  /* Rule under table cells. The RUI renders no tables. */
+  --nepi-color-table-rule: var(--nepi-palette-ink-775);
+
+  /* ---- Toggles (third-party.css, AsyncToggle.css) ------------------ */
+  /* Off: an outlined track with no fill. */
+  --nepi-color-toggle-track-off: var(--nepi-palette-transparent);
+  --nepi-color-toggle-track-off-border: var(--nepi-palette-ink-400);
+  --nepi-color-toggle-track-off-hover: var(--nepi-palette-ink-850);
+  /* On: a filled track. */
+  --nepi-color-toggle-track-on: var(--nepi-palette-brand-blue);
+  --nepi-color-toggle-track-on-hover: var(--nepi-palette-brand-blue-light);
+  --nepi-color-toggle-thumb-border-off: var(--nepi-palette-ink-400);
+  --nepi-color-toggle-thumb-border-on: var(--nepi-palette-brand-blue);
+  /* The toggle's own box, behind the track. */
+  --nepi-color-toggle-bg: var(--nepi-palette-transparent);
+  /* Tap highlight on touch screens. */
+  --nepi-color-toggle-tap-highlight: var(--nepi-palette-transparent);
+  /* The thumb on the off track, and on the on track. */
+  --nepi-color-toggle-thumb: var(--nepi-palette-ink-400);
+  --nepi-color-toggle-thumb-on: var(--nepi-palette-ink-950);
+  /* The focus ring around the thumb, and the glow while pressed. */
+  --nepi-color-toggle-focus-ring: var(--nepi-palette-brand-blue);
+  --nepi-color-toggle-press-ring: var(--nepi-palette-brand-blue-alpha-30);
+
+  /* ---- Spacing ---------------------------------------------------- */
+  --nepi-space-xs: 4px;
+  --nepi-space-small: 8px;
+  --nepi-space-regular: 16px;
+  --nepi-space-medium: 24px;
+  --nepi-space-large: 38px;
+  --nepi-space-xl: 56px;
+  /* Padding inside a card (Section). */
+  --nepi-space-card: 20px;
+
+  /* ---- Type ------------------------------------------------------- */
+  /* In rem, so the whole scale follows --nepi-font-size-root (15px at the
+     browser's usual 16px default). */
+  /* Section titles, captions, group labels. */
+  --nepi-font-size-small: 0.8rem;
+  /* Field labels, values, nav items, buttons, selects, list items, mono
+     text. */
+  --nepi-font-size-label: 0.9rem;
+  /* Body text. */
+  --nepi-font-size-regular: 1rem;
+  --nepi-font-size-medium: 1.2rem;
+  /* Page headings. */
+  --nepi-font-size-large: 1.5rem;
+  --nepi-font-size-xl: 2rem;
+  --nepi-font-size-xxl: 2.4rem;
+  --nepi-font-weight-regular: 400;
+  /* Nav items, buttons, section titles, group labels. */
+  --nepi-font-weight-medium: 500;
+  /* Edited values, the license banner. */
+  --nepi-font-weight-bold: 700;
+  /* Uppercase section titles and list headers. */
+  --nepi-tracking-caps: 0.08em;
+  --nepi-line-height-small: 1.25em;
+  /* Also the base line height of every page (base.css html rule). */
+  --nepi-line-height-regular: 1.5em;
+  --nepi-line-height-xl: 3em;
+
+  /* ---- Base type and rhythm (base.css) ------------------------------ */
+  /* The values typography.js derived from the 15px base and 1.5em line
+     height (one line of rhythm is 22.5px). rem is relative to the root
+     size below. */
+  /* The page's base font size: 15px at the browser's usual 16px default.
+     Every font-size token above is in rem, so it follows this one. */
+  --nepi-font-size-root: 93.75%;
+  --nepi-font-size-h1: 1.5rem;
+  --nepi-font-size-h2: 1.27542rem;
+  --nepi-font-size-h3: 1.17608rem;
+  --nepi-font-size-h4: 1rem;
+  --nepi-font-size-h5: 0.92211rem;
+  --nepi-font-size-h6: 0.88547rem;
+  --nepi-line-height-heading: 1.1;
+  /* <pre>, <code>, <kbd> and <samp>, and the scroll boxes. */
+  --nepi-font-size-code: 0.85rem;
+  /* Tables. The RUI renders none. */
+  --nepi-font-size-table: 1rem;
+  /* One line of rhythm (22.5px): the line height of <pre>, <code>, <kbd>,
+     <samp> and tables. */
+  --nepi-line-height-rhythm: 1.5rem;
+  /* Space below each block element (half a line); list items take half of
+     it, an <hr> takes it less its own 1px. */
+  --nepi-space-block: 0.75rem;
+  /* Left indent of lists and both sides of a blockquote (one line). */
+  --nepi-space-block-indent: 1.5rem;
+  /* Table cell padding: sides, and top and bottom. */
+  --nepi-space-cell-x: 1rem;
+  --nepi-space-cell-y: 0.75rem;
+
+  /* ---- Shape ------------------------------------------------------ */
+  /* Sections and cards. */
+  --nepi-radius-card: 10px;
+  /* Menus, pick lists, list boxes, scroll boxes. */
+  --nepi-radius-popover: 8px;
+  /* Buttons, selects, inputs, value boxes, tooltips. */
+  --nepi-radius-control: 6px;
+  /* Items inside lists and menus. */
+  --nepi-radius-item: 4px;
+  /* The license banner, toggle tracks. */
+  --nepi-radius-pill: 999px;
+  /* Menus, tooltips, the slider value bubble. */
+  --nepi-shadow-popover: 0 8px 24px var(--nepi-color-tooltip-shadow);
+
+  /* ---- Control sizes ------------------------------------------------ */
+  /* Minimum heights. Dense rows may hold a control smaller than these, but
+     never below --nepi-size-target-min (STYLE_MIGRATION_LOG.md lists each). */
+  /* Inputs and value boxes. */
+  --nepi-size-readout: 34px;
+  /* Buttons and selects. */
+  --nepi-size-control: 40px;
+  /* List and menu items. */
+  --nepi-size-item: 32px;
+  /* The smallest hit area of any target. */
+  --nepi-size-target-min: 24px;
+  /* Nav items. */
+  --nepi-size-nav-target: 44px;
+  /* Indicator dots, rings and squares. */
+  --nepi-size-indicator: 14px;
+  /* The dot before an on pick-list item. */
+  --nepi-size-marker: 8px;
+
+  /* ---- Focus and halos ---------------------------------------------- */
+  --nepi-focus-ring-width: 2px;
+  --nepi-focus-ring-offset: 2px;
+  /* The glow around a focused Input or Select. */
+  --nepi-focus-halo-width: 3px;
+  /* Indicator halos (on, error). */
+  --nepi-halo-width: 4px;
+
+  /* ---- Layout ----------------------------------------------------- */
+  --nepi-page-width: 1920px;
+  /* Borders, dividers and the page rule. */
+  --nepi-border-width: 1px;
+  /* Each column of a two-column value pair (nepi-pair). */
+  --nepi-pair-width: 45%;
+  /* The narrow Select that opens a pick list (nepi-pick-list__arrow).
+     16px is the narrowest Chromium draws its arrow at full size; at 10px
+     it shrinks it and the arrow looks cut off. */
+  --nepi-pick-list-arrow-width: 16px;
+  /* Fixed-height scroll boxes (nepi-scroll-box). */
+  --nepi-scroll-box-height-tall: 200px;
+  --nepi-scroll-box-height-medium: 150px;
+  --nepi-scroll-box-height-line: 25px;
+}

@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import { Columns, Column } from "./Columns"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import Label from "./Label"
@@ -367,7 +366,7 @@ class NepiControlsLightsControls extends Component {
 
 
             <div hidden={show_controls === false}>
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
             <div hidden={!has_on_off_control}>    
           <Label title="Set On_Off State">
@@ -492,7 +491,7 @@ class NepiControlsLightsControls extends Component {
             */}
             {(namespace.indexOf('settings_test') !== -1) ?
               <React.Fragment>
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
                 <Label title={"Driver Options"}/>
                 <NepiIFControls
                   namespace={namespace.substring(0, namespace.lastIndexOf('/')) + '/driver_options'}

@@ -17,11 +17,16 @@
 # - mailto:nepi@numurus.com
 #
  */
+/*
+  Imported by NepiMgrScripts.js. The tall list boxes belong to the Scripts
+  page only: nepi-mgr-scripts is on that page's root, so other ListBoxes
+  (the Onvif app's) keep their own height.
+*/
 .Scripts {
     text-align: center;
   }
   
-  .ListBox {
+  .nepi-mgr-scripts .nepi-listbox {
     flex: 1;
     margin: 0;
     height: 60vh;

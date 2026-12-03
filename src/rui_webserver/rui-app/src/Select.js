@@ -19,33 +19,15 @@
  */
 import React from "react"
 
-import Styles from "./Styles"
-
-const styles = Styles.Create({
-  select: {
-    border: "none",
-    textAlign: "center",
-    backgroundColor: Styles.vars.colors.grey0,
-    cursor: "pointer",
-    padding: `${Styles.vars.spacing.xs} ${Styles.vars.spacing.small}`,
-    color: Styles.vars.colors.black
-  },
-  menuContainer: {
-    marginTop: Styles.vars.spacing.small,
-    textAlign: "right"
-  }
-})
+import "./Select.css"
 
 const Select = props => {
-  const { style, children } = props
+  const { style, children, className } = props
 
-  const actualStyle = {
-    ...styles.select,
-    ...style
-  }
+  const actualClass = "nepi-select" + (className ? " " + className : "")
 
   return (
-    <select {...props} style={actualStyle}>
+    <select {...props} className={actualClass} style={style}>
       {children}
     </select>
   )
@@ -54,15 +36,12 @@ const Select = props => {
 export default Select
 
 const Option = props => {
-  const { style, children } = props
+  const { style, children, className } = props
 
-  const actualStyle = {
-    ...styles.select,
-    ...style
-  }
+  const actualClass = "nepi-select__option" + (className ? " " + className : "")
 
   return (
-    <option {...props} style={actualStyle}>
+    <option {...props} className={actualClass} style={style}>
       {children}
     </option>
   )

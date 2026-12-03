@@ -26,8 +26,8 @@ import Label from "./Label"
 import { Column, Columns } from "./Columns"
 import Input from "./Input"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import BooleanIndicator from "./BooleanIndicator"
+import "./NepiDeviceRBX-Controls.css"
 
 
 import { onEnterSetStateFloatValue, createMenuListFromStrList, onUpdateSetStateValue, onDropdownSelectedSetState, setElementStyleModified, clearElementStyleModified } from "./Utilities"
@@ -705,7 +705,7 @@ class NepiDeviceControls extends Component {
 
         <div hidden={!this.state.show_process_controls}>
 
-          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }} />
+          <div className="nepi-divider" />
 
 
           <Columns>
@@ -751,7 +751,7 @@ class NepiDeviceControls extends Component {
             </Column>
           </Columns>
 
-          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }} />
+          <div className="nepi-divider" />
 
 
           <div hidden={(this.state.selected_control_type !== "Autonomous")}>
@@ -885,7 +885,7 @@ class NepiDeviceControls extends Component {
 
                 <div hidden={(this.state.selected_auto_control !== "Pose")}>
 
-                  <label style={{ fontWeight: 'bold' }}>
+                  <label className="nepi-field-label">
                     {"GoTo Pose (ENU)"}
                   </label>
 
@@ -933,7 +933,7 @@ class NepiDeviceControls extends Component {
                 </div>
 
                 <div hidden={(this.state.selected_auto_control !== "Position")}>
-                  <label style={{ fontWeight: 'bold' }}>
+                  <label className="nepi-field-label">
                     {"GoTo Position (Body)"}
                   </label>
 
@@ -1053,7 +1053,7 @@ class NepiDeviceControls extends Component {
                 </div>
 
                 <div hidden={(this.state.selected_auto_control !== "Location")}>
-                  <label style={{ fontWeight: 'bold' }}>
+                  <label className="nepi-field-label">
                     {"GoTo Location (Geo WSG84)"}
                   </label>
 

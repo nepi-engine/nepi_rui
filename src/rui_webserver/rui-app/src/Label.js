@@ -19,26 +19,7 @@
  */
 import React from "react"
 
-import Styles from "./Styles"
-
-const styles = Styles.Create({
-  root: {
-    marginTop: Styles.vars.spacing.regular
-  },
-  labelTitle: {
-    flex: 1,
-    textAlign: "left"
-  },
-  rightLabelTitle: {
-    flex: 1,
-    textAlign: "right"
-  },
-
-  container: {
-    flex: 1,
-    textAlign: "right"
-  }
-})
+import "./Label.css"
 
 // Common labelStyle options:  color, fontFamily, fontSize, fontStyle, fontWeight, padding, margin, textAlign, letterSpacing, lineHeight, textAlign, textDecorationLine
 
@@ -53,15 +34,15 @@ const styles = Styles.Create({
 /> */}
 
 const Label = ({ marginLeft, title, children, alignRight, labelStyle}) => {
-    const alignmentStyle = alignRight? styles.rightLabelTitle : styles.labelTitle
-    const actualStyle = {
-      ...alignmentStyle,
-      ...labelStyle
-    }
+    const titleClass = alignRight? "nepi-label__title nepi-label__title--right" : "nepi-label__title"
+    // Value pairs (a child with a nepi-pair__ class) lay out as a flex row.
+    const isPair = React.Children.toArray(children).some(child =>
+      child && child.props && typeof child.props.className === "string" && /(^|\s)nepi-pair__/.test(child.props.className))
+    const contentClass = isPair ? "nepi-label__content nepi-label__content--pair" : "nepi-label__content"
   return (
-    <div style={{ display: "flex", ...styles.root, marginLeft: marginLeft}}>
-      <label style={actualStyle}>{title}</label>
-      <div style={styles.container}>{children}</div>
+    <div className="nepi-label" style={{ marginLeft: marginLeft }}>
+      <label className={titleClass} style={labelStyle}>{title}</label>
+      <div className={contentClass}>{children}</div>
     </div>
   )
 }

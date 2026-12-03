@@ -30,12 +30,14 @@ import Styles from "./Styles"
 
 
 function styleTextEdited(text_box_element) {
-  text_box_element.style.color = Styles.vars.colors.red
+  text_box_element.style.color = Styles.vars.color.inputModified
+  text_box_element.style.borderColor = Styles.vars.color.inputModified
   text_box_element.style.fontWeight = "bold"
 }
 
 function styleTextUnedited(text_box_element) {
-  text_box_element.style.color = Styles.vars.colors.black
+  text_box_element.style.color = Styles.vars.color.inputText
+  text_box_element.style.borderColor = ""
   text_box_element.style.fontWeight = "normal"
 }
 
@@ -194,7 +196,7 @@ class NepiIFAdminEnable extends Component {
 
 
                 { (show_line === true) ?
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
                 : null }
                 <Label title={title} />
                 {this.renderAdminEnable()}

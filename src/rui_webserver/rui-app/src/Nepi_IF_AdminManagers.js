@@ -25,7 +25,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import AsyncToggle from "./AsyncToggle"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import Input from "./Input"
 import BooleanIndicator from "./BooleanIndicator"
@@ -190,14 +189,14 @@ class NepiIFAdminManagers extends Component {
               
          
 
-          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+          <div className="nepi-divider"/>
 
         <Columns equalWidth={true}>
           <Column>
              
 
 
-                <label style={{fontWeight: 'bold'}}>
+                <label className="nepi-field-label">
                     {"Start Order"}
                   </label>
 
@@ -282,31 +281,25 @@ class NepiIFAdminManagers extends Component {
                     {"Changes Take Affect on Next Startup"}
                   </label> */}
 
-               <div style={{ display: 'flex' }}>
+               <div className="nepi-flex-row">
                         <div style={{ width: '25%' }} >                     
 
-                                    <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                                    <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                                       {"Select Manager"}
                                     </label>
 
-                                    <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                                    <div className="nepi-spacer"/>
 
-                                      <div onClick={this.toggleViewableManagers} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                                        <Select style={{width: "10px"}}/>
+                                      <div onClick={this.toggleViewableManagers} className="nepi-pick-list__header">
+                                        <Select className="nepi-pick-list__arrow"/>
                                       </div>
                                       <div hidden={hide_manager_list}>
                                       {manager_options.map((manager) =>
                                       <div onClick={this.onToggleManagerSelection}
-                                        style={{
-                                          textAlign: "center",
-                                          padding: `${Styles.vars.spacing.xs}`,
-                                          color: Styles.vars.colors.black,
-                                          backgroundColor: (manager.props.value === selected_manager) ?
-                                            Styles.vars.colors.green :
-                                            (active_manager_list.includes(manager.props.value)) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                                          cursor: "pointer",
-                                          }}>
-                                          <body manager-topic ={manager} style={{color: Styles.vars.colors.black}}>{manager}</body>
+                                        className={(manager.props.value === selected_manager) ?
+                                            ((active_manager_list.includes(manager.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+                                            (active_manager_list.includes(manager.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+                                          <body manager-topic ={manager} className="nepi-pick-list__text">{manager}</body>
                                       </div>
                                       )}
                                       </div>
@@ -330,21 +323,21 @@ class NepiIFAdminManagers extends Component {
                         
                         <div style={{ width: '20%' }}>
 
-                                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-                                  <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                                  <div className="nepi-divider"/>
+                                  <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                                       {"Active Managers List "}
                                       </label>
 
-                                  <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+                                  <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
                                     {this.getActiveStr()}
                                     </pre>
 
-                                    <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-                                  <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                                    <div className="nepi-divider"/>
+                                  <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                                       {"Disabled Managers List "}
                                       </label>
 
-                                    <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+                                    <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
                                     {this.getDisabledStr()}
                                     </pre>
 
@@ -383,7 +376,7 @@ class NepiIFAdminManagers extends Component {
 
           <React.Fragment>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
                 <Label title={title} />
                 {this.renderAdminManagers()}
 

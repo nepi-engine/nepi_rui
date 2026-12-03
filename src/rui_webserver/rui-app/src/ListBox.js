@@ -23,11 +23,11 @@ import './ListBox.css';
 const ListBox = ({ items = [], selectedItem, onSelect, readOnly }) => {
   //console.log('ListBox items:', items, 'Type:', typeof items, 'Selected:', selectedItem);
   return (
-    <ul className="ListBox">
+    <ul className="nepi-listbox">
       {items.map((item) => (
         <li
           key={item}
-          className={selectedItem === item ? 'selected' : ''}
+          className={selectedItem === item ? 'nepi-listbox__item nepi-listbox__item--selected' : 'nepi-listbox__item'}
           onClick={!readOnly ? (() => onSelect(item)) : undefined}
         >
           {item}
@@ -39,11 +39,11 @@ const ListBox = ({ items = [], selectedItem, onSelect, readOnly }) => {
 
 export const IndexedListBox = ({ items = [], selectedItemIndex, onSelect, readOnly }) => {
   return (
-    <ul className="ListBox">
+    <ul className="nepi-listbox">
       {items.map((item, index) => (
         <li
           key={item}
-          className={selectedItemIndex === index ? 'selected' : ''}
+          className={selectedItemIndex === index ? 'nepi-listbox__item nepi-listbox__item--selected' : 'nepi-listbox__item'}
           onClick={!readOnly ? (() => onSelect(item, index)) : undefined}
         >
           {item}

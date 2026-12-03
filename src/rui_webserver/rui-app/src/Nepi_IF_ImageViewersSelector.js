@@ -26,7 +26,6 @@ import Section from "./Section"
 import { Columns, Column } from "./Columns"
 //import Select, { Option } from "./Select"
 import Button, { ButtonMenu } from "./Button"
-import Styles from "./Styles"
 // import Label from "./Label"
 // import Toggle from "react-toggle"
 
@@ -159,7 +158,7 @@ class NepiIFImageViewersSelector extends Component {
                   <Column>
                   
    
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
 
  
 
@@ -321,7 +320,7 @@ class NepiIFImageViewersSelector extends Component {
       return (
      
   <React.Fragment>
-              <div style={{ display: 'flex' }}>
+              <div className="nepi-flex-row">
             
                   { ( show_options === true ) ?
                   <NepiIFControls
@@ -421,7 +420,7 @@ class NepiIFImageViewersSelector extends Component {
           </div> 
 
 
-              <div style={{ display: 'flex' }}>
+              <div className="nepi-flex-row">
             
                   <div style={{ width: colFlexSize_1 }}>
 
@@ -553,13 +552,13 @@ class NepiIFImageViewersSelector extends Component {
             : null }      
 
             {(show_controls_bar === true && show_constrols_bar_bottom === false) ?
-              <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+              <div className="nepi-divider"/>
             : null }              
          
               
 
               {(show_save_data === true ) ?
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
               : null }
 
               {this.renderImageWindows()}
@@ -572,7 +571,7 @@ class NepiIFImageViewersSelector extends Component {
 
 
             {(show_save_config === true  && show_controls_bar === true && show_constrols_bar_bottom === true) ?
-              <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+              <div className="nepi-divider"/>
             : null }              
 
 

@@ -25,7 +25,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import AsyncToggle from "./AsyncToggle"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import BooleanIndicator from "./BooleanIndicator"
 
@@ -201,26 +200,20 @@ class AiModelsMgr extends Component {
       <Columns equalWidth={true}>
       <Column>
 
-      <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+      <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Select AI Framework"}
          </label>
 
-          <div onClick={this.toggleViewableFrameworks} style={{backgroundColor: Styles.vars.colors.grey0}}>
-            <Select style={{width: "10px"}}/>
+          <div onClick={this.toggleViewableFrameworks} className="nepi-pick-list__header">
+            <Select className="nepi-pick-list__arrow"/>
           </div>
           <div hidden={!viewable_frameworks}>
           {framework_options.map((framework) =>
           <div onClick={this.onToggleFrameworkSelection}
-            style={{
-              textAlign: "center",
-              padding: `${Styles.vars.spacing.xs}`,
-              color: Styles.vars.colors.black,
-              backgroundColor: (framework.props.value === selected_framework) ?
-                Styles.vars.colors.green :
-                (active_frameworks.indexOf(framework.props.value) !== -1) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-              cursor: "pointer",
-              }}>
-              <body framework-topic ={framework} style={{color: Styles.vars.colors.black}}>{framework}</body>
+            className={(framework.props.value === selected_framework) ?
+                ((active_frameworks.indexOf(framework.props.value) !== -1) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+                (active_frameworks.indexOf(framework.props.value) !== -1) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+              <body framework-topic ={framework} className="nepi-pick-list__text">{framework}</body>
           </div>
           )}
           </div>
@@ -230,7 +223,7 @@ class AiModelsMgr extends Component {
 
 
 
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {this.state.selected_framework}
           </label>
 
@@ -262,25 +255,25 @@ class AiModelsMgr extends Component {
         </Column>
         <Column>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <div className="nepi-divider"/>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Active AI Frameworks"}
           </label>
 
-        <pre style={{ height: "20px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+        <pre className="nepi-scroll-box" style={{ height: "20px" }} align={"center"} textAlign={"center"}>
         {this.getActiveFrameworkStr()}
         </pre>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <div className="nepi-divider"/>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Disabled AI Frameworks"}
           </label>
 
-        <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+        <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
         {this.getInactiveFrameworkStr()}
         </pre>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         </Column>
         </Columns> 
@@ -448,7 +441,7 @@ class AiModelsMgr extends Component {
 
     return (<Section >
 
-      <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+      <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
       {"No models found for selected framework: " + sel_framework + '.' +
        "\nAdd models to the ai_modols/" + sel_framework_folder + " folder on the NEPI user storage drive"
       }
@@ -475,26 +468,20 @@ class AiModelsMgr extends Component {
 
 
 
-                <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                     {"Select AI Model"}
                   </label>
 
-                    <div onClick={this.toggleViewableModels} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                      <Select style={{width: "10px"}}/>
+                    <div onClick={this.toggleViewableModels} className="nepi-pick-list__header">
+                      <Select className="nepi-pick-list__arrow"/>
                     </div>
                     <div hidden={!viewable_models}>
                     {model_options.map((model) =>
                     <div onClick={this.onToggleModelSelection}
-                      style={{
-                        textAlign: "center",
-                        padding: `${Styles.vars.spacing.xs}`,
-                        color: Styles.vars.colors.black,
-                        backgroundColor: (model.props.value === selected_model) ?
-                          Styles.vars.colors.green :
-                          (active_model_list.includes(model.props.value)) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                        cursor: "pointer",
-                        }}>
-                        <body model-topic ={model} style={{color: Styles.vars.colors.black}}>{model}</body>
+                      className={(model.props.value === selected_model) ?
+                          ((active_model_list.includes(model.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+                          (active_model_list.includes(model.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+                        <body model-topic ={model} className="nepi-pick-list__text">{model}</body>
                     </div>
                     )}
                     </div>
@@ -529,14 +516,14 @@ class AiModelsMgr extends Component {
                         </Columns> 
 
 
-                          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                          <div className="nepi-divider"/>
 
-                              <label style={{fontWeight: 'bold'}}>
+                              <label className="nepi-field-label">
                                   {"Model Info"}
                                 </label>
 
 
-                          <pre style={{ height: "150px", overflowY: "auto" }}>
+                          <pre className="nepi-scroll-box nepi-scroll-box--medium">
                           {"\nDescription: " + description + 
                           "\nStatus: " + msg_str +
                           "\nType: " + type  + "     Node: " + node_name  + "     Framework: " + framework
@@ -549,25 +536,25 @@ class AiModelsMgr extends Component {
             </Column>
             <Column>
 
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-                  <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                  <div className="nepi-divider"/>
+                  <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                     {"Active Models "}
                     </label>
 
-                  <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+                  <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
                   {this.getActiveModelsStr()}
                   </pre>
 
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-                  <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                  <div className="nepi-divider"/>
+                  <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                     {"Disabled Models "}
                     </label>
 
-                  <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+                  <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
                   {this.getDisabledModelsStr()}
                   </pre>
 
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
 
 
 

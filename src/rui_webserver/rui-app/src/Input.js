@@ -19,31 +19,22 @@
  */
 import React from "react"
 
-import Styles from "./Styles"
-
-const styles = Styles.Create({
-  root: {
-    color: Styles.vars.colors.black
-  },
-  disabled: {
-    backgroundColor: Styles.vars.colors.orange
-  }
-})
+import "./Input.css"
 
 const Input = props => {
-  const { style, children, disabled, backgroundOverride, type } = props
+  const { style, children, disabled, backgroundOverride, type, className } = props
 
-  const actualStyle = {
-    ...styles.root,
-    ...style,
-    ...(disabled ? styles.disabled : {}),
-    ...(backgroundOverride? {backgroundColor: backgroundOverride} : {})
-  }
+  // The caller's style goes inline, as before. While disabled, its
+  // background gives way to the read-only one from Input.css, and
+  // backgroundOverride beats both: the same order the inline styles had.
+  const callerStyle = (disabled && style && style.backgroundColor !== undefined) ? { ...style, backgroundColor: undefined } : style
+  const actualStyle = backgroundOverride? { ...callerStyle, backgroundColor: backgroundOverride } : callerStyle
+  const actualClass = "nepi-input" + (disabled ? " nepi-input--disabled" : "") + (className ? " " + className : "")
 
   const actualType = type? type : "text"
 
   return (
-    <input {...props} style={actualStyle} type={actualType}>
+    <input {...props} className={actualClass} style={actualStyle} type={actualType}>
       {children}
     </input>
   )

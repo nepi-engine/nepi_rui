@@ -28,6 +28,7 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import Styles from "./Styles"
 import Select, { Option } from "./Select"
+import "./Nepi_IF_NavPose.css"
 
 import NepiIFConfig from "./Nepi_IF_Config"
 import NepiIFSaveData from "./Nepi_IF_SaveData"
@@ -316,7 +317,8 @@ class NepiIFNavPose extends Component {
     this.dirtyFields.add(name)
     const navpose_msg = { ...this.state.navpose_msg, [name]: value }
     this.setState({ navpose_msg })
-    event.target.style.color = Styles.vars.colors.red
+    event.target.style.color = Styles.vars.color.inputModified
+    event.target.style.borderColor = Styles.vars.color.inputModified
     event.target.style.fontWeight = "bold"
   }
 
@@ -346,7 +348,8 @@ class NepiIFNavPose extends Component {
       this.dirtyFields.delete(name)
       this.setState({ navpose_msg })
       this.sendNavposeUpdateMessage(navpose_msg)
-      event.target.style.color = Styles.vars.colors.black
+      event.target.style.color = Styles.vars.color.inputText
+      event.target.style.borderColor = ""
       event.target.style.fontWeight = "normal"
     }
     if (event.key === 'Escape') {
@@ -354,7 +357,8 @@ class NepiIFNavPose extends Component {
       navpose_msg[name] = navpose_msg_copy ? navpose_msg_copy[name] : 0
       this.dirtyFields.delete(name)
       this.setState({ navpose_msg })
-      event.target.style.color = Styles.vars.colors.black
+      event.target.style.color = Styles.vars.color.inputText
+      event.target.style.borderColor = ""
       event.target.style.fontWeight = "normal"
     }
   }
@@ -524,14 +528,14 @@ class NepiIFNavPose extends Component {
 
                 </Column>
                 <Column>
-                  <div style={{ display: "flex", marginLeft: Styles.vars.spacing.regular }}></div>
+                  <div className="nepi-navpose__heading"></div>
 
                   
                   <Label title={"Roll (deg)"}>
                     <Input
                       id={"roll_deg"}
                       disabled={mk_disabled(has_orientation)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('roll_deg') ? navpose_msg.roll_deg : round(roll_deg, 2)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"roll_deg")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"roll_deg")}
@@ -541,7 +545,7 @@ class NepiIFNavPose extends Component {
                     <Input
                       id={"pitch_deg"}
                       disabled={mk_disabled(has_orientation)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('pitch_deg') ? navpose_msg.pitch_deg : round(pitch_deg, 2)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"pitch_deg")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"pitch_deg")}
@@ -552,7 +556,7 @@ class NepiIFNavPose extends Component {
                     <Input
                       id={"yaw_deg"}
                       disabled={mk_disabled(has_orientation)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('yaw_deg') ? navpose_msg.yaw_deg : round(yaw_deg, 2)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"yaw_deg")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"yaw_deg")}
@@ -560,14 +564,14 @@ class NepiIFNavPose extends Component {
                   </Label>
 
                 { (has_pan_tilt === true ) ?    
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
                 : null }
                 { (has_pan_tilt === true ) ?    
                   <Label title={"Pan (degs)"}>
                     <Input
                       id={"pan_deg"}
                       disabled={mk_disabled(has_pan_tilt)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('pan_deg') ? navpose_msg.pan_deg : round(pan_deg, 2)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"pan_deg")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"pan_deg")}
@@ -578,13 +582,13 @@ class NepiIFNavPose extends Component {
                   </Column>
                 <Column>
 
-                   <div style={{ display: "flex", marginLeft: Styles.vars.spacing.regular }}></div>
+                   <div className="nepi-navpose__heading"></div>
 
                   <Label title={"X (m)"}>
                     <Input
                       id={"x_m"}
                       disabled={mk_disabled(has_position)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('x_m') ? navpose_msg.x_m : round(x_m, 3)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"x_m")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"x_m")}
@@ -594,7 +598,7 @@ class NepiIFNavPose extends Component {
                     <Input
                       id={"y_m"}
                       disabled={mk_disabled(has_position)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('y_m') ? navpose_msg.y_m : round(y_m, 3)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"y_m")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"y_m")}
@@ -604,7 +608,7 @@ class NepiIFNavPose extends Component {
                     <Input
                       id={"z_m"}
                       disabled={mk_disabled(has_position)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('z_m') ? navpose_msg.z_m : round(z_m, 3)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"z_m")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"z_m")}
@@ -613,7 +617,7 @@ class NepiIFNavPose extends Component {
 
 
                 { (has_pan_tilt === true ) ? 
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
                 : null}
 
                 { (has_pan_tilt === true ) ?       
@@ -621,7 +625,7 @@ class NepiIFNavPose extends Component {
                     <Input
                       id={"tilt_deg"}
                       disabled={mk_disabled(has_pan_tilt)}
-                      style={{ width: "45%", float: "left" }}
+                      className="nepi-pair__first"
                       value={this.dirtyFields.has('tilt_deg') ? navpose_msg.tilt_deg : round(tilt_deg, 2)}
                       onChange= {(event) => this.onUpdateInputNavposeValue(event,"tilt_deg")}
                       onKeyDown= {(event) => this.onKeySaveInputNavposeValue(event,"tilt_deg")}
@@ -728,7 +732,7 @@ class NepiIFNavPose extends Component {
                 : null }
                 
                 {(show_save_menu) ?
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
                 : null }
                 {(show_save_menu) ?
                 
@@ -748,7 +752,7 @@ class NepiIFNavPose extends Component {
               <React.Fragment>
 
                 { (show_line === true) ?
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
                 : null }
 
                 {/* <Label title={title} labelStyle={{fontWeight: 'bold'}}/> */}

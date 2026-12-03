@@ -1,0 +1,720 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  Base element styles: what every element looks like before any class
+  applies. This replaces typography.js, which Page.js used to run in the
+  browser. It reproduces, rule for rule and in the same order, the CSS that
+  typography.js 0.16.17 generated for the RUI's settings, captured from the
+  running RUI in tools/reference/typography-generated.css. That CSS is
+  normalize.css v4.1.1 (MIT License, github.com/necolas/normalize.css, as
+  bundled by typography-normalize 0.14.0) followed by typography.js's own
+  rules. Selectors and selector groups are exactly as captured, so every
+  rule keeps its specificity, and a browser drops the same groups it
+  dropped before (a group holding a pseudo-element it does not know).
+
+  Colors are semantic tokens. The sizes a redesign tunes are tokens too:
+  the root font size and base line height, the heading sizes, the code and
+  table sizes, and the block spacing (see "Base type and rhythm" in
+  tokens.css). normalize.css's own reset values stay literal.
+
+  Direction A took the color out of the * rule and added a short section at
+  the end. body sets the text color (--nepi-color-body-text, the text
+  color) and every element inherits it, so an element that needs another
+  color sets it on itself and its contents follow. Form controls inherit
+  too, links take the link color, and :focus-visible draws the focus ring.
+
+  index.js loads this file right after tokens.css and before every other
+  stylesheet. typography.js's <style> used to come after all of them, so
+  where one of these rules and a class rule have the same specificity, the
+  class now wins instead. No rule here ties a nepi- class today; see
+  "Specificity notes" in STYLEGUIDE.md before adding a class that sets
+  display on an element with a hidden attribute, or padding on a checkbox.
+*/
+
+/* ---- normalize.css v4.1.1 ------------------------------------------- */
+
+html {
+  font-family: sans-serif;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+article,aside,details,figcaption,figure,footer,header,main,menu,nav,section,summary {
+  display: block;
+}
+
+audio,canvas,progress,video {
+  display: inline-block;
+}
+
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+
+progress {
+  vertical-align: baseline;
+}
+
+[hidden],template {
+  display: none;
+}
+
+a {
+  background-color: var(--nepi-color-link-bg);
+  -webkit-text-decoration-skip: objects;
+}
+
+a:active,a:hover {
+  outline-width: 0;
+}
+
+abbr[title] {
+  border-bottom: none;
+  text-decoration: underline;
+  text-decoration: underline dotted;
+}
+
+b,strong {
+  font-weight: inherit;
+  font-weight: bolder;
+}
+
+dfn {
+  font-style: italic;
+}
+
+h1 {
+  font-size: 2em;
+  margin: .67em 0;
+}
+
+mark {
+  background-color: var(--nepi-color-mark-bg);
+  color: var(--nepi-color-mark-text);
+}
+
+small {
+  font-size: 80%;
+}
+
+sub,sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -.25em;
+}
+
+sup {
+  top: -.5em;
+}
+
+img {
+  border-style: none;
+}
+
+svg:not(:root) {
+  overflow: hidden;
+}
+
+code,kbd,pre,samp {
+  font-family: monospace,monospace;
+  font-size: 1em;
+}
+
+figure {
+  margin: 1em 40px;
+}
+
+hr {
+  box-sizing: content-box;
+  height: 0;
+  overflow: visible;
+}
+
+button,input,optgroup,select,textarea {
+  font: inherit;
+  margin: 0;
+}
+
+optgroup {
+  font-weight: 700;
+}
+
+button,input {
+  overflow: visible;
+}
+
+button,select {
+  text-transform: none;
+}
+
+[type=reset],[type=submit],button,html [type=button] {
+  -webkit-appearance: button;
+}
+
+[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring {
+  outline: 1px dotted var(--nepi-color-button-focus-ring);
+}
+
+fieldset {
+  border: 1px solid var(--nepi-color-fieldset-border);
+  margin: 0 2px;
+  padding: .35em .625em .75em;
+}
+
+legend {
+  box-sizing: border-box;
+  color: inherit;
+  display: table;
+  max-width: 100%;
+  padding: 0;
+  white-space: normal;
+}
+
+textarea {
+  overflow: auto;
+}
+
+[type=checkbox],[type=radio] {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+[type=search] {
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
+}
+
+[type=search]::-webkit-search-cancel-button,[type=search]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+::-webkit-input-placeholder {
+  color: inherit;
+  opacity: .54;
+}
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  font: inherit;
+}
+
+/* ---- typography.js 0.16.17 ------------------------------------------ */
+
+html {
+  font: var(--nepi-font-size-root)/var(--nepi-line-height-regular) 'Roboto',sans-serif;
+  box-sizing: border-box;
+  overflow-y: scroll;
+}
+
+* {
+  box-sizing: inherit;
+}
+
+*:before {
+  box-sizing: inherit;
+}
+
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  color: var(--nepi-color-body-text);
+  font-family: 'Roboto',sans-serif;
+  font-weight: 400;
+  word-wrap: break-word;
+  font-kerning: normal;
+  -moz-font-feature-settings: "kern", "liga", "clig", "calt";
+  -ms-font-feature-settings: "kern", "liga", "clig", "calt";
+  -webkit-font-feature-settings: "kern", "liga", "clig", "calt";
+  font-feature-settings: "kern", "liga", "clig", "calt";
+}
+
+img {
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+h1 {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  color: inherit;
+  font-family: 'Roboto',sans-serif;
+  font-weight: 700;
+  text-rendering: optimizeLegibility;
+  font-size: var(--nepi-font-size-h1);
+  line-height: var(--nepi-line-height-heading);
+}
+
+h2 {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  color: inherit;
+  font-family: 'Roboto',sans-serif;
+  font-weight: 700;
+  text-rendering: optimizeLegibility;
+  font-size: var(--nepi-font-size-h2);
+  line-height: var(--nepi-line-height-heading);
+}
+
+h3 {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  color: inherit;
+  font-family: 'Roboto',sans-serif;
+  font-weight: 700;
+  text-rendering: optimizeLegibility;
+  font-size: var(--nepi-font-size-h3);
+  line-height: var(--nepi-line-height-heading);
+}
+
+h4 {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  color: inherit;
+  font-family: 'Roboto',sans-serif;
+  font-weight: 700;
+  text-rendering: optimizeLegibility;
+  font-size: var(--nepi-font-size-h4);
+  line-height: var(--nepi-line-height-heading);
+}
+
+h5 {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  color: inherit;
+  font-family: 'Roboto',sans-serif;
+  font-weight: 700;
+  text-rendering: optimizeLegibility;
+  font-size: var(--nepi-font-size-h5);
+  line-height: var(--nepi-line-height-heading);
+}
+
+h6 {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  color: inherit;
+  font-family: 'Roboto',sans-serif;
+  font-weight: 700;
+  text-rendering: optimizeLegibility;
+  font-size: var(--nepi-font-size-h6);
+  line-height: var(--nepi-line-height-heading);
+}
+
+hgroup {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+ul {
+  margin-left: var(--nepi-space-block-indent);
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  list-style-position: outside;
+  list-style-image: none;
+}
+
+ol {
+  margin-left: var(--nepi-space-block-indent);
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  list-style-position: outside;
+  list-style-image: none;
+}
+
+dl {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+dd {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+p {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+figure {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+pre {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  font-size: var(--nepi-font-size-code);
+  line-height: var(--nepi-line-height-rhythm);
+}
+
+table {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+  font-size: var(--nepi-font-size-table);
+  line-height: var(--nepi-line-height-rhythm);
+  border-collapse: collapse;
+  width: 100%;
+}
+
+fieldset {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+blockquote {
+  margin-left: var(--nepi-space-block-indent);
+  margin-right: var(--nepi-space-block-indent);
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+form {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+noscript {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+iframe {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+hr {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: calc(var(--nepi-space-block) - 1px);
+  background: var(--nepi-color-hr);
+  border: none;
+  height: 1px;
+}
+
+address {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-bottom: var(--nepi-space-block);
+}
+
+b {
+  font-weight: 700;
+}
+
+strong {
+  font-weight: 700;
+}
+
+dt {
+  font-weight: 700;
+}
+
+th {
+  font-weight: 700;
+}
+
+li {
+  margin-bottom: calc(var(--nepi-space-block) / 2);
+}
+
+ol li {
+  padding-left: 0;
+}
+
+ul li {
+  padding-left: 0;
+}
+
+li > ol {
+  margin-left: var(--nepi-space-block-indent);
+  margin-bottom: calc(var(--nepi-space-block) / 2);
+  margin-top: calc(var(--nepi-space-block) / 2);
+}
+
+li > ul {
+  margin-left: var(--nepi-space-block-indent);
+  margin-bottom: calc(var(--nepi-space-block) / 2);
+  margin-top: calc(var(--nepi-space-block) / 2);
+}
+
+blockquote *:last-child {
+  margin-bottom: 0;
+}
+
+li *:last-child {
+  margin-bottom: 0;
+}
+
+p *:last-child {
+  margin-bottom: 0;
+}
+
+li > p {
+  margin-bottom: calc(var(--nepi-space-block) / 2);
+}
+
+code {
+  font-size: var(--nepi-font-size-code);
+  line-height: var(--nepi-line-height-rhythm);
+}
+
+kbd {
+  font-size: var(--nepi-font-size-code);
+  line-height: var(--nepi-line-height-rhythm);
+}
+
+samp {
+  font-size: var(--nepi-font-size-code);
+  line-height: var(--nepi-line-height-rhythm);
+}
+
+abbr {
+  border-bottom: 1px dotted var(--nepi-color-abbr-underline);
+  cursor: help;
+}
+
+acronym {
+  border-bottom: 1px dotted var(--nepi-color-abbr-underline);
+  cursor: help;
+}
+
+abbr[title] {
+  border-bottom: 1px dotted var(--nepi-color-abbr-underline);
+  cursor: help;
+  text-decoration: none;
+}
+
+thead {
+  text-align: left;
+}
+
+td,th {
+  text-align: left;
+  border-bottom: 1px solid var(--nepi-color-table-rule);
+  font-feature-settings: "tnum";
+  -moz-font-feature-settings: "tnum";
+  -ms-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+  padding-left: var(--nepi-space-cell-x);
+  padding-right: var(--nepi-space-cell-x);
+  padding-top: var(--nepi-space-cell-y);
+  padding-bottom: calc(var(--nepi-space-cell-y) - 1px);
+}
+
+th:first-child,td:first-child {
+  padding-left: 0;
+}
+
+th:last-child,td:last-child {
+  padding-right: 0;
+}
+
+/* ---- Direction A ---------------------------------------------------- */
+
+/* Browsers give form controls their own text color instead of inheriting
+   one. These take the color of the text they sit in, as everything else
+   now does; Button, Input, Select and the other primitives set their own
+   through their classes. */
+button,input,optgroup,select,textarea {
+  color: inherit;
+}
+
+/* Links in text: the link color, underlined, on hover too. Nav links set
+   their own look (Nav.css). */
+a {
+  color: var(--nepi-color-link);
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* The native range input (the PTX jog speed) in the slider track color,
+   with a hit area at least size-target-min tall; the browser centers the
+   track in it. */
+input[type=range] {
+  height: var(--nepi-size-target-min);
+  accent-color: var(--nepi-color-slider-track);
+}
+
+/* Every element that can take focus shows a ring when the browser judges
+   the focus worth showing (the keyboard, mostly). Input and Select draw
+   theirs as a border and halo instead, and the toggle on its thumb. */
+:focus-visible {
+  outline: var(--nepi-focus-ring-width) solid var(--nepi-color-focus-ring);
+  outline-offset: var(--nepi-focus-ring-offset);
+}

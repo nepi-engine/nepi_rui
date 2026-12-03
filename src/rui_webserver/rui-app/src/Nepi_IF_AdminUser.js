@@ -25,7 +25,6 @@ import AsyncToggle from "./AsyncToggle"
 //import Button, { ButtonMenu } from "./Button"
 import { Columns, Column } from "./Columns"
 import Label from "./Label"
-import Styles from "./Styles"
 
 
 
@@ -79,7 +78,7 @@ class NepiIFAdminUser extends Component {
 
       <React.Fragment>
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
                         <div style={{ width: '80%' }} >
  
 
@@ -130,7 +129,7 @@ class NepiIFAdminUser extends Component {
 
 
 
-               <div style={{ display: 'flex' }}>
+               <div className="nepi-flex-row">
                         <div style={{ width: '60%' }} >
  
 
@@ -153,7 +152,7 @@ class NepiIFAdminUser extends Component {
                   </div>
 
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
                 
 
@@ -200,7 +199,7 @@ class NepiIFAdminUser extends Component {
 
           <React.Fragment>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
                 <Label title={title} />
                 {this.renderAdminUser()}
 

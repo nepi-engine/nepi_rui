@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import BooleanIndicator from "./BooleanIndicator"
 import { Column, Columns } from "./Columns"
 import { round } from "./Utilities"
@@ -211,9 +210,9 @@ class NepiIFServoAxisData extends Component {
     return (
       <React.Fragment key={motor_name + '_data_row'}>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
-        <Label title={motor_name} style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}/>
+        <Label title={motor_name} align={"left"} textAlign={"left"}/>
 
         <Columns>
           <Column>

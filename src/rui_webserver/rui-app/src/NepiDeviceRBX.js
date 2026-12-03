@@ -101,6 +101,7 @@ class NepiDeviceRBX extends Component {
       // viewer's topic list (getViewerImageTopics). enabled_image_sources is a
       // comma-separated topic allowlist, or empty for "unrestricted".
       rbxSettingsListener: null,
+      rbxSettingsTopic: null,
       settingsNamesList: [],
       settingsValuesDict: {},
       enabled_image_sources: "",
@@ -162,6 +163,14 @@ class NepiDeviceRBX extends Component {
       home_long: message.home_long,
       home_alt: message.home_alt
     })
+    // Follow the settings topic the device itself reports, if it differs
+    // from the one derived on selection (see updateRbxSettingsListener).
+    if (message.settings_topic) {
+      const settingsStatusTopic = message.settings_topic + "/status"
+      if (settingsStatusTopic !== this.state.rbxSettingsTopic) {
+        this.updateRbxSettingsListener(settingsStatusTopic)
+      }
+    }
     // Rebuild the Mode/State/Setup Action menus on the first status message
     // and whenever a list changes.
     const states = (message.state_options !== undefined) ? message.state_options : []
@@ -224,17 +233,25 @@ class NepiDeviceRBX extends Component {
     this.setState({ settingsNamesList: names, settingsValuesDict: valuesDict, enabled_image_sources: enabled })
   }
 
-  updateRbxSettingsListener(rbxNamespace) {
+  // The device's settings live at the DEVICE node, not under its /rbx
+  // namespace: RBX status reports them as settings_topic
+  // ("<node>/settings"), and nothing publishes <ns>/rbx/settings/status.
+  // Subscribing there left settingsNamesList empty, so the Teleop control
+  // type (gated on the teleop_movement_enabled Setting) never appeared and
+  // the autonomous_movement_enabled gate was ignored. Called with the
+  // derived "<node>/settings/status" on device selection, then again from
+  // infoListener if the status reports a different settings_topic.
+  updateRbxSettingsListener(settingsStatusTopic) {
     if (this.state.rbxSettingsListener) {
       this.state.rbxSettingsListener.unsubscribe()
-      this.setState({ rbxSettingsListener: null, settingsNamesList: [], settingsValuesDict: {}, enabled_image_sources: "" })
+      this.setState({ rbxSettingsListener: null, rbxSettingsTopic: null, settingsNamesList: [], settingsValuesDict: {}, enabled_image_sources: "" })
     }
-    if (rbxNamespace !== null && rbxNamespace !== '' && rbxNamespace !== 'None') {
+    if (settingsStatusTopic !== null && settingsStatusTopic !== '' && settingsStatusTopic.indexOf('None') === -1) {
       var listener = this.props.ros.setupSettingsStatusListener(
-        rbxNamespace + "/settings/status",
+        settingsStatusTopic,
         this.rbxSettingsListenerCb
       )
-      this.setState({ rbxSettingsListener: listener })
+      this.setState({ rbxSettingsListener: listener, rbxSettingsTopic: settingsStatusTopic })
     }
   }
 
@@ -301,7 +318,8 @@ class NepiDeviceRBX extends Component {
     if (prevState.currentRBXNamespace !== currentRBXNamespace && currentRBXNamespace !== null) {
       if (currentRBXNamespace.indexOf('null') === -1) {
         this.updateInfoListener()
-        this.updateRbxSettingsListener(currentRBXNamespace)
+        // Device node namespace = the RBX namespace without its trailing /rbx
+        this.updateRbxSettingsListener(currentRBXNamespace.replace(/\/rbx$/, '') + "/settings/status")
         this.updateRobotLinkListener(currentRBXNamespace)
       }
     }
@@ -414,6 +432,7 @@ class NepiDeviceRBX extends Component {
       actions_list: null,
       rbxInfoListener: null,
       rbxSettingsListener: null,
+      rbxSettingsTopic: null,
       settingsNamesList: [],
       settingsValuesDict: {},
       enabled_image_sources: "",
@@ -450,7 +469,8 @@ class NepiDeviceRBX extends Component {
         this.setState(obj)
       }
       this.sendErrorBounds()
-      document.getElementById(event.target.id).style.color = Styles.vars.colors.black
+      document.getElementById(event.target.id).style.color = Styles.vars.color.inputText
+      document.getElementById(event.target.id).style.borderColor = ""
     }
   }
 
@@ -541,9 +561,9 @@ class NepiDeviceRBX extends Component {
               </Column>
             </Columns>
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }} />
+            <div className="nepi-divider" />
 
-            <label style={{ fontWeight: 'bold' }}>
+            <label className="nepi-field-label">
               {"GoTo Error Bounds"}
             </label>
 
@@ -589,8 +609,8 @@ class NepiDeviceRBX extends Component {
               </Column>
             </Columns>
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }} />
-            <label style={{ fontWeight: 'bold' }}>
+            <div className="nepi-divider" />
+            <label className="nepi-field-label">
               {"Home Location"}
             </label>
 

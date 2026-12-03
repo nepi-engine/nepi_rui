@@ -20,21 +20,18 @@
 
 // background.js
 import React from 'react';
-import backgroundImage from './assets/background.jpg'; // Import the image
+import backgroundImage from './assets/connecting_logo.png'; // The logo on transparent; Background.css sets the page color behind it
+import './Background.css';
 
 function Background() {
+  // The image URL comes from the import above, so it stays inline;
+  // Background.css has the rest.
   const pageStyle = {
     backgroundImage: `url(${backgroundImage})`, // Use the imported image URL
-    backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed',
-    backgroundSize: 'cover',
-    height: '100vh',
-    margin: 0,
-    padding: 0,
   };
 
   return (
-    <div style={pageStyle}>
+    <div className="nepi-background" style={pageStyle}>
       {/* Your page content goes here
       <h1>Welcome!</h1> */}
     </div>

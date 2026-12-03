@@ -27,10 +27,10 @@ import { Columns, Column } from "./Columns"
 import Select, { Option } from "./Select"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import RangeAdjustment from "./RangeAdjustment"
+import "./Nepi_IF_Controls.css"
 
 import { setElementStyleModified, clearElementStyleModified, onChangeSwitchStateValue } from "./Utilities"
 
@@ -244,8 +244,7 @@ class Nepi_IF_Controls extends Component {
     return (
       <div
         key={'control_group_' + group.name + '_' + group_index}
-        style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap',
-                 gap: 8, marginBottom: Styles.vars.spacing.xs }}>
+        className="nepi-controls__group">
         {group.controls.map((control_msg, index) => (
           <Nepi_IF_Control
             key={control_msg.name}

@@ -166,7 +166,8 @@ class SystemMgr extends Component {
 
   onChangeVehicleSubnet(event){
     const el = document.getElementById("VehicleSubnet")
-    el.style.color = "purple"
+    el.style.color = Styles.vars.color.inputUnvalidated
+    el.style.borderColor = Styles.vars.color.inputUnvalidated
     el.style.fontWeight = "bold"
     this.setState({ vehicle_subnet: event.target.value })
   }
@@ -178,7 +179,8 @@ class SystemMgr extends Component {
       // rejected: it is not committed and the box stays marked (purple/bold).
       if (prefix !== null){
         const el = document.getElementById("VehicleSubnet")
-        el.style.color = Styles.vars.colors.black
+        el.style.color = Styles.vars.color.inputText
+        el.style.borderColor = ""
         el.style.fontWeight = "normal"
         // Push the subnet plus the three IPs derived from it in a single batch
         // update.  Each IP keeps its current host octet and netmask and only
@@ -205,7 +207,8 @@ class SystemMgr extends Component {
 
   onChangeGateway(event){
     const el = document.getElementById("Gateway")
-    el.style.color = "purple"
+    el.style.color = Styles.vars.color.inputUnvalidated
+    el.style.borderColor = Styles.vars.color.inputUnvalidated
     el.style.fontWeight = "bold"
     this.setState({ update_gateway: event.target.value })
   }
@@ -217,7 +220,8 @@ class SystemMgr extends Component {
       // rejected: it is not committed and the box stays marked (purple/bold).
       if (ip !== null){
         const el = document.getElementById("Gateway")
-        el.style.color = Styles.vars.colors.black
+        el.style.color = Styles.vars.color.inputText
+        el.style.borderColor = ""
         el.style.fontWeight = "normal"
         // Push the subnet plus the three IPs derived from it in a single batch
         // update.  Each IP keeps its current host octet and netmask and only
@@ -477,7 +481,7 @@ class SystemMgr extends Component {
 
 
 
-            <div style={{ display: 'flex' }}>
+            <div className="nepi-flex-row">
                     <div style={{ width: '30%' }}>
 
 
@@ -513,7 +517,7 @@ class SystemMgr extends Component {
                     </div>
             </div>
 
-                <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                       {this.state.expand_armed === true ? 'Click Confirm Expand to expand the storage drive' : ''}
                     </label>
 
@@ -545,7 +549,7 @@ class SystemMgr extends Component {
 
 
       <Section title={"System Status"}>
-   <div style={{ display: 'flex' }}>
+   <div className="nepi-flex-row">
         <div style={{ width: '30%' }}>
 
         <Label title={"Heartbeat"}>
@@ -553,7 +557,7 @@ class SystemMgr extends Component {
         </Label>
 
                 <Label title={"Date Time"}></Label>
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {date_time_str}
         </label>  
 
@@ -585,7 +589,7 @@ class SystemMgr extends Component {
             </div>
         </div>
 
-    <div style={{ display: 'flex' }}>
+    <div className="nepi-flex-row">
         <div style={{ width: '30%' }}>
 
 
@@ -615,7 +619,7 @@ class SystemMgr extends Component {
         </div>               
 
                 <Label title={"Network Connections"}></Label>
-                <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                   {netlist}
                 </label> 
                                   
@@ -677,7 +681,7 @@ class SystemMgr extends Component {
                                
 
 
-            <div style={{ display: 'flex' }}>
+            <div className="nepi-flex-row">
                     <div style={{ width: '30%' }} >
 
 
@@ -692,19 +696,19 @@ class SystemMgr extends Component {
                                     />}
 
                                   {(nepi_service_running === false) ?
-                                    <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                                    <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                                       {'NEPI SERVICE NOT RUNNING'}
                                     </label> 
                                   : null }
 
                                   { this.renderSystemConfig(show_controls) }
 
-                                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                                <div className="nepi-divider"/>
 
 
                                 <div hidden={show_controls === false}>
 
-                                        <div style={{ display: 'flex' }}>
+                                        <div className="nepi-flex-row">
                                                     <div style={{ width: '30%' }}>
 
 
@@ -724,7 +728,7 @@ class SystemMgr extends Component {
                                                     </div>
 
                                                     <div style={{ width: '65%' }} >
-                                                        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                                                        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                                                           {update_message}
                                                         </label>
 

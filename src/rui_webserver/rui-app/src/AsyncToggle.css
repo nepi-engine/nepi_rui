@@ -22,65 +22,60 @@
   Pending-state overrides for AsyncToggle.
 
   AsyncToggle hands react-toggle the *requested* value so the thumb moves the
-  instant the operator clicks. That also moves the track color, which we do not
-  want -- color must keep reporting what the backend has actually confirmed.
-  These rules put the color back.
+  instant the operator clicks. That also moves the toggle's look, which we
+  do not want -- the look must keep reporting what the backend has actually
+  confirmed. These rules put the whole confirmed look back: the track's
+  fill and outline and the thumb's color and border. Only the thumb's
+  position moves early.
 
-  react-toggle drives color and position off one root class
-  (.react-toggle--checked) but through separate descendant selectors, so the
-  color can be pinned without touching the thumb's "left".
+  react-toggle drives look and position off one root class
+  (.react-toggle--checked) but through separate descendant selectors, so
+  the look can be pinned without touching the thumb's "left".
 
-  Colors are react-toggle 4.0.2's own literals, NOT the NEPI palette in
-  Styles.js, so a confirmed toggle looks exactly as it does today:
-    track  off #4D4D4D (hover #000000)   on #19AB27 (hover #128D15)
-    thumb border  off #4D4D4D            on #19AB27
+  The colors are the --nepi-color-toggle-* tokens in styles/tokens.css,
+  the same tokens styles/third-party.css applies to every toggle:
+    off  an outlined track (toggle-track-off-border), the light thumb
+    on   a filled track (toggle-track-on), the dark thumb
 
-  Every rule below outranks the react-toggle rule it overrides on specificity
-  alone, so bundle order does not matter. None of them mention "left".
+  Every rule below outranks, on specificity alone, both the react-toggle
+  rule it overrides and third-party.css's copy of it (one class more
+  specific than react-toggle's), so bundle order does not matter. None of
+  them mention "left".
 */
 
 .nepi-async-toggle {
   display: inline-block;
 }
 
-/* Requested ON, backend still says OFF -- show the OFF colors. */
+/* Requested ON, backend still says OFF -- show the whole OFF look. */
 .nepi-async-toggle--pending-on .react-toggle.react-toggle--checked .react-toggle-track {
-  background-color: #4D4D4D;
+  background-color: var(--nepi-color-toggle-track-off);
+  box-shadow: inset 0 0 0 2px var(--nepi-color-toggle-track-off-border);
 }
 
 .nepi-async-toggle--pending-on .react-toggle.react-toggle--checked:hover:not(.react-toggle--disabled) .react-toggle-track {
-  background-color: #000000;
+  background-color: var(--nepi-color-toggle-track-off-hover);
 }
 
 .nepi-async-toggle--pending-on .react-toggle.react-toggle--checked .react-toggle-thumb {
-  border-color: #4D4D4D;
+  border-color: var(--nepi-color-toggle-thumb-border-off);
+  background-color: var(--nepi-color-toggle-thumb);
 }
 
-.nepi-async-toggle--pending-on .react-toggle.react-toggle--checked .react-toggle-track-check {
-  opacity: 0;
-}
-
-.nepi-async-toggle--pending-on .react-toggle.react-toggle--checked .react-toggle-track-x {
-  opacity: 1;
-}
-
-/* Requested OFF, backend still says ON -- show the ON colors. */
+/* Requested OFF, backend still says ON -- show the whole ON look. */
 .nepi-async-toggle--pending-off .react-toggle .react-toggle-track {
-  background-color: #19AB27;
+  background-color: var(--nepi-color-toggle-track-on);
+  box-shadow: none;
 }
 
-.nepi-async-toggle--pending-off .react-toggle:hover:not(.react-toggle--disabled) .react-toggle-track {
-  background-color: #128D15;
+/* .react-toggle-track twice: third-party.css's hover rule has the same
+   classes plus one, so without it the two would tie and order would
+   decide. */
+.nepi-async-toggle--pending-off .react-toggle:hover:not(.react-toggle--disabled) .react-toggle-track.react-toggle-track {
+  background-color: var(--nepi-color-toggle-track-on-hover);
 }
 
 .nepi-async-toggle--pending-off .react-toggle .react-toggle-thumb {
-  border-color: #19AB27;
-}
-
-.nepi-async-toggle--pending-off .react-toggle .react-toggle-track-check {
-  opacity: 1;
-}
-
-.nepi-async-toggle--pending-off .react-toggle .react-toggle-track-x {
-  opacity: 0;
+  border-color: var(--nepi-color-toggle-thumb-border-on);
+  background-color: var(--nepi-color-toggle-thumb-on);
 }

@@ -25,7 +25,6 @@ import Toggle from "react-toggle"
 import AsyncToggle from "./AsyncToggle"
 import Label from "./Label"
 import { Column, Columns } from "./Columns"
-import Styles from "./Styles"
 import Select from "./Select"
 import Input from "./Input"
 import { SliderAdjustment } from "./AdjustmentWidgets"
@@ -390,10 +389,10 @@ class Nepi_IF_Settings extends Component {
         <React.Fragment>
        
       
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
           
                   <Label title={"Current Settings"} />
-                  <pre style={{ height: settingsHeightStr, overflowY: "auto" }}>
+                  <pre className="nepi-scroll-box" style={{ height: settingsHeightStr }}>
                     {settingsStr}
                   </pre>
 

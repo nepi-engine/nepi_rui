@@ -33,6 +33,7 @@ import Label from "./Label"
 // This "handle" is for adding a tooltip to the slider
 import "rc-slider/assets/index.css"
 import "rc-tooltip/assets/bootstrap.css"
+import "./AdjustmentWidgets.css"
 const handle = props => {
   const { value, dragging, index, ...restProps } = props
   return (
@@ -48,73 +49,6 @@ const handle = props => {
   )
 }
 const Handle = Slider.Handle
-
-const styles = Styles.Create({
-  root: {
-    marginTop: Styles.vars.spacing.regular
-  },
-  rootTight: {
-    marginTop: 0
-  },
-  label: {
-    flex: 1,
-    textAlign: "left"
-  },
-  input: {
-    flex: 0.5,
-    textAlign: "left",
-    width: "4em",
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    backgroundColor: Styles.vars.colors.white
-  },
-  slider: {
-    flex: 1.5,
-    marginTop: Styles.vars.spacing.xs,
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    textAlign: "right",
-  },
-  disabled_slider: {
-    flex: 1.5,
-    marginTop: Styles.vars.spacing.xs,
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    textAlign: "right",
-    backgroundColor: Styles.vars.colors.default_dark    
-  },
-  vertical_slider: {
-    flex: 0.2,
-    marginTop: Styles.vars.spacing.xs,
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    textAlign: "right",    
-  },
-  invisible_slider_input: {
-    flex: 1,
-    textAlign: "left",
-    width: "5em",
-    //marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-  },    
-  invisible_slider: {
-    marginTop: Styles.vars.spacing.xs,
-    marginRight: Styles.vars.spacing.none,
-    marginLeft: Styles.vars.spacing.none,
-    flex: 0.05, // Must give it some horizontal extent or it always jumps to zero on selection
-    textAlign: "left",
-  },
-  drop_down: {
-    flex: 1,
-    textAlign: "center"
-  },
-  drop_down_narrow:
-  {
-    flex: 0.88,
-    textAlign: "center"
-  }
-
-})
 
 // Function for sending updated state through rosbridge
 function sendUpdate(props, new_value, throttle) {
@@ -292,7 +226,7 @@ class SliderAdjustment extends Component {
   render() {
     const { noMargin, displayDecimals } = this.props
     var roundingVal = (displayDecimals)? 10**displayDecimals : 1
-    var marginStyle = (noMargin? {marginTop: 0} : null )
+    var rowClass = (noMargin? "nepi-adjustment nepi-adjustment--tight" : "nepi-adjustment" )
     var newSliderVal = this.props.stepMapping? 
       this.props.adjustment : Math.round((this.props.adjustment/this.props.scaled) * roundingVal) / roundingVal
     if (this.props.reverse === true) {
@@ -308,35 +242,35 @@ class SliderAdjustment extends Component {
       newInputVal = newInputVal.toString() + this.props.unit
     }
 
-    var sliderStyle = styles.slider 
+    var sliderClass = "nepi-adjustment__control nepi-slider-adjustment__slider"
+    var sliderStyle = undefined
     var handleStyle = {} // Default
     var trackStyle = {} // Default
     var railStyle = {} // Default
     
     if (this.props.invisibleSlider) {
-      sliderStyle = styles.invisible_slider
-      handleStyle = {backgroundColor: Styles.vars.colors.default_dark, borderWidth: "0px"}
-      trackStyle = {backgroundColor: Styles.vars.colors.default_dark, borderWidth: "0px"}
-      railStyle = {backgroundColor: Styles.vars.colors.default_dark, borderWidth: "0px"}
+      sliderClass = "nepi-slider-adjustment__invisible-slider"
     }
     else if (this.props.vertical) {
-      sliderStyle = { ...styles.vertical_slider, height: this.props.verticalHeight }
+      sliderClass = "nepi-adjustment__control nepi-slider-adjustment__slider nepi-slider-adjustment__slider--vertical"
+      sliderStyle = { height: this.props.verticalHeight }
     }
     else if (this.props.disabled) {
-      handleStyle = {backgroundColor: Styles.vars.colors.default_dark}
-      sliderStyle = styles.disabled_slider
+      handleStyle = {backgroundColor: Styles.vars.color.sliderDisabledHandleBg}
+      sliderClass = "nepi-adjustment__control nepi-slider-adjustment__slider nepi-slider-adjustment__slider--disabled"
     }
 
     return (
-      <div style={{ display: "flex", ...styles.root, ...marginStyle}}>
+      <div className={rowClass}>
         {(this.props.noLabel)?
           null :
           <Tooltip placement="bottomRight" overlay={this.props.tooltip}>
-            <label style={styles.label}>{this.props.title}</label>
+            <label className="nepi-adjustment__label">{this.props.title}</label>
           </Tooltip>
         }
         <Slider
           ref={this.focusReference}
+          className={sliderClass}
           style={sliderStyle}
           disabled={this.props.disabled}
           value={newSliderVal}
@@ -354,7 +288,7 @@ class SliderAdjustment extends Component {
         {(this.props.noTextBox)?
           null :
           <Input
-            style={(this.props.invisibleSlider === true)? styles.invisible_slider_input : styles.input}
+            className={(this.props.invisibleSlider === true)? "nepi-slider-adjustment__invisible-value" : "nepi-slider-adjustment__value"}
             disabled={true}
             value={newInputVal}
           />
@@ -410,18 +344,18 @@ class DropdownAdjustment extends Component {
 
   render() {
     const { noMargin } = this.props
-    var marginStyle = (noMargin? {marginTop: 0} : null )
+    var rowClass = (noMargin? "nepi-adjustment nepi-adjustment--tight" : "nepi-adjustment" )
     return (
-      <div style={{ display: "flex", ...styles.root, ...marginStyle}}>
+      <div className={rowClass}>
         <Tooltip placement="bottomRight" overlay={this.props.tooltip}>
-          <label style={styles.label}>{this.props.title}</label>
+          <label className="nepi-adjustment__label">{this.props.title}</label>
         </Tooltip>
         <Select
           ref={this.focusReference}
           id="topicSelect_0"
           onChange={this.onSelectionChange}
           value={this.props.entries[this.props.adjustment]}
-          style={this.props.narrow? styles.drop_down_narrow : styles.drop_down}
+          className={this.props.narrow? "nepi-dropdown-adjustment__select nepi-dropdown-adjustment__select--narrow" : "nepi-dropdown-adjustment__select"}
         >
           {this.createOptions(this.props.entries)}
         </Select>

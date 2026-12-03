@@ -144,7 +144,7 @@ export function rgbToIindicatorColor(r, g, b){
         const color_hex = rgbToHex(r, g, b)
       const indicator_color = {
         backgroundColor: color_hex,
-        color: Styles.vars.colors.black
+        color: Styles.vars.color.indicatorText
       }
   return indicator_color
 }
@@ -563,7 +563,8 @@ export function onUpdateSetStateValue(event,stateVarStr) {
   var obj  = {}
   obj[key] = value
   this.setState(obj)
-  document.getElementById(event.target.id).style.color = Styles.vars.colors.red
+  document.getElementById(event.target.id).style.color = Styles.vars.color.inputModified
+  document.getElementById(event.target.id).style.borderColor = Styles.vars.color.inputModified
   this.render()
 }
 
@@ -573,7 +574,8 @@ export function onUpdateSetStateNestedValue(event,stateVarStr) {
   var obj  = {}
   obj[key] = value
   this.setState(obj)
-  document.getElementById(event.target.id).style.color = Styles.vars.colors.red
+  document.getElementById(event.target.id).style.color = Styles.vars.color.inputModified
+  document.getElementById(event.target.id).style.borderColor = Styles.vars.color.inputModified
   this.render()
 }
 
@@ -589,7 +591,8 @@ export function onEnterSendIntValue(event, namespace) {
     if (!isNaN(value)){
       sendIntMsg(namespace,value)
     }
-    document.getElementById(event.target.id).style.color = Styles.vars.colors.black
+    document.getElementById(event.target.id).style.color = Styles.vars.color.inputText
+    document.getElementById(event.target.id).style.borderColor = ""
   }
 }
 
@@ -613,7 +616,8 @@ export function onEnterSendFloatValue(event, namespace) {
     if (!isNaN(value)){
       sendFloatMsg(namespace,value)
     }
-    document.getElementById(event.target.id).style.color = Styles.vars.colors.black
+    document.getElementById(event.target.id).style.color = Styles.vars.color.inputText
+    document.getElementById(event.target.id).style.borderColor = ""
   }
 }
 
@@ -626,7 +630,8 @@ export function onEnterSetStateFloatValue(event, stateVarStr) {
       obj[key] = value
       this.setState(obj)
     }
-    document.getElementById(event.target.id).style.color = Styles.vars.colors.black
+    document.getElementById(event.target.id).style.color = Styles.vars.color.inputText
+    document.getElementById(event.target.id).style.borderColor = ""
   }
 }
 
@@ -650,18 +655,21 @@ export function onUpdateSetStateNestedFloatValue(component, event, stateVarStr) 
   component.setState(newState);
 
   const input = document.getElementById(event.target.id);
-  if (input) input.style.color = isNaN(floatVal) ? 'red' : 'black';
+  if (input) input.style.color = isNaN(floatVal) ? Styles.vars.color.inputInvalid : Styles.vars.color.inputText;
+  if (input) input.style.borderColor = isNaN(floatVal) ? Styles.vars.color.inputInvalid : "";
 }
 
 /////////////////////////////
 // STYLE FUNCTIONS
 export function setElementStyleModified(e) {
-  e.style.color = Styles.vars.colors.red
+  e.style.color = Styles.vars.color.inputModified
+  e.style.borderColor = Styles.vars.color.inputModified
   e.style.fontWeight = "bold"
 }
 
 export function clearElementStyleModified(e) {
-  e.style.color = Styles.vars.colors.black
+  e.style.color = Styles.vars.color.inputText
+  e.style.borderColor = ""
   e.style.fontWeight = "normal"
 }
 

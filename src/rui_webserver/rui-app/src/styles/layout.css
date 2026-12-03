@@ -1,0 +1,367 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  Shared layout patterns: the classes that recur across many files, in the
+  Direction A look (tools/reference/direction-a-spec.txt). Styles that
+  belong to one component live in the stylesheet next to it instead
+  (Button.css beside Button.js).
+
+  index.js loads this file after tokens.css and base.css and before every
+  component stylesheet. Where a rule here has to win over a primitive's own
+  rule, it names both classes (for example .nepi-select.nepi-pick-list__arrow),
+  so the result never depends on stylesheet order.
+
+  None of these classes sets display on an element that can carry a hidden
+  attribute: a class that did would beat normalize's [hidden] and show it.
+*/
+
+/* ---- Dividers (decorative) ----------------------------------------- */
+
+/* The 1px rule between groups of controls. */
+.nepi-divider {
+  border-top: var(--nepi-border-width) solid var(--nepi-color-divider);
+  margin-top: var(--nepi-space-medium);
+  margin-bottom: var(--nepi-space-xs);
+}
+
+/* The divider above the process selector (looks like the plain one). */
+.nepi-divider--muted {
+  border-top-color: var(--nepi-color-divider-muted);
+}
+
+/* A divider that keeps only its spacing: its rule is transparent. */
+.nepi-divider--blend {
+  border-top-color: var(--nepi-color-divider-blend);
+}
+
+/* A divider's spacing without the rule. */
+.nepi-spacer {
+  margin-top: var(--nepi-space-medium);
+  margin-bottom: var(--nepi-space-xs);
+}
+
+/* ---- Labels -------------------------------------------------------- */
+
+/* The caption over a field or a group of fields. */
+.nepi-field-label {
+  color: var(--nepi-color-field-label);
+  font-size: var(--nepi-font-size-label);
+  font-weight: var(--nepi-font-weight-medium);
+}
+
+/* ---- Rows and value pairs ---------------------------------------------- */
+
+/* Cells side by side. The cells' widths are per layout and stay inline. */
+.nepi-flex-row {
+  display: flex;
+}
+
+/* The two-column value layout, such as pan and tilt: two columns at
+   --nepi-pair-width with the rest of the row between them, aligned to the
+   top. Label.js adds the --pair modifier to its content when its children
+   are pair cells, so only those rows become flex rows. A row with a single
+   value uses only the first column. Per-page inline widths still apply. */
+.nepi-label__content--pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.nepi-pair__first {
+  width: var(--nepi-pair-width);
+}
+
+.nepi-pair__second {
+  width: var(--nepi-pair-width);
+  margin-left: auto;
+}
+
+/* The column headings above a value pair. */
+.nepi-pair__heading {
+  width: var(--nepi-pair-width);
+}
+
+.nepi-pair__heading--end {
+  margin-left: auto;
+}
+
+/* ---- Scroll boxes and logs ----------------------------------------- */
+
+/* A box that scrolls its overflow, in the code font. Its height is the
+   height of its content (content-box), so the padding never eats into the
+   one-off inline heights pages give it; the box grows by its padding and
+   border instead. */
+.nepi-scroll-box {
+  box-sizing: content-box;
+  overflow-y: auto;
+  padding: 12px var(--nepi-space-regular);
+  background-color: var(--nepi-color-scroll-box-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-scroll-box-border);
+  border-radius: var(--nepi-radius-popover);
+  color: var(--nepi-color-scroll-box-text);
+  font-family: monospace, monospace;
+  font-size: var(--nepi-font-size-code);
+}
+
+/* An empty box is a spacer (the Dashboard's 71px and 0px, the Data page's
+   34px and 19px): it keeps exactly its inline height, with no padding or
+   border added, and draws nothing. */
+.nepi-scroll-box:empty {
+  padding: 0;
+  border: 0;
+  visibility: hidden;
+}
+
+.nepi-scroll-box--tall {
+  height: var(--nepi-scroll-box-height-tall);
+}
+
+.nepi-scroll-box--medium {
+  height: var(--nepi-scroll-box-height-medium);
+}
+
+/* One line of status text: with its padding and border, 35px, about the
+   height of a read-only value box (34px). The line token stays 25px. */
+.nepi-scroll-box--line {
+  height: var(--nepi-scroll-box-height-line);
+  padding: var(--nepi-space-xs) 12px;
+}
+
+/* ---- Pick lists ---------------------------------------------------- */
+
+/* An expanding selector: a header bar holding a narrow Select (the arrow)
+   that shows or hides a list of clickable items. There is no element
+   around the two, so the header and the list body are two rounded boxes,
+   2px apart. */
+.nepi-pick-list__header {
+  min-height: var(--nepi-size-item);
+  padding: 0 var(--nepi-space-small);
+  background-color: var(--nepi-color-pick-list-header-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+  border-radius: var(--nepi-radius-popover);
+  color: var(--nepi-color-pick-list-header-text);
+  font-size: var(--nepi-font-size-small);
+  font-weight: var(--nepi-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--nepi-tracking-caps);
+  cursor: pointer;
+}
+
+/* The read-only comms order list. */
+.nepi-pick-list__header--readonly {
+  background-color: var(--nepi-color-pick-list-readonly-bg);
+  border-color: var(--nepi-color-pick-list-readonly-border);
+}
+
+/* The arrow matches the header it sits in. Names .nepi-select as well, to
+   outrank Select's own look. It is a picture only: it has no options, so
+   clicks pass through it to the header, which opens and closes the list
+   (a click on the Select itself would open an empty dropdown instead). */
+.nepi-select.nepi-pick-list__arrow {
+  pointer-events: none;
+  width: var(--nepi-pick-list-arrow-width);
+  min-height: 0;
+  height: calc(var(--nepi-size-item) - 2 * var(--nepi-border-width));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.nepi-select.nepi-pick-list__arrow--readonly {
+  background: none;
+}
+
+/* The list body: the element right after the header that holds the items
+   (most lists wrap them in a <div hidden={...}>). Lists whose items follow
+   the header directly have no body box. */
+.nepi-pick-list__header + div:not(.nepi-pick-list__item) {
+  margin-top: 2px;
+  padding: var(--nepi-space-xs);
+  background-color: var(--nepi-color-pick-list-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+  border-radius: var(--nepi-radius-popover);
+}
+
+/* An item. Its ::before is a marker box, empty unless the item is on, so
+   every name starts at the same place. Its 1px border takes the color of
+   its background until a state gives it one. The typography resets matter
+   where items sit inside the header (the app selector). */
+.nepi-pick-list__item {
+  display: flex;
+  align-items: center;
+  min-height: var(--nepi-size-item);
+  padding: var(--nepi-space-small) 10px;
+  border: var(--nepi-border-width) solid var(--nepi-color-pick-list-bg);
+  border-radius: var(--nepi-radius-item);
+  background-color: var(--nepi-color-pick-list-bg);
+  color: var(--nepi-color-pick-list-text);
+  font-size: var(--nepi-font-size-label);
+  font-weight: var(--nepi-font-weight-regular);
+  text-transform: none;
+  letter-spacing: normal;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nepi-pick-list__item + .nepi-pick-list__item {
+  margin-top: 2px;
+}
+
+.nepi-pick-list__item::before {
+  content: "";
+  flex: 0 0 auto;
+  width: var(--nepi-size-marker);
+  height: var(--nepi-size-marker);
+  margin-right: var(--nepi-space-small);
+  border-radius: 50%;
+}
+
+.nepi-pick-list__item:hover {
+  background-color: var(--nepi-color-control-bg-hover);
+  border-color: var(--nepi-color-control-bg-hover);
+}
+
+/* On: active, included or current. A dot before the name; the plain
+   fill. */
+.nepi-pick-list__item--active {
+  background-color: var(--nepi-color-pick-list-active-bg);
+  border-color: var(--nepi-color-pick-list-active-bg);
+}
+
+.nepi-pick-list__item--active::before {
+  background-color: var(--nepi-color-pick-list-active-marker);
+}
+
+/* Selected: the item whose settings are shown. A tint and an outline. Two
+   classes, so hover does not take the tint away. An item can be on and
+   selected at once. */
+.nepi-pick-list__item.nepi-pick-list__item--selected {
+  background-color: var(--nepi-color-pick-list-selected-bg);
+  border-color: var(--nepi-color-pick-list-selected-border);
+}
+
+.nepi-pick-list__item.nepi-pick-list__item--readonly {
+  background-color: var(--nepi-color-pick-list-readonly-bg);
+  border-color: var(--nepi-color-pick-list-readonly-border);
+}
+
+/* The item's text. These are nested <body> elements: base.css's body rule
+   still gives them its font settings, and the class outranks it. It takes
+   the rest of the row. */
+.nepi-pick-list__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--nepi-color-pick-list-text);
+}
+
+/* Most lists put an Option (an <option> outside any select) inside the
+   text element, and their click handlers read the value from it
+   (event.target.value). It is drawn as plain item text, and stretched
+   over the item's padding and its marker strip (10px, the marker and the
+   8px after it) with negative margins and matching padding, so a click
+   anywhere inside the item's border lands on it. Its background is
+   transparent, so the marker and the item's state still show through. Two
+   classes, to outrank Select.css's option colors. */
+.nepi-pick-list__item .nepi-select__option {
+  margin: calc(-1 * var(--nepi-space-small)) -10px calc(-1 * var(--nepi-space-small)) calc(-10px - var(--nepi-size-marker) - var(--nepi-space-small));
+  padding: var(--nepi-space-small) 10px var(--nepi-space-small) calc(10px + var(--nepi-size-marker) + var(--nepi-space-small));
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The "Connecting" placeholder. */
+.nepi-pick-list__text--pending {
+  color: var(--nepi-color-pick-list-pending-text);
+  font-style: italic;
+}
+
+/* ---- Indicators ------------------------------------------------------ */
+
+/* A status dot. State shows by shape as well as color: on is a filled dot
+   with a halo, off a thin ring, pending a thick ring, error a filled
+   square. Used where a page draws its own dot (the NavPose components,
+   the nav sim app); BooleanIndicator draws the same on and off looks on
+   its Button. */
+.nepi-indicator {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--nepi-size-indicator);
+  height: var(--nepi-size-indicator);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.nepi-indicator--on {
+  background-color: var(--nepi-color-status-ok);
+  box-shadow: 0 0 0 var(--nepi-halo-width) var(--nepi-color-status-ok-halo);
+}
+
+.nepi-indicator--off {
+  border: 2px solid var(--nepi-color-status-off);
+}
+
+.nepi-indicator--pending {
+  border: 4px solid var(--nepi-color-status-pending);
+}
+
+.nepi-indicator--error {
+  border-radius: 3px;
+  background-color: var(--nepi-color-status-error);
+  box-shadow: 0 0 0 var(--nepi-halo-width) var(--nepi-color-status-error-halo);
+}
+
+/* ---- Adjustment rows ------------------------------------------------- */
+
+/* label | control | value, used by AdjustmentWidgets, AngleAdjustment,
+   EnableAdjustment, RangeAdjustment and RangeAdjustmentAbs. Each
+   component's own stylesheet sets the flex weights of its parts. */
+.nepi-adjustment {
+  display: flex;
+  align-items: center;
+  margin-top: var(--nepi-space-regular);
+}
+
+/* The noMargin prop. */
+.nepi-adjustment--tight {
+  margin-top: 0;
+}
+
+.nepi-adjustment__label {
+  flex: 1;
+  text-align: left;
+  color: var(--nepi-color-field-label);
+  font-size: var(--nepi-font-size-label);
+}
+
+/* The slider or range control in the middle of the row, centered on it. */
+.nepi-adjustment__control {
+  margin-right: var(--nepi-space-small);
+  margin-left: var(--nepi-space-small);
+  text-align: right;
+}

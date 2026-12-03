@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import { Column, Columns } from "./Columns"
 import { setElementStyleModified, clearElementStyleModified } from "./Utilities"
@@ -233,7 +232,7 @@ class NepiIFRBXControls extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <Label title={"State Index"}>
           <Input
@@ -286,7 +285,7 @@ class NepiIFRBXControls extends Component {
           <Button onClick={() => sendTriggerMsg(namespace + "/publish_status")}>{"Publish Status"}</Button>
         </ButtonMenu>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <NepiIFConfig
           namespace={namespace}

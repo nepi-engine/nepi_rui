@@ -28,7 +28,6 @@ import Label from "./Label"
 import BooleanIndicator from "./BooleanIndicator"
 import Select, { Option } from "./Select"
 import { Column, Columns } from "./Columns"
-import Styles from "./Styles"
 import NepiIFControls from "./Nepi_IF_Controls"
 import Nepi_IF_Data from "./Nepi_IF_Data"
 import { onChangeSwitchStateValue} from "./Utilities"
@@ -326,7 +325,7 @@ renderControls() {
 
       { ( show_process === true ) ?
         <React.Fragment>
-          <div style={{ borderTop: "1px solid #999999", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+          <div className="nepi-divider nepi-divider--muted"/>
 
         <Columns>
         <Column>

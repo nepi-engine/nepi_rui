@@ -28,8 +28,8 @@ import Label from "./Label"
 import Button, { ButtonMenu } from "./Button"
 import BooleanIndicator from "./BooleanIndicator"
 import Select from "./Select"
-import Styles from "./Styles"
 import {createShortUniqueValues, setElementStyleModified, clearElementStyleModified} from "./Utilities"
+import "./NepiSystemConnect.css"
 //var qr = require("qrcode")
 
 // const reorder = (list, startIndex, endIndex) => {
@@ -149,7 +149,7 @@ class NepiSystemConnect extends Component {
         </Label>
         <div hidden={!(this.state.showPublicSSHKey)}>
           <Label title={"Public SSH Key"}/>
-          <pre style={{ height: "100px", overflowX: "auto", overflowY: "auto", overflowWrap: "anywhere", whiteSpace: "normal"}}>
+          <pre className="nepi-scroll-box nepi-system-connect__ssh-key">
             {ssh_public_key}
           </pre>
         </div>
@@ -331,39 +331,27 @@ class NepiSystemConnect extends Component {
             <DragList list={items} width="225px" callback={this.onDragEnd}>
             </DragList>
           </div> */}
-          <div onClick={this.toggleViewableOrder} style={{backgroundColor: Styles.vars.colors.orange}}>
-            <Select style={{backgroundColor: Styles.vars.colors.orange, width: "10px"}}/>
+          <div onClick={this.toggleViewableOrder} className="nepi-pick-list__header nepi-pick-list__header--readonly">
+            <Select className="nepi-pick-list__arrow nepi-pick-list__arrow--readonly"/>
           </div>
           <div hidden={!viewableOrder}>
           {lb_comms_types !== null ? lb_comms_types.map((item, index) =>
           <div
-            style={{
-              textAlign: "center",
-              padding: `${Styles.vars.spacing.xs}`,
-              color: Styles.vars.colors.black,
-              backgroundColor: Styles.vars.colors.orange,
-              cursor: "pointer",
-              }}>
-              <body style={{color: Styles.vars.colors.black}}>{item}</body>
+            className="nepi-pick-list__item nepi-pick-list__item--readonly">
+              <body className="nepi-pick-list__text">{item}</body>
           </div>
           ) : <div></div>}
           </div>
         </Label>
         <Label title="Selected Message Topics">
-          <div onClick={this.toggleViewableTopics} style={{backgroundColor: Styles.vars.colors.grey0}}>
-            <Select style={{width: "10px"}}/>
+          <div onClick={this.toggleViewableTopics} className="nepi-pick-list__header">
+            <Select className="nepi-pick-list__arrow"/>
           </div>
           <div hidden={!viewableTopics}>
           {sources.map((topic) =>
           <div onClick={onToggleTopic}
-            style={{
-              textAlign: "center",
-              padding: `${Styles.vars.spacing.xs}`,
-              color: Styles.vars.colors.black,
-              backgroundColor: (lb_selected_data_sources && lb_selected_data_sources.includes(topic.long))? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-              cursor: "pointer",
-              }}>
-              <body data-topic={topic.long} style={{color: Styles.vars.colors.black}}>{topic.short}</body>
+            className={(lb_selected_data_sources && lb_selected_data_sources.includes(topic.long))? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+              <body data-topic={topic.long} className="nepi-pick-list__text">{topic.short}</body>
           </div>
           )}
           </div>

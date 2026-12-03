@@ -1,0 +1,47 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  DragList: a bordered column of rows that can be dragged into a new
+  order. The width prop and react-beautiful-dnd's own drag styles stay
+  inline.
+*/
+
+.nepi-drag-list {
+  margin-right: 0;
+  padding: var(--nepi-space-xs);
+  background-color: var(--nepi-color-pick-list-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+  border-radius: var(--nepi-radius-popover);
+}
+
+/* A row: a control-colored item that can be grabbed. */
+.nepi-drag-list__item {
+  min-height: var(--nepi-size-item);
+  margin-bottom: 2px;
+  padding: var(--nepi-space-small) 10px;
+  border: var(--nepi-border-width) solid var(--nepi-color-control-border);
+  border-radius: var(--nepi-radius-item);
+  background-color: var(--nepi-color-control-bg);
+  color: var(--nepi-color-control-text);
+  font-size: var(--nepi-font-size-label);
+  text-align: center;
+  cursor: grab;
+}

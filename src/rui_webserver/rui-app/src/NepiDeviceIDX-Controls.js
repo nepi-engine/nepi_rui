@@ -28,7 +28,6 @@ import {SliderAdjustment} from "./AdjustmentWidgets"
 import Toggle from "react-toggle"
 import AsyncToggle from "./AsyncToggle"
 import Label from "./Label"
-import Styles from "./Styles"
 //Unused import Select from "./Select"
 import Input from "./Input"
 //import BooleanIndicator from "./BooleanIndicator"
@@ -218,7 +217,7 @@ class NepiDeviceIDXControls extends Component {
       </Column>
       <Column>
 
-      <pre style={{ height: "50px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+      <pre className="nepi-scroll-box" style={{ height: "50px" }} align={"center"} textAlign={"center"}>
         {"URL: " + rtsp_url + "\nUsername: " + rtsp_username + "\nPassword: " + rtsp_password}
         </pre>
 
@@ -443,7 +442,7 @@ class NepiDeviceIDXControls extends Component {
 
             <div hidden={show_controls === false}>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
                       <Label title={"Controls"}></Label>
 

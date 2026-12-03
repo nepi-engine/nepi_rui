@@ -29,6 +29,8 @@ import Input from "./Input"
 // Range is a double ended slider
 import "rc-slider/assets/index.css"
 import "rc-tooltip/assets/bootstrap.css"
+// A copy of RangeAdjustment, so it shares that component's stylesheet.
+import "./RangeAdjustment.css"
 const handle = props => {
   const { value, dragging, index, ...restProps } = props
   return (
@@ -46,47 +48,6 @@ const handle = props => {
 const createSliderWithTooltip = Slider.createSliderWithTooltip
 const Range = createSliderWithTooltip(Slider.Range)
 const Handle = Slider.Handle
-
-const styles = Styles.Create({
-  root: {
-    marginTop: Styles.vars.spacing.regular
-  },
-  label: {
-    flex: 1,
-    textAlign: "left"
-  },
-  min_input: {
-    flex: 0.2,
-    textAlign: "right",
-    width: "2em",
-    marginRight: Styles.vars.spacing.xs,
-    marginLeft: Styles.vars.spacing.small,
-    backgroundColor: Styles.vars.colors.white
-  },
-  max_input: {
-    flex: 0.2,
-    textAlign: "right",
-    width: "2em",
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.xs,
-    backgroundColor: Styles.vars.colors.white
-  },
-  range: {
-    flex: 1.5,
-    marginTop: Styles.vars.spacing.xs,
-    marginLeft: Styles.vars.spacing.small,
-    marginRight: Styles.vars.spacing.small,
-    textAlign: "right"
-  },
-  disabled_range: {
-    flex: 1.5,
-    marginTop: Styles.vars.spacing.xs,
-    marginLeft: Styles.vars.spacing.small,
-    marginRight: Styles.vars.spacing.small,
-    textAlign: "right",
-    backgroundColor: Styles.vars.colors.default_dark    
-  }
-})
 
 @inject("ros")
 class RangeAdjustmentAbs extends Component {
@@ -198,17 +159,17 @@ class RangeAdjustmentAbs extends Component {
 
   render() {
     return (
-      <div style={{ display: "flex", ...styles.root }}>
+      <div className="nepi-adjustment">
         <Tooltip placement="bottomRight" overlay={this.props.tooltip}>
-          <label style={styles.label}>{this.state.title}</label>
+          <label className="nepi-adjustment__label">{this.state.title}</label>
         </Tooltip>
         <Range
-          style={this.props.disabled? styles.disabled_range : styles.range}
+          className={this.props.disabled? "nepi-adjustment__control nepi-range-adjustment__range nepi-range-adjustment__range--disabled" : "nepi-adjustment__control nepi-range-adjustment__range"}
           value={[this.state.min, this.state.max]}
           onChange={this.onSliderChange}
           onAfterChange={this.onSliderAfterChange}
           disabled={this.props.disabled}
-          handleStyle={this.props.disabled? {backgroundColor: Styles.vars.colors.default_dark} : {}}
+          handleStyle={this.props.disabled? {backgroundColor: Styles.vars.color.sliderDisabledHandleBg} : {}}
           count={1}
           min={this.state.min_limit}
           max={this.state.max_limit}
@@ -218,14 +179,14 @@ class RangeAdjustmentAbs extends Component {
         />
         <Tooltip placement="top" overlay="min">
           <Input
-            style={styles.min_input}
+            className="nepi-range-adjustment__min"
             value={this.state.input_min}
             disabled={true}
           />
         </Tooltip>
         <Tooltip placement="top" overlay="max">
           <Input
-            style={styles.max_input}
+            className="nepi-range-adjustment__max"
             value={this.state.input_max}
             disabled={true}
           />

@@ -90,7 +90,8 @@ class NepiIFAdminDeviceName extends Component {
     var aliases = this.state.device_aliases
     aliases[index] = value
     this.setState({ device_aliases: aliases })
-    document.getElementById(name).style.color = Styles.vars.colors.red
+    document.getElementById(name).style.color = Styles.vars.color.inputModified
+    document.getElementById(name).style.borderColor = Styles.vars.color.inputModified
     //this.render()
   }
 
@@ -124,7 +125,8 @@ class NepiIFAdminDeviceName extends Component {
 
       }
       
-      document.getElementById(name).style.color = Styles.vars.colors.black
+      document.getElementById(name).style.color = Styles.vars.color.inputText
+      document.getElementById(name).style.borderColor = ""
     }
   }
 
@@ -137,7 +139,7 @@ class NepiIFAdminDeviceName extends Component {
 
       <React.Fragment>
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
                         <div style={{ width: '5%' }} >
 
                         <BooleanIndicator value={running} />
@@ -281,7 +283,7 @@ class NepiIFAdminDeviceName extends Component {
 
           <React.Fragment>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
                 <Label title={title} />
                 {this.renderAdminDeviceName()}
 

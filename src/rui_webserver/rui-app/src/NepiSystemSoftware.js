@@ -26,7 +26,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import Button, { ButtonMenu } from "./Button"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 
 import { createMenuListFromStrList } from "./Utilities"
 
@@ -54,18 +53,16 @@ class NepiSystemSoftware extends Component {
 
       const stale_active_inactive = softwareMgrStatus && (softwareMgrStatus.warnings.flags[3] === true)
       var active_inactive_style = {width: '100%'}
-      if (stale_active_inactive === true) {
-        active_inactive_style["color"] = Styles.vars.colors.red
-        active_inactive_style["fontWeight"] = "bold"
-      }
+      // A stale A/B report shows in the bold warning color.
+      var active_inactive_class = (stale_active_inactive === true) ? "nepi-warning-text nepi-warning-text--strong" : undefined
 
       return (
         <Section title={"A/B File System Settings"}>
           <Label title={"Active"}>
-            <Input disabled value={active_str} style={active_inactive_style}/>
+            <Input disabled value={active_str} className={active_inactive_class} style={active_inactive_style}/>
           </Label>
           <Label title={"Inactive"}>
-            <Input disabled value={inactive_str} style={active_inactive_style}/>
+            <Input disabled value={inactive_str} className={active_inactive_class} style={active_inactive_style}/>
           </Label>
           <Label title={"Max Boot Fail Count"}>
             <Input disabled value={softwareMgrStatus? softwareMgrStatus.max_boot_fail_count : ""} style={{width: '100%'}}/>

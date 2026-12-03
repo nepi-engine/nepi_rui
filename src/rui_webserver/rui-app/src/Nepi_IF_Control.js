@@ -27,12 +27,13 @@ import { Columns, Column } from "./Columns"
 import Select, { Option } from "./Select"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import RangeAdjustment from "./RangeAdjustment"
 //import BooleanIndicator from "./BooleanIndicator"
 import ColoredIndicator from "./ColoredIndicator"
+
+import "./Nepi_IF_Control.css"
 
 import { round, rgbToIindicatorColor, setElementStyleModified, clearElementStyleModified, onChangeSwitchStateValue } from "./Utilities"
 
@@ -678,18 +679,18 @@ class Nepi_IF_Control extends Component {
                  reserves the same space, so each row's first widget starts at
                  the same x and the input boxes line up down the column. A
                  minWidth would let a long label push its own row's box right. */
-              <div style={{ width: ROW_LABEL_WIDTH, flexShrink: 0 }}>
+              <div className="nepi-control__row-label" style={{ width: ROW_LABEL_WIDTH }}>
                 {(show_header_label === true) ?
                   <Label title={display_name} key={name}></Label> : null}
               </div>
               : null
             }
-            <div style={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <div className="nepi-control__group-row">
               {group_values.map((comp_value, index) => (
                 this.renderControl(comp_value, index, control_msg, false)
               ))}
               {(group_first === false && show_header_label === true) ?
-                <span style={{ fontSize: 11, color: '#aaa' }}>{display_name}</span>
+                <span className="nepi-control__group-label">{display_name}</span>
                 : null
               }
             </div>
@@ -786,13 +787,13 @@ class Nepi_IF_Control extends Component {
         const rows = ['None', 'All', ...options]
         return (
           <Label title={display_name} key={name}>
-            <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-spacer"/>
             <div
               id={'csbx_' + name}
               onClick={this.toggleDropDown}
-              style={{backgroundColor: Styles.vars.colors.grey0}}
+              className="nepi-pick-list__header"
             >
-              <Select style={{width: "10px"}}/>
+              <Select className="nepi-pick-list__arrow"/>
             </div>
             <div hidden={this.state.ddOpen === false}>
               {rows.map((opt, i) => (
@@ -807,15 +808,9 @@ class Nepi_IF_Control extends Component {
                                        : [...values, opt]
                     sendUpdateControlValue(namespace + "/" + topic, name, next)
                   }}
-                  style={{
-                    textAlign: "center",
-                    padding: `${Styles.vars.spacing.xs}`,
-                    color: Styles.vars.colors.black,
-                    backgroundColor: (values.indexOf(opt) !== -1)
-                                       ? Styles.vars.colors.blue
-                                       : Styles.vars.colors.grey0,
-                    cursor: "pointer",
-                  }}
+                  className={(values.indexOf(opt) !== -1)
+                                       ? "nepi-pick-list__item nepi-pick-list__item--active"
+                                       : "nepi-pick-list__item"}
                 >
                   {opt}
                 </div>

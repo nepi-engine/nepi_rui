@@ -35,7 +35,6 @@ import { Columns, Column } from "./Columns"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 
 import {setElementStyleModified, clearElementStyleModified, onChangeSwitchStateValue, round} from "./Utilities"
@@ -409,7 +408,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
 
               <div hidden={(show_controls===false)}>
 
-              <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+              <div className="nepi-divider"/>
 
 
                     <div hidden={(has_homing === false)}>
@@ -418,7 +417,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                       <Input
                         disabled={!has_homing}
                         id={"SVXHomePos"}
-                        style={{ width: "45%", float: "left" }}
+                        className="nepi-pair__first"
                         value={homePos}
                         onChange= {this.onUpdateText}
                         onKeyDown= {this.onKeyText}
@@ -432,7 +431,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                   </div>
 
 
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
 
                   <ButtonMenu>
                     <Button onClick={() => sendTriggerMsg(namespace + "/reset_device")}>{"Reset Device"}</Button>
@@ -558,7 +557,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                 <Input
                   disabled={!has_speed_control || setMaxDpsDisabled}
                   id={"SVXMaxSpeed"}
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={this.state.speedMax}
                   onChange= {this.onUpdateText}
                   onKeyDown= {this.onKeyText}
@@ -582,7 +581,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                 <Input
                   disabled={!has_goto_control}
                   id={"SVXGoto"}
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={this.state.gotoPos}
                   onChange= {this.onUpdateText}
                   onKeyDown= {this.onKeyText}
@@ -600,7 +599,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
               <Label title={"Current Position"}>
                 <Input
                   disabled
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={this.posDisplay(positionNowClean)}
                 />
               </Label>
@@ -608,7 +607,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
               <Label title={"Goal Position"}>
                 <Input
                   disabled
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={this.posDisplay(positionGoalClean)}
                 />
               </Label>
@@ -619,7 +618,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
           <div hidden={(spinning === false)}>
 
             <Label title={"Speed / Direction"}>
-              <div style={{ width: "60%", float: "left" }}>
+              <div className="nepi-pair__first" style={{ width: "60%" }}>
                 <Slider
                   min={-100}
                   max={100}
@@ -633,7 +632,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
             <Label title={"Speed / Direction (-100..100)"}>
               <Input
                 id={"SVXSpin"}
-                style={{ width: "45%", float: "left" }}
+                className="nepi-pair__first"
                 value={this.state.spinInput}
                 onChange= {this.onUpdateText}
                 onKeyDown= {this.onKeyText}
@@ -651,7 +650,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
             <Label title={"Current Position"}>
               <Input
                 disabled
-                style={{ width: "45%", float: "left" }}
+                className="nepi-pair__first"
                 value={this.posDisplay(positionNowClean)}
               />
             </Label>

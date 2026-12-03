@@ -19,40 +19,15 @@
  */
 import React, { Component } from "react"
 
-import Styles from "./Styles"
-
-const styles = Styles.Create({
-  button: {
-    border: "none",
-    textAlign: "center",
-    backgroundColor: Styles.vars.colors.grey0,
-    cursor: "pointer",
-    padding: `${Styles.vars.spacing.xs} ${Styles.vars.spacing.small}`,
-    color: Styles.vars.colors.black
-  },
-  buttonDown: {
-    border: "none",
-    textAlign: "center",
-    backgroundColor: Styles.vars.colors.blue,
-    cursor: "pointer",
-    padding: `${Styles.vars.spacing.xs} ${Styles.vars.spacing.small}`,
-    color: Styles.vars.colors.black    
-  },
-  menuContainer: {
-    marginTop: Styles.vars.spacing.small,
-    textAlign: "right"
-  }
-})
+import "./Button.css"
 
 class Button extends Component {
   constructor(props) {
     super(props)
   
+    // Only the pressed look is state; everything else renders from props.
     this.state = {
-      actualStyle: {
-        ...styles.button,
-        ...this.props.style
-      }
+      pressed: false
     }
 
     this.onButtonDown = this.onButtonDown.bind(this)
@@ -60,12 +35,8 @@ class Button extends Component {
   }
 
   onButtonDown() {
-    const { style } = this.props
     this.setState({
-      actualStyle: {
-        ...styles.buttonDown,
-        ...style
-      }
+      pressed: true
     })
     if ( this.props.buttonDownAction !== null)
     {
@@ -77,12 +48,8 @@ class Button extends Component {
   }
 
   onButtonUp() {
-    const { style } = this.props
     this.setState({
-      actualStyle: {
-        ...styles.button,
-        ...style
-      }
+      pressed: false
     })
     if (this.props.buttonUpAction !== null)
     {
@@ -93,20 +60,23 @@ class Button extends Component {
     }
   }
 
+  // A new background from the caller drops the pressed look, as replacing
+  // the whole inline style used to.
   componentDidUpdate(prevProps, prevState, snapshot) {
     const prevBg = prevProps.style && prevProps.style.backgroundColor
     const nextBg = this.props.style && this.props.style.backgroundColor
     if (prevBg !== nextBg) {
       this.setState({
-        actualStyle: this.props.style
+        pressed: false
       })
     }
   }
 
   render (){
-    const { children } = this.props
+    const { children, className, style } = this.props
+    const actualClass = "nepi-button" + (this.state.pressed ? " nepi-button--pressed" : "") + (className ? " " + className : "")
     return (
-      <button {...this.props} style={this.state.actualStyle} onMouseDown={this.onButtonDown} onMouseUp={this.onButtonUp}>
+      <button {...this.props} className={actualClass} style={style} onMouseDown={this.onButtonDown} onMouseUp={this.onButtonUp}>
         {children}
       </button>
     )
@@ -116,22 +86,21 @@ class Button extends Component {
 export default Button
 
 const ButtonMenu = props => {
-  const { style, children } = props
+  const { style, children, className } = props
   const buttons = React.Children.toArray(children).filter(child => child)
 
-  const actualStyle = {
-    ...styles.menuContainer,
-    ...style
-  }
+  const actualClass = "nepi-button-menu" + (className ? " " + className : "")
 
+  // Each child gets the item class added to its own; it used to have its
+  // style replaced instead.
   return (
-    <div {...props} style={actualStyle}>
+    <div {...props} className={actualClass} style={style}>
       {buttons.map((button, index) =>
         // Merge, don't replace -- a button that sets its own style (e.g. a
         // selected-state backgroundColor) would have that style silently
         // discarded if this clone overwrote `style` outright.
         React.cloneElement(button, {
-          style: { marginLeft: Styles.vars.spacing.regular, ...button.props.style }
+          className: button.props.className ? button.props.className + " nepi-button-menu__item" : "nepi-button-menu__item"
         })
       )}
     </div>

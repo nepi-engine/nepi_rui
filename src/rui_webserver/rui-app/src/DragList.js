@@ -18,8 +18,8 @@
 #
  */
 import React from "react"
-import Styles from "./Styles"
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd'
+import "./DragList.css"
 //The list prop must be an array of objects with two properties (id and content). 
 //Id is how the componet will referenece the object,
 //content is the string that will be displayed to users.
@@ -36,10 +36,9 @@ const DragList = props => {
             <div
             {...provided.droppableProps}
             ref={provided.innerRef}
+            className="nepi-drag-list"
             style={{
-                border: `1px solid ${Styles.vars.colors.grey1}`,
-                width: width,
-                marginRight: 0
+                width: width
             }}
             >
             {list.map((item, index) => (
@@ -49,11 +48,8 @@ const DragList = props => {
                     ref={provided.innerRef}
                     {...provided.draggableProps}
                     {...provided.dragHandleProps}
+                    className="nepi-drag-list__item"
                     style={{
-                        textAlign: "center",
-                        backgroundColor: Styles.vars.colors.grey0,
-                        padding: `${Styles.vars.spacing.xs} ${Styles.vars.spacing.small}`,
-                        color: Styles.vars.colors.black,
                         ...provided.draggableProps.style
                     }}
                     >

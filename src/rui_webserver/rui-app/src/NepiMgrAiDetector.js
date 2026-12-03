@@ -28,7 +28,6 @@ import Label from "./Label"
 import { Column, Columns } from "./Columns"
 //import Input from "./Input"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import AsyncToggle from "./AsyncToggle"
 import BooleanIndicator from "./BooleanIndicator"
 import {SliderAdjustment} from "./AdjustmentWidgets"
@@ -315,7 +314,7 @@ class DetectorMgr extends Component {
 
               <div hidden={((status_msg != null) || selected_process === 'None')}>
 
-                  <pre style={{ height: "50px", overflowY: "auto" }} align={"left"} textAlign={"left"}>
+                  <pre className="nepi-scroll-box" style={{ height: "50px" }} align={"left"} textAlign={"left"}>
                   {"Loading..."}
                   </pre>
 
@@ -541,24 +540,18 @@ renderDetectorSettings() {
             </Column>
           <Column>
 
-                <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-spacer"/>
 
-        <div onClick={this.toggleImagesListViewable} style={{backgroundColor: Styles.vars.colors.grey0}}>
-          <Select style={{width: "10px"}}/>
+        <div onClick={this.toggleImagesListViewable} className="nepi-pick-list__header">
+          <Select className="nepi-pick-list__arrow"/>
         </div>
         <div hidden={this.state.sources_list_viewable === false}>
         {img_options.map((image) =>
         <div onClick={this.onImagesTopicSelected}
-          style={{
-            textAlign: "center",
-            padding: `${Styles.vars.spacing.xs}`,
-            color: Styles.vars.colors.black,
-            backgroundColor: (image.props.value === selected_image_topic) ?
-              Styles.vars.colors.green :
-              (selected_sources.indexOf(image.props.value) !== -1 ) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-            cursor: "pointer",
-            }}>
-            <body image-topic ={image} style={{color: Styles.vars.colors.black}}>{image}</body>
+          className={(image.props.value === selected_image_topic) ?
+              ((selected_sources.indexOf(image.props.value) !== -1 ) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+              (selected_sources.indexOf(image.props.value) !== -1 ) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+            <body image-topic ={image} className="nepi-pick-list__text">{image}</body>
         </div>
         )}
         </div>
@@ -576,22 +569,16 @@ renderDetectorSettings() {
             </Column>
           <Column>
 
-                <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-spacer"/>
 
-                <div onClick={this.toggleClassesListViewable} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                      <Select style={{width: "10px"}}/>
+                <div onClick={this.toggleClassesListViewable} className="nepi-pick-list__header">
+                      <Select className="nepi-pick-list__arrow"/>
                     </div>
                     <div hidden={this.state.classes_list_viewable === false}>
                     {classOptions.map((Class) =>
                     <div onClick={this.onToggleClassSelection}
-                      style={{
-                        textAlign: "center",
-                        padding: `${Styles.vars.spacing.xs}`,
-                        color: Styles.vars.colors.black,
-                        backgroundColor: (selected_classes.includes(Class.props.value))? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                        cursor: "pointer",
-                        }}>
-                        <body class_name ={Class} style={{color: Styles.vars.colors.black}}>{Class}</body>
+                      className={(selected_classes.includes(Class.props.value))? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+                        <body class_name ={Class} className="nepi-pick-list__text">{Class}</body>
                     </div>
                     )}
                     </div>
@@ -619,7 +606,7 @@ renderDetectorSettings() {
         </Column>
         </Columns>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
       <Label title={"STATUS"}></Label>
 
@@ -641,7 +628,7 @@ renderDetectorSettings() {
 
         <Label title={"IMAGE"}></Label>
 
-        <div style={{ display: 'flex' }}>
+        <div className="nepi-flex-row">
                       <div style={{ width: '40%' }}>
 
                       <Label title={"Selected"}>
@@ -668,7 +655,7 @@ renderDetectorSettings() {
 
           <Label title={"CLASSES"}></Label>
 
-          <div style={{ display: 'flex' }}>
+          <div className="nepi-flex-row">
                       <div style={{ width: '40%' }}>
 
                       <Label title={"Selected"}>
@@ -708,12 +695,12 @@ renderDetectorSettings() {
         </pre>
 
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <Columns>
         <Column>
 
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {"Detector Settings"}
           </label>
 

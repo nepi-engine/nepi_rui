@@ -93,12 +93,12 @@ class NepiMgr extends Component {
       <React.Fragment>
 
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
                         <div style={{ width: '60%' }} >
 
 
 
-                                      <div style={{ display: 'flex' }}>
+                                      <div className="nepi-flex-row">
                                               <div style={{ width: '40%' }} >
 
 

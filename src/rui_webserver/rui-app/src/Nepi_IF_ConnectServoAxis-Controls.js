@@ -25,7 +25,6 @@ import Section from "./Section"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import { Column, Columns } from "./Columns"
 import { setElementStyleModified, clearElementStyleModified } from "./Utilities"
@@ -280,7 +279,7 @@ class NepiIFServoAxisControls extends Component {
         </div>
 
         <Label title={"Direction"}>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>
+          <div className="nepi-pair__heading">
             <Toggle
               checked={is_cw}
               onClick={() => {
@@ -290,7 +289,7 @@ class NepiIFServoAxisControls extends Component {
               }}
             />
           </div>
-          <div style={{ display: "inline-block", width: "50%", float: "right" }}>
+          <div className="nepi-pair__heading nepi-pair__heading--end" style={{ width: "50%" }}>
             {is_cw ? "Clockwise" : "Counter-Clockwise"}
           </div>
         </Label>
@@ -314,9 +313,9 @@ class NepiIFServoAxisControls extends Component {
     return (
       <React.Fragment key={motor_name + '_controls_row'}>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
-        <Label title={motor_name} style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}/>
+        <Label title={motor_name} align={"left"} textAlign={"left"}/>
 
         <Columns>
           <Column>

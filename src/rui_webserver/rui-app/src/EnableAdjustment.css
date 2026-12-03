@@ -1,0 +1,38 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  EnableAdjustment: an enable toggle, a value box and a slider in one
+  .nepi-adjustment row (layout.css). These are the parts' own sizes. The
+  toggle takes its look from third-party.css; the style prop it used to
+  carry reached only react-toggle's hidden checkbox and is gone.
+*/
+
+.nepi-enable-adjustment__value {
+  flex: 0.25;
+  text-align: right;
+  width: 2em;
+  margin-right: var(--nepi-space-small);
+  margin-left: var(--nepi-space-small);
+}
+
+.nepi-enable-adjustment__slider {
+  flex: 3.3;
+}

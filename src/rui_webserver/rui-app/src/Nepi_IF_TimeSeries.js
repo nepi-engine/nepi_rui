@@ -28,7 +28,6 @@ import Label from "./Label"
 import { Column, Columns } from "./Columns"
 //import Input from "./Input"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import AsyncToggle from "./AsyncToggle"
 import BooleanIndicator from "./BooleanIndicator"
 import {SliderAdjustment} from "./AdjustmentWidgets"
@@ -212,7 +211,7 @@ renderTimeSeriesIF() {
 
 
 
-        <div style={{ display: 'flex' }}>
+        <div className="nepi-flex-row">
           <div style={{ width: '80%' }}>
 
             <Label title={'Select Detector'}>
@@ -240,7 +239,7 @@ renderTimeSeriesIF() {
 
       <div hidden={selected_targets === 'None'}>
 
-        <div style={{ display: 'flex' }}>
+        <div className="nepi-flex-row">
                       <div style={{ width: '40%' }}>
 
                       <Label title={"Connected"}>
@@ -263,12 +262,12 @@ renderTimeSeriesIF() {
 
         </div>
 
-        <div style={{ borderTop: "1px solid #000000", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider nepi-divider--blend"/>
 
 
         <div hidden={selected_targets === 'None' || targets_connected === false}>
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
                   <div style={{ width: '80%' }}>
 
                     <Label title={'Select Image'}>
@@ -295,7 +294,7 @@ renderTimeSeriesIF() {
 
 
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
                   <div style={{ width: '80%' }}>
 
                     <Label title={'Select Class'}>

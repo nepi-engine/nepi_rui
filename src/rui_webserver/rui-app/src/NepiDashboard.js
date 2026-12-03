@@ -26,7 +26,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import Button, { ButtonMenu } from "./Button"
 import BooleanIndicator from "./BooleanIndicator"
-import Styles from "./Styles"
 
 import NepiIFMessagesSelector from "./Nepi_IF_MessagesSelector"
 
@@ -93,7 +92,7 @@ class NepiDashboard extends Component {
           <Input disabled value={systemDefsFirmwareVersion} />
         </Label>
 
-        <pre style={{ height: "71px", overflowY: "auto" }}>
+        <pre className="nepi-scroll-box" style={{ height: "71px" }}>
             {""}
           </pre>
 
@@ -251,7 +250,7 @@ class NepiDashboard extends Component {
         </Label>
 
 
-        <pre style={{ height: "0px", overflowY: "auto" }}>
+        <pre className="nepi-scroll-box" style={{ height: "0px" }}>
             {""}
           </pre>
 
@@ -287,7 +286,7 @@ class NepiDashboard extends Component {
         </Column>
       </Columns>
 
-      <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+      <div className="nepi-spacer"/>
 
 
       { (message_view_restricted === false) ?

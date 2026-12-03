@@ -26,7 +26,6 @@ import { Columns, Column } from "./Columns"
 import BooleanIndicator from "./BooleanIndicator"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 
 import { round } from "./Utilities"
 
@@ -329,7 +328,7 @@ class NepiIFConnectTargets extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <Label title={"Targeter Name"}>
           <Input disabled value={name} />
@@ -413,7 +412,7 @@ class NepiIFConnectTargets extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <NepiIFConfig
           namespace={namespace}

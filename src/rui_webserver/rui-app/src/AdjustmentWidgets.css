@@ -1,0 +1,88 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  SliderAdjustment and DropdownAdjustment (AdjustmentWidgets.js). The row,
+  its label and the slider margins are the shared .nepi-adjustment classes
+  in layout.css; these are the parts' own sizes. The slider's colors come
+  from third-party.css; a disabled slider's handleStyle points at the
+  disabled handle role.
+*/
+
+.nepi-slider-adjustment__slider {
+  flex: 1.5;
+}
+
+/* Three classes (the modifier twice), so the row's own background (now
+   transparent, so the row sits on its card) outranks both rc-slider's
+   .rc-slider-disabled background and third-party.css's copy of it
+   (.rc-slider-disabled.rc-slider-disabled) whatever order the stylesheets
+   load in. */
+.nepi-slider-adjustment__slider.nepi-slider-adjustment__slider--disabled.nepi-slider-adjustment__slider--disabled {
+  background-color: var(--nepi-color-slider-disabled-bg);
+}
+
+/* The vertical prop. Its height comes from verticalHeight, inline. */
+.nepi-slider-adjustment__slider--vertical {
+  flex: 0.2;
+}
+
+/* The invisibleSlider prop, for keyboard or joystick incrementers. It
+   needs some width or it always jumps to zero on selection. Its parts are
+   drawn fully transparent rather than hidden, so it can still take focus
+   and input. */
+.nepi-slider-adjustment__invisible-slider {
+  margin-top: var(--nepi-space-xs);
+  flex: 0.05;
+  text-align: left;
+}
+
+.nepi-slider-adjustment__invisible-slider .rc-slider-rail,
+.nepi-slider-adjustment__invisible-slider .rc-slider-track,
+.nepi-slider-adjustment__invisible-slider .rc-slider-handle {
+  opacity: 0;
+}
+
+/* The value box. It is always a disabled Input: the read-only value box
+   look. */
+.nepi-slider-adjustment__value {
+  flex: 0.5;
+  text-align: left;
+  width: 4em;
+  margin-right: var(--nepi-space-small);
+  margin-left: var(--nepi-space-small);
+}
+
+.nepi-slider-adjustment__invisible-value {
+  flex: 1;
+  text-align: left;
+  width: 5em;
+  margin-left: var(--nepi-space-small);
+}
+
+.nepi-dropdown-adjustment__select {
+  flex: 1;
+  text-align: center;
+}
+
+/* The narrow prop. */
+.nepi-dropdown-adjustment__select--narrow {
+  flex: 0.88;
+}

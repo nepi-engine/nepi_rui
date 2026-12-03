@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import { Column, Columns } from "./Columns"
 import { setElementStyleModified, clearElementStyleModified } from "./Utilities"
 
@@ -213,7 +212,7 @@ class NepiIFNPXControls extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <Label title={"Max Update Rate (Hz)"}>
           <Input
@@ -233,7 +232,7 @@ class NepiIFNPXControls extends Component {
           />
         </Label>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <NepiIFConfig
           namespace={namespace}

@@ -21,43 +21,13 @@ import React, { Component } from "react"
 import { Link } from "react-router-dom"
 
 import { Columns, Column } from "./Columns"
-import Styles from "./Styles"
 import Label from "./Label"
 
 import logo from "./assets/logo.webp"
 import powered_by_nepi from "./assets/powered_by_nepi.webp"
 
+import "./Nav.css"
 
-const styles = Styles.Create({
-  logo: {
-    width: "100%",
-  },
-  powered_by_nepi: {
-    width: "100%"
-  },
-  navItem: {
-    display: "inline-block",
-    marginLeft: Styles.vars.spacing.small,
-    marginRight: Styles.vars.spacing.small,
-    textTransform: "uppercase",
-    cursor: "pointer",
-  },
-  activeNavItem: {
-    color: Styles.vars.colors.blue,
-    fontWeight: "bold"
-  },
-  subNavItem: {
-    backgroundColor: Styles.vars.colors.grey2,
-    position: "absolute",
-    marginTop: 0,
-    marginLeft: 0,
-    marginRight: Styles.vars.spacing.small,
-    left: 0,
-    listStyleType: "none",
-    width: "150px",
-    textAlign: "left"
-  }
-})
 
 class SubNavMenu extends Component {
   constructor(props) {
@@ -97,37 +67,19 @@ class SubNavMenu extends Component {
       }
     }
     
-    const style = {
-      ...styles.navItem,
-      /*...(active? styles.activeNavItem : {}),*/
-      position: "relative"
-    }
-
-    const activeStyle = {
-      ...styles.navItem,
-      ...styles.activeNavItem,
-      position: "relative"
-    }
-
-    const activeAbsoluteStyle = {
-      ...styles.activeNavItem
-    }
-
-    const subStyle = {
-      ...styles.navItem,
-      ...styles.subNavItem
-    }
+    const itemClass = "nepi-nav__item nepi-nav__item--menu"
+    const activeItemClass = "nepi-nav__item nepi-nav__item--menu nepi-nav__item--active"
 
     return (
 
-      <div style={(active || subitemActive)? activeStyle : style} onMouseEnter={this.showMenu} onMouseLeave={this.closeMenu}>
-        <div style={(active || subitemActive)? activeAbsoluteStyle : {}}>{this.props.label}</div>
+      <div className={(active || subitemActive)? activeItemClass : itemClass} onMouseEnter={this.showMenu} onMouseLeave={this.closeMenu}>
+        <div className={(active || subitemActive)? "nepi-nav__label--active" : undefined}>{this.props.label}</div>
         {this.state.showMenu ? (
-          <ul style={subStyle}>
+          <ul className="nepi-nav__submenu">
             {subItems.map(({ path, label }) => {
               return (
                 <li>
-                  <Link style={(path === window.location.pathname)? activeStyle : style} to={path}>
+                  <Link className={(path === window.location.pathname)? activeItemClass : itemClass} to={path}>
                     {" "}
                     {label}{" "}
                   </Link>
@@ -142,18 +94,13 @@ class SubNavMenu extends Component {
 }
 
 const NavItem = ({ active, label, path, subItems }) => {
-  const style = {
-    ...styles.navItem,
-    ...(active ? styles.activeNavItem : {})
-  }
-
   this.subMenu = new SubNavMenu()
   return (
     <React.Fragment>
       {subItems ? (
-        <SubNavMenu style={style} label={label} subItems={subItems} />
+        <SubNavMenu label={label} subItems={subItems} />
       ) : (
-        <Link style={style} to={path}>
+        <Link className={active ? "nepi-nav__item nepi-nav__item--active" : "nepi-nav__item"} to={path}>
           {label}
         </Link>
       )}
@@ -171,7 +118,7 @@ class Nav extends Component {
     const { pages, unlicensed, license_type} = this.props
     const connected = (this.props.connected !== undefined) ? this.props.connected : true
     return (
-      <div style={styles.root}>
+      <div className="nepi-nav">
         <Columns>
           <Column>
 
@@ -179,12 +126,12 @@ class Nav extends Component {
           {(connected === true)?
             <Columns alignColumns={"flex-end" /* Bottom-justified logo images */}>
                 <Column>
-                  <div style={styles.logo}>
+                  <div className="nepi-nav__logo">
                     <img src={logo} alt={""} height={"auto"}/>
                   </div>
                 </Column>
                 <Column>
-                  <div style={styles.powered_by_nepi}>
+                  <div className="nepi-nav__logo nepi-nav__logo--powered-by">
                     <img src={powered_by_nepi} alt={""} height={"auto"}/>
                   </div>
                 </Column>
@@ -211,14 +158,12 @@ class Nav extends Component {
 
         {(unlicensed === true && connected === true)?
           <Label
-            labelStyle={{ color: Styles.vars.colors.red, fontWeight: "bold", fontSize: Styles.vars.fontSize.medium}}
             title={"UNLICENSED - DEMO USE ONLY"}
           />
           : null
         }
         {((license_type === "education" || license_type === "Education") && connected === true) ?
           <Label
-            labelStyle={{ fontWeight: "bold", fontSize: Styles.vars.fontSize.medium}}
             title={"EDUCATION LICENSE"}
           />
           : null

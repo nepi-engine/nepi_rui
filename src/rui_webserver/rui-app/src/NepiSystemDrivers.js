@@ -25,7 +25,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import AsyncToggle from "./AsyncToggle"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import Input from "./Input"
 import BooleanIndicator from "./BooleanIndicator"
@@ -297,14 +296,14 @@ import NepiIFSettings from "./Nepi_IF_Settings"
 
 
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
-                <label style={{fontWeight: 'bold'}}>
+                <label className="nepi-field-label">
                     {"Driver Info"}
                   </label>
 
 
-            <pre style={{ height: "150px", overflowY: "auto", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+            <pre className="nepi-scroll-box nepi-scroll-box--medium" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
             {"\nDescription: " + description +
             "\nStatus: " + msg_str +
             "\nType: " + type  + "     Group: " + group_id + "     Package: " + driver_pkg
@@ -318,9 +317,9 @@ import NepiIFSettings from "./Nepi_IF_Settings"
 
                     <div hidden={settings_namespace === ''}>
 
-                        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                        <div className="nepi-divider"/>
 
-                        <label style={{fontWeight: 'bold'}}>
+                        <label className="nepi-field-label">
                             {"Driver Options"}
                           </label>
 
@@ -349,9 +348,9 @@ import NepiIFSettings from "./Nepi_IF_Settings"
                         </Column>
                         <Column>
 
-                         <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                         <div className="nepi-divider"/>
 
-                          <label style={{fontWeight: 'bold'}}>
+                          <label className="nepi-field-label">
                               {"Startup Order"}
                             </label>
 
@@ -453,28 +452,22 @@ import NepiIFSettings from "./Nepi_IF_Settings"
 
                         
 
-                        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                           {"Select Driver"}
                         </label>
 
-                        <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                        <div className="nepi-spacer"/>
 
-                          <div onClick={this.toggleViewableDrivers} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                            <Select style={{width: "10px"}}/>
+                          <div onClick={this.toggleViewableDrivers} className="nepi-pick-list__header">
+                            <Select className="nepi-pick-list__arrow"/>
                           </div>
                           <div hidden={hide_driver_list}>
                           {driver_options.map((driver) =>
                           <div onClick={this.onToggleDriverSelection}
-                            style={{
-                              textAlign: "center",
-                              padding: `${Styles.vars.spacing.xs}`,
-                              color: Styles.vars.colors.black,
-                              backgroundColor: (driver.props.value === selected_driver) ?
-                                Styles.vars.colors.green :
-                                (active_driver_list.includes(driver.props.value)) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                              cursor: "pointer",
-                              }}>
-                              <body driver-topic ={driver} style={{color: Styles.vars.colors.black}}>{driver}</body>
+                            className={(driver.props.value === selected_driver) ?
+                                ((active_driver_list.includes(driver.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+                                (active_driver_list.includes(driver.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+                              <body driver-topic ={driver} className="nepi-pick-list__text">{driver}</body>
                           </div>
                           )}
                           </div>
@@ -519,21 +512,21 @@ import NepiIFSettings from "./Nepi_IF_Settings"
 
 
                   
-                      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-                      <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                      <div className="nepi-divider"/>
+                      <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                           {"Active Drivers List "}
                           </label>
 
-                      <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+                      <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
                         {this.getActiveStr()}
                         </pre>
 
-                        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-                      <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+                        <div className="nepi-divider"/>
+                      <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                           {"Disabled Drivers List "}
                           </label>
 
-                        <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+                        <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
                         {this.getDisabledStr()}
                         </pre>
 

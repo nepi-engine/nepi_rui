@@ -25,7 +25,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import Select, { Option } from "./Select"
 import Button, { ButtonMenu } from "./Button"
-import Styles from "./Styles"
 
 import NepiIFSaveData from "./Nepi_IF_SaveData"
 import NavPoseData from "./Nepi_IF_NavPoseData"
@@ -278,7 +277,7 @@ updateNavposeListener() {
 
     return (
       
-      <div style={{ display: 'flex' }}>
+      <div className="nepi-flex-row">
 
           <div style={{ width: "65%" }}>
 

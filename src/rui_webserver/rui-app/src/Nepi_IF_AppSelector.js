@@ -22,7 +22,6 @@ import { observer, inject } from "mobx-react"
 
 import { Columns, Column } from "./Columns"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 
 
@@ -85,6 +84,7 @@ class NepiIFAppSelector extends Component {
       app_id: 'None',
       selected_app: 'None',
       full_screen: false,
+      hide_app_list: false,
 
       needs_update: false
     }
@@ -92,7 +92,8 @@ class NepiIFAppSelector extends Component {
 
     this.checkConnection = this.checkConnection.bind(this)
     this.getAppOptions = this.getAppOptions.bind(this)
-    this.onToggleAppSelection = this.onToggleAppSelection.bind(this)  
+    this.onToggleAppSelection = this.onToggleAppSelection.bind(this)
+    this.toggleViewableApps = this.toggleViewableApps.bind(this)
 
     
   }
@@ -166,7 +167,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Drivers Manager"){
       return (
         <React.Fragment>
-          <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
           </label>
       <Columns>
@@ -182,7 +183,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Imaging"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {this.state.selected_app}
             </label>
       <Columns>
@@ -198,7 +199,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "PanTilts"){
       return (
         <React.Fragment>
-          <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {this.state.selected_app}
           </label>
       <Columns>
@@ -214,7 +215,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Lights"){
       return (
         <React.Fragment>
-          <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {this.state.selected_app}
           </label>
         <Columns>
@@ -230,7 +231,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Robots"){
       return (
         <React.Fragment>
-          <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {this.state.selected_app}
           </label>
       <Columns>
@@ -246,7 +247,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "NavPose"){
       return (
         <React.Fragment>
-          <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {this.state.selected_app}
           </label>
       <Columns>
@@ -262,7 +263,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Servos"){
       return (
         <React.Fragment>
-          <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {this.state.selected_app}
           </label>
       <Columns>
@@ -282,7 +283,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "NavPose Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -301,7 +302,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Data Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -339,7 +340,7 @@ class NepiIFAppSelector extends Component {
     if (sel_app === "AI Detector"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -414,7 +415,7 @@ class NepiIFAppSelector extends Component {
     if (sel_app === "AI Model Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -434,7 +435,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Device Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -452,7 +453,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "NEPI Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -470,7 +471,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "System Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -488,7 +489,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Scripts Mgr"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -507,7 +508,7 @@ class NepiIFAppSelector extends Component {
     else if (sel_app === "Software Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -525,7 +526,7 @@ class NepiIFAppSelector extends Component {
     if (sel_app === "Apps Manager"){
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app}
             </label>
             <Columns>
@@ -575,6 +576,19 @@ class NepiIFAppSelector extends Component {
   }
 
 
+
+
+  // The header closes the list. With an app selected it collapses to the
+  // small button, as picking an app does; with none it shows or hides
+  // the list, as in the other pick lists.
+  toggleViewableApps(){
+    if (this.state.selected_app !== 'None'){
+      this.setState({full_screen: true})
+    }
+    else {
+      this.setState({hide_app_list: !this.state.hide_app_list})
+    }
+  }
 
 
   onToggleAppSelection(event){
@@ -780,23 +794,19 @@ class NepiIFAppSelector extends Component {
       <Columns>
         <Column>
 
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Select App"}
          </label>
 
 
-        <div style={{backgroundColor: Styles.vars.colors.grey0}}>
-            <Select style={{width: "10px"}}/>
+        <div onClick={this.toggleViewableApps} className="nepi-pick-list__header">
+            <Select className="nepi-pick-list__arrow"/>
+        </div>
+        <div hidden={this.state.hide_app_list}>
             {app_options.map((app) =>
             <div onClick={this.onToggleAppSelection}
-              style={{
-                textAlign: "center",
-                padding: `${Styles.vars.spacing.xs}`,
-                color: Styles.vars.colors.black,
-                backgroundColor: (app.props.value === this.state.selected_app) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                cursor: "pointer",
-                }}>
-                <body app-topic ={app} style={{color: (app === 'Connecting') ? Styles.vars.colors.blue : Styles.vars.colors.black}}>{app}</body>
+              className={(app.props.value === this.state.selected_app) ? "nepi-pick-list__item nepi-pick-list__item--selected" : "nepi-pick-list__item"}>
+                <body app-topic ={app} className={(app === 'Connecting') ? "nepi-pick-list__text nepi-pick-list__text--pending" : "nepi-pick-list__text"}>{app}</body>
             </div>
             )}
          
@@ -826,14 +836,14 @@ class NepiIFAppSelector extends Component {
       return (
         <React.Fragment>
 
-        <div style={{ display: 'flex' }}>
+        <div className="nepi-flex-row">
           <div style={{ width: sel_col_width }}>
 
 
               { (full_screen === true) ?
 
                         <ButtonMenu>
-                          <Button onClick={() => this.setState({full_screen: false})}>{'\u25BC'}</Button>
+                          <Button onClick={() => this.setState({full_screen: false, hide_app_list: false})}>{'\u25BC'}</Button>
                         </ButtonMenu>
 
                     

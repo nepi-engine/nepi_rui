@@ -25,7 +25,6 @@ import Toggle from "react-toggle"
 import Button, { ButtonMenu } from "./Button"
 import { Columns, Column } from "./Columns"
 import Label from "./Label"
-import Styles from "./Styles"
 
 import {  onChangeSwitchStateValue } from "./Utilities"
 
@@ -77,7 +76,7 @@ class NepiIFAdminConfig extends Component {
 
 
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
                         <div style={{ width: '25%' }} hidden={admin_mode_set === false}>
                               <Label title="Show Save">
                                 <Toggle
@@ -168,7 +167,7 @@ class NepiIFAdminConfig extends Component {
 
           <React.Fragment>
 
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
                   <Label title={title} />
                   {this.renderAdminConfig()}
 

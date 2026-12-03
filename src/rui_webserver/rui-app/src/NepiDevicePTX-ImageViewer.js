@@ -30,6 +30,7 @@ import { Column, Columns } from "./Columns"
 
 
 import { SliderAdjustment } from "./AdjustmentWidgets"
+import "./NepiDevicePTX-ImageViewer.css"
 
 import NepiIFImageViewerSelector from "./Nepi_IF_ImageViewerSelector"
 import NepiIFImageViewersSelector from "./Nepi_IF_ImageViewerSelector"
@@ -242,11 +243,11 @@ componentDidUpdate(prevProps, prevState, snapshot) {
 
               {(has_timed_pos === true) ?
 
-                      <div style={{display: 'flex', alignItems: 'center', width: '100%'}}>
+                      <div className="nepi-ptx-image-viewer__jog">
 
                         {(has_timed_speed_pos === true) &&
-                          <div style={{flex: 1, paddingRight: '8px', display: 'flex', flexDirection: 'column', alignItems: 'stretch'}}>
-                            <span style={{color: 'white', textAlign: 'center', fontSize: '11px', marginBottom: '2px'}}>
+                          <div className="nepi-ptx-image-viewer__jog-speed">
+                            <span className="nepi-ptx-image-viewer__jog-speed-label">
                               {"Jog Speed " + Math.round(jog_speed_ratio * 100) + "%"}
                             </span>
                             <input
@@ -260,7 +261,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                           </div>
                         }
 
-                        <div style={{flex: 1, display: 'flex', justifyContent: 'center'}}>
+                        <div className="nepi-ptx-image-viewer__jog-buttons">
                           <ButtonMenu>
 
                             <Button

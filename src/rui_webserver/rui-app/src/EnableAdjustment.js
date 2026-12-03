@@ -23,12 +23,12 @@ import { inject } from "mobx-react"
 import Slider from "rc-slider"
 import Tooltip from "rc-tooltip"
 
-import Styles from "./Styles"
 import Input from "./Input"
 
 // This "handle" is for adding a tooltip to the slider
 import "rc-slider/assets/index.css"
 import "rc-tooltip/assets/bootstrap.css"
+import "./EnableAdjustment.css"
 const handle = props => {
   const { value, dragging, index, ...restProps } = props
   return (
@@ -45,35 +45,7 @@ const handle = props => {
 }
 const Handle = Slider.Handle
 
-const styles = Styles.Create({
-  root: {
-    marginTop: Styles.vars.spacing.regular
-  },
-  label: {
-    flex: 1,
-    textAlign: "left"
-  },
-  toggle: {
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    flex: 0.2,
-    textAlign: "right"
-  },
-  input: {
-    flex: 0.25,
-    textAlign: "right",
-    width: "2em",
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small
-  },
-  slider: {
-    marginTop: Styles.vars.spacing.xs,
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    flex: 3.3,
-    textAlign: "right"
-  }
-})
+// EnableAdjustment.css styles the row and its parts.
 
 @inject("ros")
 class EnableAdjustment extends Component {
@@ -192,24 +164,23 @@ class EnableAdjustment extends Component {
 
   render() {
     return (
-      <div style={{ display: "flex", ...styles.root }}>
+      <div className="nepi-adjustment">
         <Tooltip placement="bottomRight" overlay={this.props.tooltip}>
-          <label style={styles.label}>{this.props.title}</label>
+          <label className="nepi-adjustment__label">{this.props.title}</label>
         </Tooltip>
         <Toggle
-          style={styles.toggle}
           onClick={this.onToggle}
           checked={!this.props.disabled && this.state.checked}
           disabled={this.props.disabled}
         />
         <Input
-          style={styles.input}
+          className="nepi-enable-adjustment__value"
           disabled={this.props.disabled || !this.state.checked}
           value={this.state.value}
           onChange={this.onValueInputChange}
         />
         <Slider
-          style={styles.slider}
+          className="nepi-adjustment__control nepi-enable-adjustment__slider"
           disabled={this.props.disabled || !this.state.checked}
           value={this.state.value}
           onChange={this.onSliderValueChange}

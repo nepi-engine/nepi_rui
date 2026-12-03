@@ -201,7 +201,6 @@ class ScriptsMgr extends Component {
               items={filesForListBox.scripts} 
               selectedItem={this.state.selectedScript} 
               onSelect={this.handleScriptsScriptSelect} 
-              style={{ color: 'black', backgroundColor: 'white' }}
             />
           </Section>
         </Column>
@@ -212,7 +211,6 @@ class ScriptsMgr extends Component {
               items={runningFilesForListBox.running_scripts} 
               selectedItem={this.state.runningSelectedScript}
               onSelect={this.handleRunningScriptSelect} 
-              style={{ color: 'black', backgroundColor: 'white' }} 
             />
           </Section>
         </Column>
@@ -486,7 +484,7 @@ class ScriptsMgr extends Component {
       <Columns>
         <Column>
 
-        <label style={{fontWeight: 'bold'}}>
+        <label className="nepi-field-label">
             {msg_namespace}
           </label>
 
@@ -572,7 +570,7 @@ class ScriptsMgr extends Component {
     return (
 
 
-      <div style={{ display: 'flex' }}>
+      <div className="nepi-flex-row nepi-mgr-scripts">
         <div style={{ width: '60%' }}>
           {this.renderSelection()}
 

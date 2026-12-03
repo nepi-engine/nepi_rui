@@ -22,12 +22,12 @@ import { inject } from "mobx-react"
 import Slider from "rc-slider"
 import Tooltip from "rc-tooltip"
 
-import Styles from "./Styles"
 import Input from "./Input"
 
 // This "handle" is for adding a tooltip to the slider
 import "rc-slider/assets/index.css"
 import "rc-tooltip/assets/bootstrap.css"
+import "./AngleAdjustment.css"
 const handle = props => {
   const { value, dragging, index, ...restProps } = props
   return (
@@ -43,30 +43,6 @@ const handle = props => {
   )
 }
 const Handle = Slider.Handle
-
-const styles = Styles.Create({
-  root: {
-    marginTop: Styles.vars.spacing.regular
-  },
-  label: {
-    flex: 1,
-    textAlign: "left"
-  },
-  input: {
-    flex: 0.25,
-    textAlign: "right",
-    width: "2em",
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small
-  },
-  slider: {
-    marginTop: Styles.vars.spacing.xs,
-    marginRight: Styles.vars.spacing.small,
-    marginLeft: Styles.vars.spacing.small,
-    flex: 2.25,
-    textAlign: "right"
-  }
-})
 
 @inject("ros")
 class AngleAdjustment extends Component {
@@ -185,20 +161,20 @@ class AngleAdjustment extends Component {
 
   render() {
     return (
-      <div style={{ display: "flex", ...styles.root }}>
+      <div className="nepi-adjustment">
         <Tooltip placement="bottomRight" overlay={this.props.tooltip}>
-          <label style={styles.label}>{`Angle`}</label>
+          <label className="nepi-adjustment__label">{`Angle`}</label>
         </Tooltip>
         <Tooltip placement="top" overlay="Offset">
           <Input
-            style={styles.input}
+            className="nepi-angle-adjustment__value"
             value={this.state.input_offset}
             onChange={this.onOffsetInputChange}
             disabled={this.props.disabled}
           />
         </Tooltip>
         <Slider
-          style={styles.slider}
+          className="nepi-adjustment__control nepi-angle-adjustment__slider"
           value={this.state.offset}
           onChange={this.onOffsetSliderChange}
           onAfterChange={this.sendOffsetUpdate}
@@ -210,14 +186,14 @@ class AngleAdjustment extends Component {
         />
         <Tooltip placement="top" overlay="Total">
           <Input
-            style={styles.input}
+            className="nepi-angle-adjustment__value"
             value={this.state.input_total}
             onChange={this.onTotalInputChange}
             disabled={this.props.disabled}
           />
         </Tooltip>
         <Slider
-          style={styles.slider}
+          className="nepi-adjustment__control nepi-angle-adjustment__slider"
           value={this.state.total}
           onChange={this.onTotalSliderChange}
           onAfterChange={this.sendTotalUpdate}

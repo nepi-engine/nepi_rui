@@ -27,7 +27,6 @@ import { Columns, Column } from "./Columns"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 //import BooleanIndicator from "./BooleanIndicator"
 
@@ -527,21 +526,21 @@ componentDidUpdate(prevProps, prevState, snapshot) {
 
 
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
    
   
                         <Label title={""}>
-                          <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Pan"}</div>
-                          <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Tilt"}</div>
+                          <div className="nepi-pair__heading">{"Pan"}</div>
+                          <div className="nepi-pair__heading">{"Tilt"}</div>
                         </Label>
 
                           <Label title={"Reverse Control"}>
-                            <div style={{ display: "inline-block", width: "45%", float: "left" }}>
-                              <AsyncToggle style={{justifyContent: "flex-left"}} checked={reversePanEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_pan_enable",!reversePanEnabled)} />
+                            <div className="nepi-pair__heading">
+                              <AsyncToggle checked={reversePanEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_pan_enable",!reversePanEnabled)} />
                             </div>
-                            <div style={{ display: "inline-block", width: "45%", float: "right" }}>
-                              <AsyncToggle style={{justifyContent: "flex-right"}} checked={reverseTiltEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_tilt_enable",!reverseTiltEnabled)} />
+                            <div className="nepi-pair__heading nepi-pair__heading--end">
+                              <AsyncToggle checked={reverseTiltEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_tilt_enable",!reverseTiltEnabled)} />
                             </div>
                           </Label>
 
@@ -554,13 +553,13 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                                   <Input
                                     disabled={true}
                                     id={"PTXPanHardStopMin"}
-                                    style={{ width: "45%", float: "left" }}
+                                    className="nepi-pair__first"
                                     value={panHardStopMin}
                                   />
                                   <Input
                                     disabled={true}
                                     id={"PTXTiltHardStopMin"}
-                                    style={{ width: "45%" }}
+                                    className="nepi-pair__second"
                                     value={tiltHardStopMin}
                                   />
                                 </Label>
@@ -569,13 +568,13 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                                   <Input
                                     disabled={true}
                                     id={"PTXPanHardStopMax"}
-                                    style={{ width: "45%", float: "left" }}
+                                    className="nepi-pair__first"
                                     value={panHardStopMax}
                                   />
                                   <Input
                                     disabled={true}
                                     id={"PTXTiltHardStopMax"}
-                                    style={{ width: "45%" }}
+                                    className="nepi-pair__second"
                                     value={tiltHardStopMax}
                                   />
                                 </Label>
@@ -585,7 +584,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                                   <Input
                                     disabled={!has_abs_pos}
                                     id={"PTXPanSoftStopMin"}
-                                    style={{ width: "45%", float: "left" }}
+                                    className="nepi-pair__first"
                                     value={panSoftStopMin}
                                     onChange= {this.onUpdateText}
                                     onKeyDown= {this.onKeyText}
@@ -593,7 +592,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                                   <Input
                                     disabled={!has_abs_pos}
                                     id={"PTXTiltSoftStopMin"}
-                                    style={{ width: "45%" }}
+                                    className="nepi-pair__second"
                                     value={tiltSoftStopMin}
                                     onChange= {this.onUpdateText}
                                     onKeyDown= {this.onKeyText}
@@ -603,7 +602,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                                   <Input
                                     disabled={!has_abs_pos}
                                     id={"PTXPanSoftStopMax"}
-                                    style={{ width: "45%", float: "left" }}
+                                    className="nepi-pair__first"
                                     value={panSoftStopMax}
                                     onChange= {this.onUpdateText}
                                     onKeyDown= {this.onKeyText}
@@ -611,7 +610,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                                   <Input
                                     disabled={!has_abs_pos}
                                     id={"PTXTiltSoftStopMax"}
-                                    style={{ width: "45%" }}
+                                    className="nepi-pair__second"
                                     value={tiltSoftStopMax}
                                     onChange= {this.onUpdateText}
                                     onKeyDown= {this.onKeyText}
@@ -627,7 +626,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                           <Input
                             disabled={!has_homing}
                             id={"PTXPanHomePos"}
-                            style={{ width: "45%", float: "left" }}
+                            className="nepi-pair__first"
                             value={panHomePos}
                             onChange= {this.onUpdateText}
                             onKeyDown= {this.onKeyText}
@@ -635,7 +634,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                           <Input
                             disabled={!has_homing}
                             id={"PTXTiltHomePos"}
-                            style={{ width: "45%" }}
+                            className="nepi-pair__second"
                             value={tiltHomePos}
                             onChange= {this.onUpdateText}
                             onKeyDown= {this.onKeyText}
@@ -650,12 +649,12 @@ componentDidUpdate(prevProps, prevState, snapshot) {
 
                       </div>
 
-                      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                      <div className="nepi-divider"/>
 
                       <Label title={"Move Decimal Place"}>
                         <Input
                           id={"PTXMoveDecimalPlace"}
-                          style={{ width: "45%", float: "left" }}
+                          className="nepi-pair__first"
                           value={this.state.moveDecimalPlace}
                           onChange={this.onUpdateText}
                           onKeyDown={this.onKeyText}
@@ -665,7 +664,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                       <Label title={"Report Decimal Place"}>
                         <Input
                           id={"PTXReportDecimalPlace"}
-                          style={{ width: "45%", float: "left" }}
+                          className="nepi-pair__first"
                           value={this.state.reportDecimalPlace}
                           onChange={this.onUpdateText}
                           onKeyDown={this.onKeyText}
@@ -750,16 +749,16 @@ componentDidUpdate(prevProps, prevState, snapshot) {
 
           <div hidden={(has_abs_pos === false)}>
 
-          <Label title={""} style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
-            <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Pan"}</div>
-            <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Tilt"}</div>
+          <Label title={""} align={"left"} textAlign={"left"}>
+            <div className="nepi-pair__heading">{"Pan"}</div>
+            <div className="nepi-pair__heading">{"Tilt"}</div>
           </Label>
 
               <Label title={"GoTo Position "}>
                 <Input
                   disabled={!has_abs_pos}
                   id={"PTXPanGoto"}
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={this.state.panGoto}
                   onChange= {this.onUpdateText}
                   onKeyDown= {this.onKeyText}
@@ -767,7 +766,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                 <Input
                   disabled={!has_abs_pos}
                   id={"PTXTiltGoto"}
-                  style={{ width: "45%" }}
+                  className="nepi-pair__second"
                   value={this.state.tiltGoto}
                   onChange= {this.onUpdateText}
                   onKeyDown= {this.onKeyText}
@@ -778,12 +777,12 @@ componentDidUpdate(prevProps, prevState, snapshot) {
               <Label title={"Current Position"}>
                 <Input
                   disabled
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={round(panPositionClean, 2)}
                 />
                 <Input
                   disabled
-                  style={{ width: "45%" }}
+                  className="nepi-pair__second"
                   value={round(tiltPositionClean, 2)}
                 />
               </Label>
@@ -791,12 +790,12 @@ componentDidUpdate(prevProps, prevState, snapshot) {
               <Label title={"Move Position"}>
                 <Input
                   disabled
-                  style={{ width: "45%", float: "left" }}
+                  className="nepi-pair__first"
                   value={round(panMoveClean, 2)}
                 />
                 <Input
                   disabled
-                  style={{ width: "45%" }}
+                  className="nepi-pair__second"
                   value={round(tiltMoveClean, 2)}
                 />
               </Label>
@@ -813,12 +812,12 @@ componentDidUpdate(prevProps, prevState, snapshot) {
             <Label title={"Speed (dps)"}>
               <Input
                 disabled
-                style={{ width: "45%", float: "left" }}
+                className="nepi-pair__first"
                 value={round(speed_pan_dps, 2)}
               />
               <Input
                 disabled
-                style={{ width: "45%" }}
+                className="nepi-pair__second"
                 value={round(speed_tilt_dps, 2)}
               />
             </Label>
@@ -827,7 +826,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
                 <Input
                   id={"MaxSpeed"}
                   disabled={set_max_dps_disabled === true}
-                  style={{ width: "45%" }}
+                  className="nepi-pair__second"
                   value={this.state.speedMax}
                   onChange= {this.onUpdateText}
                   onKeyDown= {this.onKeyText}

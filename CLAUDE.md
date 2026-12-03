@@ -155,6 +155,69 @@ if (prevState.someSource !== this.state.someSource) {
 
 **Reference implementations:** `NepiDevicePTX-Controls.js` (`onUpdateText`/`onKeyText` methods), `NepiSystemNavPose.js` (frame rename box).
 
+## Styling Pattern
+
+All styling in the RUI, and in the `nepi_apps/*/rui/` components built with it, follows this pattern. This is the authoritative pattern — do not deviate. The look is Direction A, defined in `src/rui_webserver/rui-app/tools/reference/direction-a-spec.txt`. `STYLEGUIDE.md` beside it has the full conventions; `REDESIGN_INPUTS.md` has the audits and what Direction A did with each open decision.
+
+**Requirements:**
+- **`src/styles/tokens.css` is the source of truth** for every color, spacing step, font size, line height and shared dimension. Colors have two tiers:
+  - `--nepi-palette-*` raw values, used only by `tokens.css` and `Styles.js`;
+  - `--nepi-color-*` roles, each pointing at a palette value with a one-line comment saying where it is used.
+- **To add a color:** add a palette entry if the value is new, then a role pointing at it, then the role's row in `colorRows` in `src/Styles.js` (key = the role name in camelCase, value = its literal). `tools/style_check.py` fails until the row exists and matches. If the role draws text or a control boundary on a background, add the pair to `tools/contrast-pairs.json`.
+- **State is shown by shape as well as color.** Indicators (`nepi-indicator--on/--off/--pending/--error`, BooleanIndicator): on a filled dot with a halo, off a thin ring, pending a thick ring, error a filled square. Toggles: off an outlined track, on a filled one. Pick lists: an on item (`--active`: active, included or current) has a dot before its name; the selected item (`--selected`: the one whose settings are shown) has a tint and an outline; an item can be both. Red is a problem, amber not yet committed or pending, green on or linked, blue current, selected, focused or pressed.
+- **Focus is always visible.** base.css draws a `--nepi-color-focus-ring` outline on `:focus-visible`; Input and Select draw a border and halo instead, a toggle a ring on its thumb. Never remove an outline without drawing focus another way.
+- **Targets are at least 24px** (`--nepi-size-target-min`); Button and Select are 40px tall, Input 34px. A dense row that cannot fit them (image viewer tools, PTX jog rows, NavPose frame editor) brings them down in its page stylesheet, never below 24px, with a comment. Code that colors an input's text for a state also sets its border color with the same token, and clears both together.
+- **Class names:** `nepi-` prefix, BEM (`nepi-section`, `nepi-section__title`, `nepi-button--pressed`), named for the role, not the look. Write class names out in full in JSX; the check cannot see a name assembled from pieces.
+- **Shared stylesheets** live in `src/styles/`, and `index.js` loads them in this order:
+  - `fonts.css` (bundled Roboto);
+  - `tokens.css`;
+  - `base.css` (element styles, which replaced typography.js);
+  - `layout.css` (patterns used in three or more places);
+  - `utilities.css` (single-purpose helpers);
+  - `third-party.css` (react-toggle, rc-slider and rc-tooltip colors on tokens), after the third-party stylesheets.
+- **A component's own stylesheet** sits beside it, named after it (`Button.css` next to `Button.js`), and the component imports it.
+- **An app component's stylesheet** sits in the app's `rui/` folder, named after the component, with `nepi-app-<name>__` classes. Each app's CMakeLists installs that folder flat into rui-app's `src/`, so every basename must be unique there.
+- **Inline `style` only for** values computed at runtime (a color from live data, a width from props) and one-off layout parameters (one cell's width). Use `Styles.vars` (var() references) for those and for `element.style` assignments. `Styles.values` holds literal colors only, for consumers that cannot take var() (canvas drawing).
+- **Primitives apply their own class first and the caller's `style` inline on top**, so the caller still wins. Most also merge a caller's `className`. To beat a primitive's rule with a class, name both classes (`.nepi-input.nepi-warning-text`), so specificity decides, not stylesheet order.
+- **Specificity cautions:**
+  - base.css loads first, so a class beats its element rules, and at equal specificity the class now wins;
+  - never put a class that sets `display` on an element with a `hidden` attribute: it would beat normalize's `[hidden]` and show the element;
+  - never put padding on a checkbox or radio through a single class;
+  - base.css's `li/p/blockquote *:last-child` and `th/td` first/last-child rules still outrank a single class;
+  - color inherits: base.css sets it once on `body`, and form controls inherit it (`color: inherit`), so coloring a container colors the text in it;
+  - pick-list items hold `<option>` elements (Select.js's `Option`) outside any select, and their handlers read `event.target.value`; `.nepi-select__option` carries colors only, and layout.css stretches an option over its item so every click lands on it — never give `.nepi-select__option` a size, border or padding;
+  - third-party.css sits one class above each library rule, so a NEPI rule that overrides a library color must outrank both (`AsyncToggle.css`, the disabled slider rows);
+  - `style` on react-toggle and AsyncToggle reaches only the hidden checkbox;
+  - rc-tooltip popups render outside the RUI root, so never scope their rules under a page class.
+- **The style guide page at `/styleguide`** (`StyleGuide.js`, hidden, linked from no menu) shows every token and shared component in every state. Add each new shared component or state to it. It never uses the store, ROS or device data.
+- **After any styling change, run the checks** from `rui-app` for both repos: `python3 tools/control_inventory.py --check` and `python3 tools/style_check.py`, then the same with `--root ../../../../nepi_apps` (the inventory also needs `--baseline ../../../../nepi_apps/rui_control_inventory.baseline.json`), and `python3 tools/contrast_check.py` (WCAG AA: 4.5:1 text, 3:1 non-text, for every pair in `tools/contrast-pairs.json`). A styling change leaves the inventory at 0 differences. A deliberate control change is listed in `tools/control-inventory.expected.json`, never written into a baseline. Never regenerate a baseline as part of a styling change. `style_check.py` checks every .js under `src/` except the nepi_apps components catkin installs there. The control inventory records class strings held in a variable as text, so choose a state's class in the `className` attribute itself.
+
+**Template:**
+```css
+/* MyPanel.css, beside MyPanel.js: tokens only, one modifier per state */
+.nepi-my-panel__status {
+  color: var(--nepi-color-text-muted);
+  margin-top: var(--nepi-space-xs);
+}
+
+.nepi-my-panel__status--error {
+  color: var(--nepi-color-text-warning);
+}
+```
+```jsx
+// MyPanel.js
+import "./MyPanel.css"
+
+// A state picked at runtime is a modifier, chosen by the same condition.
+<div className={failed ? "nepi-my-panel__status nepi-my-panel__status--error" : "nepi-my-panel__status"}>
+  {status_text}
+</div>
+// A one-off width stays inline; the look is a class.
+<Input style={{ width: "80%" }} className="nepi-warning-text" />
+```
+
+**Reference implementations:** `Button.js` with `Button.css` (own class, pressed modifier, caller style and className on top), the pick lists in `NepiSystemApps.js` with `src/styles/layout.css` (shared classes, state modifiers chosen by the same condition), `Input.js` (disabled precedence and `backgroundOverride`).
+
 ## Toggle Pattern
 
 `AsyncToggle` is the default toggle for all new RUI code. Any new toggle — in `nepi_rui` or in a `nepi_apps/*/rui/` component — uses `AsyncToggle`, not `react-toggle`. This is the authoritative pattern; do not reach for `react-toggle` in new code.
@@ -163,7 +226,7 @@ if (prevState.someSource !== this.state.someSource) {
 ```jsx
 import AsyncToggle from "./AsyncToggle"
 ```
-The path is `./AsyncToggle` from both the `nepi_rui` src directory and from an app's `rui/` directory. `build_nepi_rui.sh` copies every `nepi_apps/*/rui/*.js` flat into the `nepi_rui` src directory, so at build time app components sit beside `AsyncToggle.js`. Never use a relative path that reaches across repos, and never copy `AsyncToggle.js` into an app package.
+The path is `./AsyncToggle` from both the `nepi_rui` src directory and from an app's `rui/` directory. Each app's `CMakeLists.txt` installs its whole `rui/` folder flat into the `nepi_rui` src directory (`install(DIRECTORY rui/ ...)`, run by `catkin build`), so at build time app components sit beside `AsyncToggle.js`. `build_nepi_rui.sh` copies no app files; it rsyncs nepi_rui over the installed ones without `--delete`. Never use a relative path that reaches across repos, and never copy `AsyncToggle.js` into an app package.
 
 **Props** are identical to `react-toggle`, plus the optional `confirmTimeoutMs` (default 15000 ms). `checked`, `onClick`, `disabled`, `style`, and `id` all behave exactly as before.
 
@@ -204,4 +267,9 @@ The path is `./AsyncToggle` from both the `nepi_rui` src directory and from an a
 
 - 2026-10 — nepi_drones RUI overlay pages merged back; no drones copy of an engine RUI file remains — `NepiDeviceRBX.js`, `NepiDeviceRBX-Controls.js`, `NepiDeviceRBX-Info.js`, `NepiMgrScripts.js` and `Store.js` now carry the drone work directly, and `TeleopKeymap.js`, `Nepi_IF_GenericPublisher.js`, `ScriptDocs.js` moved here as engine files. Teleop is a fourth RBX control type that appears only when the driver exposes a `teleop_movement_enabled` Setting; it needs `NepiDeviceRBX.js` to pass `settingsNamesList`/`settingsValuesDict` (built from the device's own settings ControlsStatus, value in `value[0]`) down to the Controls child — the drones' own mirror commit had dropped that wiring, so Teleop could never appear even there. The image-source dropdown honours an opt-in `enabled_image_sources` allowlist Setting; with it empty or absent the list is unchanged. Store.js regained three drone fixes the same mirror had overwritten: `destroyROSConnection()` restores `rosAutoReconnect` (a teardown used to kill the reconnect loop for good), `watchdogNepiMax` 5 → 20, and image-topic dedupe; it also gained `sendTeleopVelocityMsg` and a flat `ErrorBounds` payload (the nested `data: {data: …}` form was rejected by rosbridge, since `data` is not an ErrorBounds field). `Nepi_IF_DeviceInfo.js` now subscribes in `componentDidMount` — it only reacted to namespace *changes*, so any page that mounts it with the namespace already set showed a blank device name; this replaces the drones page-local device-name widget. Deliberately not taken from drones because they change behaviour for every robot: the Y-sign flip on GoTo Position ("Right -> Y"), the −100…100 motor slider range, hiding RESET_SIM from the setup-action dropdown (the engine's own `rbx_gazebo` uses it), the `color_2d_image`/`…/image` and own-namespace image-source exclusions (they would hide `rbx_gazebo`'s own camera), the always-off Roll/Pitch readouts, `is_local_frame` wiring, and the Store.js NPX filter that hides any NPX device under an app's namespace (it would hide `nepi_app_custom_robot`'s NavPose device).
 - 2026-09 — Settings renderer treats `Discrete` as `Selection` — `'Discrete'` is an alias of `'Selection'` in `nepi_controls`, not a separate type: the same named list of options, one of which is current, under the older spelling that driver params yaml files and several driver nodes still use. It aliases the **singular**; the multi-select `Selections` is unrelated and must not be aliased to it. Two dispatch sites carry it, both extending an existing condition rather than adding a branch: `Nepi_IF_Control.js` renders it through the Selection options `<Select>` dropdown, and `Nepi_IF_Settings.js` `getSettingValue()` reads `msg.set_string` for it so the selector and the "Current Settings" summary agree. Those two are the RUI's *only* type dispatch on a control or setting type string — the `"Selection"` hits in `NepiDevice{IDX,LSX,NPX}.js` and `NepiDataNavPoseViewer.js` are `<Section title>` strings, and `Store.js`'s type dispatch (~3205) is commented out, `sendUpdateControlValue` being type-agnostic. A type fixed in the engine but unhandled here is still broken from the operator's seat, so both halves ship together.
+
+- 2026-10 — Styling pattern documented; RUI prepared for the redesign — Styling now runs entirely on `src/styles/tokens.css` and `nepi-` classes, including the `nepi_apps` components (co-located, uniquely named stylesheets). typography.js was replaced rule for rule by `styles/base.css` (compared against the CSS captured from the running RUI: 0 differences), Roboto is bundled so it renders offline, the react-toggle, rc-slider and rc-tooltip colors are tokens (`styles/third-party.css`), and `/styleguide` shows every token and component. See the Styling Pattern section, `STYLE_MIGRATION_LOG.md` and `REDESIGN_INPUTS.md`.
+
+- 2026-10 — RUI restyled to Direction A — The RUI now draws the refined dark console defined in `rui-app/tools/reference/direction-a-spec.txt` (26 palette entries, 130 roles), with no control changed: the control inventory is at 0 unexpected differences in both repos. State is shown by shape as well as color, focus is always visible (`:focus-visible` ring; border and halo on Input and Select), every target is at least 24px, and `tools/contrast_check.py` checks the spec's 62 color pairs against WCAG AA (all pass; lowest 3.24:1 for control borders and the off-indicator ring, against 3:1). Color now inherits from `body` (the `*` rule is gone), value pairs are flex rows, and the pick lists distinguish on (`--active`, a dot) from selected (`--selected`, a tint and an outline), an item being able to be both. Decisions 1-6, 8-14, 17-22, 24, 25, 27, 28, 31 and the focus half of 26 in `REDESIGN_INPUTS.md` are resolved; 7, 15, 30, 32 and keyboard access stay separate tasks. A fragile spot worth knowing: pick-list items render `<option>` elements outside any select and read the click from them, so `.nepi-select__option` must stay colors-only. Per-page changes, dense-row sizes and caller overrides are in `STYLE_MIGRATION_LOG.md` ("Direction A restyle").
+
 - 2026-11 — AsyncToggle waits 15 s for confirmation, and a tab keeps one rosbridge socket — `DEFAULT_CONFIRM_TIMEOUT_MS` is now 15000 ms (was 3000). On a loaded device the confirming status often took longer than 3 s, so a toggle snapped back and then turned green on its own a few seconds later. It was seen on the AI Model Manager toggles, where `ai_models_mgr` publishes status inside the command callback, so the whole delay was the browser and the bridge. The thumb now stays right with the grey track until the color follows, and returns only for a request that was really lost. The slow status had a browser-side cause in `Store.js`, fixed in the same change. roslib 0.20's `Ros.connect()` overwrites `ros.socket` without closing it, `checkROSConnection` called it every 500 ms while disconnected, and `destroyROSConnection` dropped the `Ros` object without closing its socket: one Chrome was holding 23 sockets to the device, three with 100 KB to 1.1 MB unread. A superseded socket that failed later also emitted `close` on the shared `Ros` object, marking the live connection disconnected and starting another retry. `closeRosSocket()` now detaches the old socket's handlers and closes it before every reconnect and on teardown, and a socket still connecting is left alone for `ROS_CONNECT_WAIT_MSEC` (5 s). Separately, `updateTopicsServices` reschedules itself while `checkTopicsServices` is true, and every outside call started another such chain (one every 500 ms while reconnecting or waiting for NEPI) that ran until the next teardown. It now keeps a single pending timer, `topicsServicesTimer`, which each call replaces.

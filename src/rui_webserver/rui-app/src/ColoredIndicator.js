@@ -19,28 +19,23 @@
  */
 import React from "react"
 
-import Styles from "./Styles"
 import Button from "./Button"
 
-const styles = Styles.Create({
-  base: {
-      cursor: "default",
-      width: Styles.vars.lineHeights.small,
-      height: Styles.vars.lineHeights.small
-    }
-})
+import "./ColoredIndicator.css"
 
 const ColoredIndicator = props => {
-  const { indicator_color, style } = props
+  const { indicator_color, style, className } = props
 
+  // indicator_color comes from live data, so it stays inline.
   const actualStyle = {
-    ...styles.base,
     ...indicator_color,
     ...style
   }
 
+  const actualClass = "nepi-colored-indicator" + (className ? " " + className : "")
+
   return (
-    <Button {...props} style={actualStyle} disabled>
+    <Button {...props} className={actualClass} style={actualStyle} disabled>
       {" "}
     </Button>
   )

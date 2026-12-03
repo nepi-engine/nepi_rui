@@ -1,0 +1,143 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  Nav: the header band with the logos, the page links, the submenus that
+  open on hover, and the license banners. HorizontalDivider draws the rule
+  under the band.
+*/
+
+.nepi-nav {
+  background-color: var(--nepi-color-header-bg);
+}
+
+.nepi-nav__logo {
+  width: 100%;
+}
+
+/* The powered-by logo, set off from the NEPI logo by a line. */
+.nepi-nav__logo--powered-by {
+  border-left: var(--nepi-border-width) solid var(--nepi-color-border);
+  padding-left: var(--nepi-space-regular);
+}
+
+/* A page link, or an item that opens a submenu. No underline: base.css
+   underlines links in text, and these are not. Top-aligned, so the line
+   adds no descender space under the items and the current item's
+   underline rests on the rule under the band. */
+.nepi-nav__item {
+  display: inline-block;
+  vertical-align: top;
+  min-height: var(--nepi-size-nav-target);
+  margin-left: var(--nepi-space-small);
+  margin-right: var(--nepi-space-small);
+  padding: 12px 14px;
+  color: var(--nepi-color-nav-text);
+  font-size: var(--nepi-font-size-label);
+  font-weight: var(--nepi-font-weight-medium);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nepi-nav__item:hover {
+  color: var(--nepi-color-nav-text-active);
+  text-decoration: none;
+}
+
+/* An item that opens a submenu, and each link inside a submenu. */
+.nepi-nav__item--menu {
+  position: relative;
+}
+
+/* The current page: its text and a 2px underline. A submenu's label takes
+   the text color too when one of its pages is current. */
+.nepi-nav__item--active,
+.nepi-nav__label--active {
+  color: var(--nepi-color-nav-text-active);
+}
+
+.nepi-nav__item--active {
+  border-bottom: 2px solid var(--nepi-color-nav-active);
+}
+
+/* The submenu, right under the item that opened it (no gap, so the mouse
+   can reach it without leaving the item). */
+.nepi-nav__submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 150px;
+  margin: 0;
+  padding: var(--nepi-space-xs);
+  list-style-type: none;
+  background-color: var(--nepi-color-nav-menu-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+  border-radius: var(--nepi-radius-popover);
+  box-shadow: var(--nepi-shadow-popover);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nepi-nav__submenu > li {
+  margin-bottom: 0;
+}
+
+/* A link inside the submenu. */
+.nepi-nav__submenu .nepi-nav__item {
+  display: block;
+  min-height: var(--nepi-size-item);
+  margin: 0;
+  padding: var(--nepi-space-small) 10px;
+  border-radius: var(--nepi-radius-item);
+  color: var(--nepi-color-text);
+}
+
+.nepi-nav__submenu .nepi-nav__item:hover {
+  background-color: var(--nepi-color-control-bg-hover);
+  color: var(--nepi-color-text);
+}
+
+/* The current page inside a submenu: its text, no underline. */
+.nepi-nav__submenu .nepi-nav__item--active {
+  color: var(--nepi-color-nav-active);
+  border-bottom: 0;
+}
+
+/* The license banners (UNLICENSED, EDUCATION): a pill at the start of
+   its row. They are Labels directly under the nav; their title is the
+   pill. The bottom margin keeps the pill off the rule under the band
+   (HorizontalDivider has no space above it). */
+.nepi-nav > .nepi-label {
+  margin-bottom: var(--nepi-space-small);
+}
+
+.nepi-nav > .nepi-label > .nepi-label__title {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  background-color: var(--nepi-color-warning-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-warning-border);
+  border-radius: var(--nepi-radius-pill);
+  color: var(--nepi-color-text-warning);
+  font-size: var(--nepi-font-size-small);
+  font-weight: var(--nepi-font-weight-bold);
+  letter-spacing: 0.04em;
+}

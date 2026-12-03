@@ -1,0 +1,25 @@
+{
+  "tool": "control_inventory.py",
+  "format": 1,
+  "about": "Deliberate control changes since the baseline was written. Each entry is one element (or text) expected to be added or removed: change, the depth it sits at, the event exactly as --check prints it without its indent, and the reason. control_inventory.py --check prints a matching difference as EXPECTED instead of failing.",
+  "files": {
+    "src/App.js": [
+      {"change": "added", "depth": 0, "event": "<StyleGuide>", "reason": "the hidden style guide page at /styleguide, rendered before the ROS connection check; no menu links to it"},
+      {"change": "removed", "depth": 1, "event": "<Nav connected={false} pages={[ { path: \"/\", label: \"Connecting\" }, ]}>", "reason": "the Connecting nav item was current only on /"},
+      {"change": "added", "depth": 1, "event": "<Nav connected={false} pages={[ { path: current_path, label: \"Connecting\" }, ]}>", "reason": "the Connecting nav item takes the current URL, so it is current on any page reloaded while connecting"},
+      {"change": "removed", "depth": 2, "event": "<Route exact path=\"/\" component={Background}>", "reason": "the connecting screen's logo showed only on /, so a reload on any other page showed an empty screen"},
+      {"change": "added", "depth": 2, "event": "<Route component={Background}>", "reason": "the connecting screen's logo shows on every URL until connected; the URL is kept, so the reloaded page opens once connected"}
+    ],
+    "src/Nepi_IF_AppSelector.js": [
+      {"change": "removed", "depth": 3, "event": "<div>", "reason": "the Select App header held the arrow and the items and had no click handler, so the list could not be closed before an app was picked"},
+      {"change": "added", "depth": 3, "event": "<div onClick={this.toggleViewableApps}>", "reason": "the Select App header now opens and closes the list, as in the other pick lists"},
+      {"change": "added", "depth": 3, "event": "<div hidden={this.state.hide_app_list}>", "reason": "the Select App items moved out of the header into the list body under it, which the header shows or hides"},
+      {"change": "removed", "depth": 4, "event": "<Button onClick={() => this.setState({full_screen: false})}>", "reason": "the collapse button also reopens the list"},
+      {"change": "added", "depth": 4, "event": "<Button onClick={() => this.setState({full_screen: false, hide_app_list: false})}>", "reason": "the collapse button reopens the list, so it is never shown closed after an app is collapsed"}
+    ],
+    "src/Page.js": [
+      {"change": "removed", "depth": 1, "event": "<TypographyStyle typography={typography}>", "reason": "typography.js replaced by styles/base.css; Page no longer injects its stylesheet"},
+      {"change": "removed", "depth": 1, "event": "<GoogleFont typography={typography}>", "reason": "Roboto is bundled (styles/fonts.css); Page no longer links Google Fonts"}
+    ]
+  }
+}

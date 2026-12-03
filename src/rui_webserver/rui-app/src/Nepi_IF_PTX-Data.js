@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import BooleanIndicator from "./BooleanIndicator"
 import { Column, Columns } from "./Columns"
 import { round } from "./Utilities"
@@ -160,23 +159,23 @@ class NepiIFPTXData extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
-        <Label title={""} style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Pan"}</div>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Tilt"}</div>
+        <Label title={""} align={"left"} textAlign={"left"}>
+          <div className="nepi-pair__heading">{"Pan"}</div>
+          <div className="nepi-pair__heading">{"Tilt"}</div>
         </Label>
 
         <div hidden={(has_abs_pos === false)}>
 
           <Label title={"Current Position"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panPosition} />
-            <Input disabled style={{ width: "45%" }} value={tiltPosition} />
+            <Input disabled className="nepi-pair__first" value={panPosition} />
+            <Input disabled className="nepi-pair__second" value={tiltPosition} />
           </Label>
 
           <Label title={"Goal Position"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panGoal} />
-            <Input disabled style={{ width: "45%" }} value={tiltGoal} />
+            <Input disabled className="nepi-pair__first" value={panGoal} />
+            <Input disabled className="nepi-pair__second" value={tiltGoal} />
           </Label>
 
         </div>
@@ -184,17 +183,17 @@ class NepiIFPTXData extends Component {
         <div hidden={(has_speed_control === false)}>
 
           <Label title={"Speed (dps)"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panCurSpeed} />
-            <Input disabled style={{ width: "45%" }} value={tiltCurSpeed} />
+            <Input disabled className="nepi-pair__first" value={panCurSpeed} />
+            <Input disabled className="nepi-pair__second" value={tiltCurSpeed} />
           </Label>
 
           <Label title={"Set Speed (dps)"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panSetSpeed} />
-            <Input disabled style={{ width: "45%" }} value={tiltSetSpeed} />
+            <Input disabled className="nepi-pair__first" value={panSetSpeed} />
+            <Input disabled className="nepi-pair__second" value={tiltSetSpeed} />
           </Label>
 
           <Label title={"Max Speed (dps)"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={speedMax} />
+            <Input disabled className="nepi-pair__first" value={speedMax} />
           </Label>
 
         </div>
@@ -206,23 +205,23 @@ class NepiIFPTXData extends Component {
         <div hidden={(has_limits === false)}>
 
           <Label title={"Soft Limit Min"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panSoftMin} />
-            <Input disabled style={{ width: "45%" }} value={tiltSoftMin} />
+            <Input disabled className="nepi-pair__first" value={panSoftMin} />
+            <Input disabled className="nepi-pair__second" value={tiltSoftMin} />
           </Label>
 
           <Label title={"Soft Limit Max"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panSoftMax} />
-            <Input disabled style={{ width: "45%" }} value={tiltSoftMax} />
+            <Input disabled className="nepi-pair__first" value={panSoftMax} />
+            <Input disabled className="nepi-pair__second" value={tiltSoftMax} />
           </Label>
 
           <Label title={"Hard Limit Min"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panHardMin} />
-            <Input disabled style={{ width: "45%" }} value={tiltHardMin} />
+            <Input disabled className="nepi-pair__first" value={panHardMin} />
+            <Input disabled className="nepi-pair__second" value={tiltHardMin} />
           </Label>
 
           <Label title={"Hard Limit Max"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panHardMax} />
-            <Input disabled style={{ width: "45%" }} value={tiltHardMax} />
+            <Input disabled className="nepi-pair__first" value={panHardMax} />
+            <Input disabled className="nepi-pair__second" value={tiltHardMax} />
           </Label>
 
         </div>
@@ -230,17 +229,17 @@ class NepiIFPTXData extends Component {
         <div hidden={(has_homing === false)}>
 
           <Label title={"Home Position"}>
-            <Input disabled style={{ width: "45%", float: "left" }} value={panHomePos} />
-            <Input disabled style={{ width: "45%" }} value={tiltHomePos} />
+            <Input disabled className="nepi-pair__first" value={panHomePos} />
+            <Input disabled className="nepi-pair__second" value={tiltHomePos} />
           </Label>
 
         </div>
 
         <Label title={"Reverse Enabled"}>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>
+          <div className="nepi-pair__heading">
             <BooleanIndicator value={reversePanEnabled} />
           </div>
-          <div style={{ display: "inline-block", width: "45%", float: "right" }}>
+          <div className="nepi-pair__heading nepi-pair__heading--end">
             <BooleanIndicator value={reverseTiltEnabled} />
           </div>
         </Label>

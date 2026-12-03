@@ -25,7 +25,6 @@ import { Columns, Column } from "./Columns"
 import Label from "./Label"
 import AsyncToggle from "./AsyncToggle"
 import Select, { Option } from "./Select"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import Input from "./Input"
 import BooleanIndicator from "./BooleanIndicator"
@@ -303,14 +302,14 @@ class AppsMgr extends Component {
 
 
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
-                <label style={{fontWeight: 'bold'}}>
+                <label className="nepi-field-label">
                     {"App Info"}
                   </label>
 
 
-            <pre style={{ height: "150px", overflowY: "auto" }}>
+            <pre className="nepi-scroll-box nepi-scroll-box--medium">
             {"\nDescription: " + description + 
             "\nStatus: " + msg_str +
             "\nGroup: " + group  + "     Node: " + node_name  + "     Package: " + pkg_name
@@ -321,10 +320,10 @@ class AppsMgr extends Component {
 
         <Columns equalWidth={true}>
           <Column>
-              <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+              <div className="nepi-divider"/>
 
 
-                <label style={{fontWeight: 'bold'}}>
+                <label className="nepi-field-label">
                     {"Start Order"}
                   </label>
 
@@ -418,13 +417,13 @@ class AppsMgr extends Component {
 
       <Columns equalWidth={true}>
         <Column>
-        <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-spacer"/>
 
-        <label style={{fontWeight: 'bold'}}>
+        <label className="nepi-field-label">
             {"Filter App List"}
           </label>
 
-          <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+          <div className="nepi-spacer"/>
 
 
             <Select onChange={this.onChangeGroupSelection}
@@ -433,29 +432,23 @@ class AppsMgr extends Component {
             {app_group_options}
             </Select>
 
-            <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-spacer"/>
 
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Select App"}
          </label>
 
 
-        <div onClick={this.toggleViewableApps} style={{backgroundColor: Styles.vars.colors.grey0}}>
-          <Select style={{width: "10px"}}/>
+        <div onClick={this.toggleViewableApps} className="nepi-pick-list__header">
+          <Select className="nepi-pick-list__arrow"/>
         </div>
         <div hidden={hide_app_list}>
         {app_options.map((app) =>
         <div onClick={this.onToggleAppSelection}
-          style={{
-            textAlign: "center",
-            padding: `${Styles.vars.spacing.xs}`,
-            color: Styles.vars.colors.black,
-            backgroundColor: (app.props.value === selected_app) ?
-              Styles.vars.colors.green :
-              (active_app_list.includes(app.props.value)) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-            cursor: "pointer",
-            }}>
-            <body app-topic ={app} style={{color: Styles.vars.colors.black}}>{app}</body>
+          className={(app.props.value === selected_app) ?
+              ((active_app_list.includes(app.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+              (active_app_list.includes(app.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+            <body app-topic ={app} className="nepi-pick-list__text">{app}</body>
         </div>
         )}
         </div>
@@ -463,21 +456,21 @@ class AppsMgr extends Component {
       </Column>
       <Column>
 
-      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-      <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+      <div className="nepi-divider"/>
+      <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Active Apps List "}
           </label>
 
-      <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+      <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
         {this.getActiveStr()}
         </pre>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <div className="nepi-divider"/>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Disabled Apps List "}
           </label>
 
-        <pre style={{ height: "200px", overflowY: "auto" }} align={"center"} textAlign={"center"}>
+        <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"center"} textAlign={"center"}>
         {this.getDisabledStr()}
         </pre>
 

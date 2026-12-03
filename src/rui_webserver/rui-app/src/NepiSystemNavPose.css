@@ -1,0 +1,174 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  NepiSystemNavPose: the NavPose page -- the frame editor and frame list,
+  the per-component topic rows with their status dots, and the topic
+  config selector. Its transform editor is a copy of the one in
+  Nepi_IF_Transform.js and uses that file's stylesheet.
+*/
+
+/* ---- Edit Frames ---------------------------------------------------- */
+
+.nepi-system-navpose__frame-editor {
+  margin-top: var(--nepi-space-xs);
+}
+
+.nepi-system-navpose__name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nepi-space-xs);
+  margin-bottom: var(--nepi-space-xs);
+}
+
+/* A small caption beside a field. */
+.nepi-system-navpose__caption {
+  font-size: var(--nepi-font-size-small);
+  white-space: nowrap;
+}
+
+.nepi-system-navpose__caption--subtle {
+  color: var(--nepi-color-text-subtle);
+}
+
+/* Before an input in the same row. */
+.nepi-system-navpose__caption--spaced {
+  margin-right: var(--nepi-space-small);
+}
+
+/* Takes the rest of its row and may shrink below its content width. */
+.nepi-system-navpose__fill {
+  flex: 1;
+  min-width: 0;
+}
+
+.nepi-system-navpose__frame-buttons {
+  display: flex;
+  gap: var(--nepi-space-xs);
+  margin-bottom: var(--nepi-space-small);
+}
+
+/* New, Copy and Delete, three to a row in the frame editor: a dense row,
+   so they stay at the item height (32px) with no side padding rather
+   than the 40px control height. Two classes, to outrank Button's own
+   size. */
+.nepi-button.nepi-system-navpose__frame-button {
+  flex: 1;
+  min-height: var(--nepi-size-item);
+  padding: 0;
+  font-size: var(--nepi-font-size-small);
+}
+
+/* Copy or Delete while it cannot be used. Button's disabled look
+   (Button.css) shows the state, so this no longer dims the button on top
+   of it. */
+.nepi-system-navpose__frame-button--disabled {
+  cursor: not-allowed;
+}
+
+/* ---- Frame list ----------------------------------------------------- */
+
+/* The list has no header, so this box is its body: the pick list body
+   look from layout.css. */
+.nepi-system-navpose__frames {
+  margin-top: var(--nepi-space-small);
+  padding: var(--nepi-space-xs);
+  background-color: var(--nepi-color-pick-list-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+  border-radius: var(--nepi-radius-popover);
+}
+
+/* With the nepi-pick-list__item classes, which space the items. The
+   chosen frame takes the selected modifier. */
+.nepi-system-navpose__frame {
+  margin-bottom: 0;
+}
+
+/* ---- Components ------------------------------------------------------- */
+
+.nepi-system-navpose__components {
+  margin-top: var(--nepi-space-small);
+}
+
+.nepi-system-navpose__component {
+  margin-bottom: var(--nepi-space-small);
+}
+
+.nepi-system-navpose__component-head {
+  display: flex;
+  align-items: center;
+}
+
+/* With the nepi-indicator classes (layout.css), which draw the dot and
+   its state: connected on, connecting or available pending, otherwise
+   off. */
+.nepi-system-navpose__status-dot {
+  margin-right: var(--nepi-space-small);
+}
+
+/* With nepi-field-label for the weight. */
+.nepi-system-navpose__component-name {
+  text-transform: capitalize;
+}
+
+.nepi-system-navpose__topic-row {
+  margin-top: var(--nepi-space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--nepi-space-xs);
+}
+
+.nepi-system-navpose__option-select {
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.nepi-system-navpose__comp-status {
+  font-size: var(--nepi-font-size-small);
+  color: var(--nepi-color-text-muted);
+  margin-top: var(--nepi-space-xs);
+}
+
+.nepi-system-navpose__option-row {
+  margin-top: var(--nepi-space-xs);
+  display: flex;
+  align-items: center;
+}
+
+.nepi-system-navpose__reset {
+  margin-top: var(--nepi-space-xs);
+}
+
+.nepi-system-navpose__toggle-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nepi-space-small);
+}
+
+.nepi-system-navpose__toggle-row--below {
+  margin-top: var(--nepi-space-xs);
+}
+
+/* ---- Topic config ----------------------------------------------------- */
+
+.nepi-system-navpose__config-select {
+  width: 100%;
+  margin-bottom: var(--nepi-space-small);
+}

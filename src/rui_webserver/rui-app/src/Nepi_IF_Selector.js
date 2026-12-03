@@ -20,7 +20,6 @@
 import React, { Component } from "react"
 import { observer, inject } from "mobx-react"
 
-import Styles from "./Styles"
 import { Columns, Column } from "./Columns"
 import Select, { Option } from "./Select"
 import Button, { ButtonMenu } from "./Button"
@@ -471,24 +470,18 @@ import Button, { ButtonMenu } from "./Button"
 
        <Columns>
         <Column>
-        <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-spacer"/>
 
-          <div onClick={this.toggleViewableList} style={{backgroundColor: Styles.vars.colors.grey0}}>
-            <Select style={{width: "10px"}}/>
+          <div onClick={this.toggleViewableList} className="nepi-pick-list__header">
+            <Select className="nepi-pick-list__arrow"/>
           </div>
           <div hidden={hide_list_list}>
           {list_options.map((list) =>
           <div onClick={this.onToggleListSelection}
-            style={{
-              textAlign: "center",
-              padding: `${Styles.vars.spacing.xs}`,
-              color: Styles.vars.colors.black,
-              backgroundColor: (list.props.value === selected_item) ?
-                Styles.vars.colors.green :
-                (active_list.includes(list.props.value)) ? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-              cursor: "pointer",
-              }}>
-              <body list-topic ={list} style={{color: Styles.vars.colors.black}}>{list}</body>
+            className={(list.props.value === selected_item) ?
+                ((active_list.includes(list.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active nepi-pick-list__item--selected" : "nepi-pick-list__item nepi-pick-list__item--selected") :
+                (active_list.includes(list.props.value)) ? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+              <body list-topic ={list} className="nepi-pick-list__text">{list}</body>
           </div>
           )}
           </div>

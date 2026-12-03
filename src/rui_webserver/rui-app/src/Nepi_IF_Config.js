@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 
 import Button, { ButtonMenu } from "./Button"
 import { Columns, Column } from "./Columns"
-import Styles from "./Styles"
 
 
 
@@ -97,7 +96,7 @@ class NepiIFConfig extends Component {
         return (
 
           <React.Fragment>
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
 
                   <Columns>
                     <Column>

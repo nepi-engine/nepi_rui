@@ -22,11 +22,21 @@ import ReactDOM from "react-dom"
 import { BrowserRouter } from "react-router-dom"
 import { Provider } from "mobx-react"
 
+// Shared styles first, so component stylesheets load after them: the
+// bundled font, the tokens, then the base element styles.
+import "./styles/fonts.css"
+import "./styles/tokens.css"
+import "./styles/base.css"
+import "./styles/layout.css"
+import "./styles/utilities.css"
+
 import stores from "./Store"
 import App from "./App"
 
 import "react-toggle/style.css"
 import "react-circular-progressbar/dist/styles.css"
+// The third-party controls' colors, on tokens.
+import "./styles/third-party.css"
 
 ReactDOM.render(
   <BrowserRouter>

@@ -25,7 +25,6 @@ import Input from "./Input"
 import Section from "./Section"
 import Label from "./Label"
 import Button, { ButtonMenu } from "./Button"
-import Styles from "./Styles"
 
 import NepiIFSaveData from "./Nepi_IF_SaveData"
 
@@ -143,12 +142,12 @@ class DataMgr extends Component {
           </Button>
         </ButtonMenu>
 
-        <pre style={{ height: "34px", overflowY: "auto" }}>
+        <pre className="nepi-scroll-box" style={{ height: "34px" }}>
             {""}
           </pre>
 
         <div hidden={(this.state.allowFileDeletion)}>
-        <pre style={{ height: "19px", overflowY: "auto" }}>
+        <pre className="nepi-scroll-box" style={{ height: "19px" }}>
             {""}
           </pre>
           </div>
@@ -168,11 +167,11 @@ class DataMgr extends Component {
       <React.Fragment>
 
 
-      <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+      <div className="nepi-spacer"/>
 
 
 
-          <div style={{ display: 'flex' }}>
+          <div className="nepi-flex-row">
 
               <div style={{ width: "73%" }}>
 

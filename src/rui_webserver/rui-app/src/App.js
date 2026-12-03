@@ -34,6 +34,10 @@ import Background from "./Background"
 import MainMenuDevelop from "./MainMenuDevelop"
 import MainMenuDeploy from "./MainMenuDeploy"
 
+// Imported last, so the stylesheets it brings in keep their place in the
+// bundle: all but its own StyleGuide.css are imported by the pages above.
+import StyleGuide from "./StyleGuide"
+
 
 
 //const IS_LOCAL = window.location.hostname === "localhost"
@@ -48,22 +52,34 @@ class App extends Component {
   }
 
   render() {
+    // The hidden style guide page. Checked before the ROS connection, so it
+    // renders with or without one. No menu links to it.
+    if (this.props.location.pathname === "/styleguide") {
+      return (
+        <StyleGuide />
+      )
+    }
+
     const systemMgrStatus = this.props.ros.systemMgrStatus
     const systemRunMode = this.props.ros.systemRunMode
 
     if (systemMgrStatus == null) {
 
+      // Until connected, every URL shows the connecting screen, so a reload
+      // on any page shows the logo and lands back on that page once
+      // connected. The nav item takes the current URL so it stays current.
+      const current_path = this.props.location.pathname
       return (
       <Page>
         <Nav
           connected={false}
           pages={[
-            { path: "/", label: "Connecting" },
+            { path: current_path, label: "Connecting" },
           ]}
         />
         <HorizontalDivider />
         <Switch>
-          <Route exact path="/" component={Background} />
+          <Route component={Background} />
           
         </Switch>
       </Page>

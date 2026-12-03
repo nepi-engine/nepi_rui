@@ -140,7 +140,8 @@ class NepiIFDeviceInfo extends Component {
 
   onUpdateInputDeviceNameValue(event) {
     this.setState({ device_name: event.target.value })
-    document.getElementById("input_device_name").style.color = Styles.vars.colors.red
+    document.getElementById("input_device_name").style.color = Styles.vars.color.inputModified
+    document.getElementById("input_device_name").style.borderColor = Styles.vars.color.inputModified
     this.render()
   }
 
@@ -159,7 +160,8 @@ class NepiIFDeviceInfo extends Component {
       if (good_name === true){
         sendStringMsg(device_name_update_topic,value)
       }
-      document.getElementById("input_device_name").style.color = Styles.vars.colors.black
+      document.getElementById("input_device_name").style.color = Styles.vars.color.inputText
+      document.getElementById("input_device_name").style.borderColor = ""
     }
   }
 

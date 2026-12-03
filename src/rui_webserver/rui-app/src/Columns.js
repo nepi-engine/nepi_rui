@@ -20,40 +20,7 @@
 import React from "react"
 import PropTypes from "prop-types"
 
-import Styles from "./Styles"
-
-const containerBaseStyle = {
-  display: "flex"
-}
-
-const columnBaseStyle = {
-  textAlign: "left",
-  padding: `0 ${Styles.vars.spacing.regular.raw / 2}px`
-}
-
-const equalStyle = {
-  flex: 1
-}
-
-const doubleStyle = {
-  flex: 2
-}
-
-const firstStyle = {
-  textAlign: "left",
-  paddingLeft: 0
-}
-
-const lastStyle = {
-  textAlign: "right",
-  paddingRight: 0
-}
-
-const singleStyle = {
-  paddingLeft: 0,
-  paddingRight: 0,
-  textAlign: "center"
-}
+import "./Columns.css"
 
 export const Column = ({
   children,
@@ -63,17 +30,13 @@ export const Column = ({
   centered,
   style
 }) => {
-  const colStyle = Styles.Create({
-    ...columnBaseStyle,
-    ...(first ? firstStyle : {}),
-    ...(last ? lastStyle : {}),
-    ...((first && last) || centered ? singleStyle : {}),
-    ...(first && last ? singleStyle : {}),
-    ...(equalWidth ? equalStyle : doubleStyle),
-     ...(style || {})
-  })
+  const colClass = "nepi-column" +
+    (first ? " nepi-column--first" : "") +
+    (last ? " nepi-column--last" : "") +
+    ((first && last) || centered ? " nepi-column--single" : "") +
+    (equalWidth ? " nepi-column--equal" : " nepi-column--double")
 
-  return <div style={colStyle}>{children}</div>
+  return <div className={colClass} style={style}>{children}</div>
 }
 
 Column.propTypes = {
@@ -99,13 +62,9 @@ Column.defaultProps = {
 export const Columns = ({ children, alignColumns }) => {
   const columns = React.Children.toArray(children).filter(child => child)
   const childCount = columns.length
-  const style = Styles.Create({
-    ...containerBaseStyle,
-    alignItems: alignColumns
-  })
 
   return (
-    <div style={style}>
+    <div className="nepi-columns" style={{ alignItems: alignColumns }}>
       {columns.map((column, index) =>
         React.cloneElement(column, {
           first: index === 0,

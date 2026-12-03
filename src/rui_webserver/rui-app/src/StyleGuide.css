@@ -1,0 +1,157 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  StyleGuide (StyleGuide.js): the hidden /styleguide page. These classes
+  lay out the page itself (the swatch grid, the size samples and the rows
+  of component states). Every sample on it uses the RUI's own classes and
+  tokens, so nothing here changes how a component looks.
+*/
+
+.nepi-style-guide__intro {
+  color: var(--nepi-color-text-muted);
+}
+
+/* One group of tokens or one component's states. */
+.nepi-style-guide__group {
+  margin-top: var(--nepi-space-medium);
+}
+
+.nepi-style-guide__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nepi-space-regular);
+  margin-top: var(--nepi-space-small);
+}
+
+.nepi-style-guide__swatch {
+  width: 200px;
+}
+
+/* The color sample. The border shows a swatch that matches the page. */
+.nepi-style-guide__chip {
+  height: var(--nepi-space-large);
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+  margin-bottom: var(--nepi-space-xs);
+}
+
+.nepi-style-guide__token-name {
+  font-size: var(--nepi-font-size-small);
+  word-break: break-all;
+}
+
+.nepi-style-guide__token-value {
+  font-size: var(--nepi-font-size-small);
+  color: var(--nepi-color-text-muted);
+  word-break: break-all;
+}
+
+/* A size token: its name and value, then a sample drawn at that size. */
+.nepi-style-guide__size-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nepi-space-regular);
+  margin-top: var(--nepi-space-small);
+}
+
+.nepi-style-guide__size-name {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+/* A spacing token drawn as a bar of that width. */
+.nepi-style-guide__bar {
+  height: var(--nepi-space-small);
+  background-color: var(--nepi-color-control-bg);
+}
+
+/* A line-height sample, outlined so the line box shows. */
+.nepi-style-guide__lines {
+  border: var(--nepi-border-width) solid var(--nepi-color-border);
+}
+
+/* The tracking sample, set the way section titles and list headers use
+   it. */
+.nepi-style-guide__caps {
+  text-transform: uppercase;
+  font-size: var(--nepi-font-size-small);
+  font-weight: var(--nepi-font-weight-medium);
+}
+
+/* A box for the radius, shadow and size samples. Its own size is the
+   size-control default; a size sample sets both sides inline. */
+.nepi-style-guide__box {
+  width: var(--nepi-size-control);
+  height: var(--nepi-size-control);
+  background-color: var(--nepi-color-control-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-control-border);
+}
+
+/* Mirrors base.css's :focus-visible ring, which a static sample cannot
+   take. */
+.nepi-style-guide__focus-ring {
+  outline: var(--nepi-focus-ring-width) solid var(--nepi-color-focus-ring);
+  outline-offset: var(--nepi-focus-ring-offset);
+}
+
+/* Mirrors Input's and Select's :focus-visible look: the border and a halo.
+   Two classes, to outrank the primitives' own border. */
+.nepi-input.nepi-style-guide__focus-halo,
+.nepi-select.nepi-style-guide__focus-halo {
+  border-color: var(--nepi-color-focus-ring);
+  box-shadow: 0 0 0 var(--nepi-focus-halo-width) var(--nepi-color-focus-halo);
+}
+
+/* An open nav submenu drawn in place rather than under its item. Two
+   classes, to outrank Nav.css's absolute position. */
+.nepi-nav__submenu.nepi-style-guide__static-menu {
+  position: static;
+}
+
+/* Room under a slider row for its marks. */
+.nepi-style-guide__marks-row {
+  padding-bottom: var(--nepi-space-medium);
+}
+
+/* A row of a component's states, each with a caption under it. */
+.nepi-style-guide__states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--nepi-space-medium);
+  margin-top: var(--nepi-space-small);
+}
+
+.nepi-style-guide__state {
+  min-width: 160px;
+}
+
+.nepi-style-guide__caption {
+  font-size: var(--nepi-font-size-small);
+  color: var(--nepi-color-text-muted);
+  margin-top: var(--nepi-space-xs);
+}
+
+/* A fixed width for samples that fill their container (labels, pick
+   lists, list boxes, sliders), so they read at the width a page column
+   gives them. */
+.nepi-style-guide__panel {
+  width: 480px;
+}

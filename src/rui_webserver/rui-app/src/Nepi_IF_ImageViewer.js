@@ -36,6 +36,7 @@ import { Column, Columns } from "./Columns"
 import Styles from "./Styles"
 import Input from "./Input"
 import Select, { Option } from "./Select"
+import "./Nepi_IF_ImageViewer.css"
 
 
 import NepiIFConfig from "./Nepi_IF_Config"
@@ -52,16 +53,6 @@ function round(value, decimals = 0) {
   //return value && Number(Math.round(value + "e" + decimals) + "e-" + decimals)
 }
 
-
-const styles = Styles.Create({
-
-  
-  canvas: {
-    width: "100%",
-    height: "auto",
-    transform: "scale(1)"
-  }
-})
 
 const COMPRESSION_HIGH_QUALITY = 95
 // const COMPRESSION_MED_QUALITY = 50
@@ -617,9 +608,7 @@ class Nepi_IF_ImageViewer extends Component {
 
       // Then update
       const context = this.canvas.getContext("2d")
-      context.fillStyle = "red"
       context.textAlign = "center"
-      context.font = "50px Arial"
       context.clearRect(0, 0, streamWidth, streamHeight)
       context.drawImage(this.image, 0, 0, streamWidth, streamHeight)
       //this.setState({ clockTime: moment() })
@@ -950,7 +939,7 @@ class Nepi_IF_ImageViewer extends Component {
       return (
         <Columns>
         <Column>
-         <pre style={{ height: "200px", overflowY: "auto" }} align={"left"} textAlign={"left"}>
+         <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"left"} textAlign={"left"}>
                   {msg}
                   </pre>
     
@@ -1003,7 +992,7 @@ class Nepi_IF_ImageViewer extends Component {
       return (
         <Columns>
         <Column>
-         <pre style={{ height: "200px", overflowY: "auto" }} align={"left"} textAlign={"left"}>
+         <pre className="nepi-scroll-box nepi-scroll-box--tall" align={"left"} textAlign={"left"}>
                   {msg}
                   </pre>
     
@@ -2149,7 +2138,8 @@ class Nepi_IF_ImageViewer extends Component {
 
   onUpdateInputOverlayValue(event) {
     this.setState({ custom_overlay_input: event.target.value })
-    document.getElementById("input_overlay").style.color = Styles.vars.colors.red
+    document.getElementById("input_overlay").style.color = Styles.vars.color.inputModified
+    document.getElementById("input_overlay").style.borderColor = Styles.vars.color.inputModified
     this.render()
   }
 
@@ -2926,9 +2916,9 @@ class Nepi_IF_ImageViewer extends Component {
 
                   
                   
-                  <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <div className="nepi-image-viewer__tools">
 
-                        <div style={{ align: 'left' }}>
+                        <div>
                           <Label title={title} />
                         </div>
 
@@ -2945,7 +2935,7 @@ class Nepi_IF_ImageViewer extends Component {
 
 
                         {(show_3d_controls === true) ?
-                        <div style={{ display: 'flex', alignItems: 'center', marginLeft: Styles.vars.spacing.regular }}>
+                        <div className="nepi-image-viewer__tools-group">
 
                                 <Label title={"3D Controls"}>
                                   <AsyncToggle
@@ -2984,7 +2974,7 @@ class Nepi_IF_ImageViewer extends Component {
 
                         </div>
 
-                        <div style={{ marginLeft: 'auto' }} hidden={(show_reset_button === false  || namespace === 'None')}>
+                        <div className="nepi-image-viewer__tools-end" hidden={(show_reset_button === false  || namespace === 'None')}>
 
 
                                 <ButtonMenu>
@@ -2995,7 +2985,7 @@ class Nepi_IF_ImageViewer extends Component {
 
 
                         {(show_browser_save_button === true) ?
-                        <div style={{ marginLeft: Styles.vars.spacing.regular }} hidden={(namespace === 'None')}>
+                        <div className="nepi-image-viewer__tools-item" hidden={(namespace === 'None')}>
 
 
                                 <ButtonMenu>
@@ -3015,7 +3005,7 @@ class Nepi_IF_ImageViewer extends Component {
 
 
 
-                  <canvas style={styles.canvas} ref={this.onCanvasRef} />
+                  <canvas className="nepi-image-viewer__canvas" ref={this.onCanvasRef} />
 
 
                           <div hidden={single_slider_topic === null}>
@@ -3049,7 +3039,7 @@ class Nepi_IF_ImageViewer extends Component {
                             </div>
                     
                           {((single_slider_topic === true || double_slider_topic === true) && (show_save_config === true ) && namespace !== 'None') ?
-                            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                            <div className="nepi-divider"/>
                           : null }
 
 
@@ -3058,7 +3048,7 @@ class Nepi_IF_ImageViewer extends Component {
 
        
 
-                <div style={{ display: 'flex' }}>
+                <div className="nepi-flex-row">
 
 
 
@@ -3150,10 +3140,10 @@ class Nepi_IF_ImageViewer extends Component {
                   <div align={"left"} textAlign={"left"} hidden={(show_info !== true || namespace === 'None')}>
 
 
-                        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                        <div className="nepi-divider"/>
 
 
-                        <div style={{ display: 'flex' }}>
+                        <div className="nepi-flex-row">
                           <div style={{ width: '40%' }}>
 
 
@@ -3187,9 +3177,9 @@ class Nepi_IF_ImageViewer extends Component {
 
                   <div align={"left"} textAlign={"left"} hidden={show_overlay !== true || namespace === 'None'}>
 
-                          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                          <div className="nepi-divider"/>
 
-                          <div style={{ display: 'flex' }}>
+                          <div className="nepi-flex-row">
                                 <div style={{ width: '30%' }}>
 
                                       {(show_overlay_text === true) ? this.renderTextControls() : null}
@@ -3228,9 +3218,9 @@ class Nepi_IF_ImageViewer extends Component {
 
                   <div align={"left"} textAlign={"left"} hidden={(show_config !== true || namespace === 'None')}>
 
-                          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                          <div className="nepi-divider"/>
 
-                          <div style={{ display: 'flex' }}>
+                          <div className="nepi-flex-row">
                                 <div style={{ width: '30%' }}>
 
                           
@@ -3275,7 +3265,7 @@ class Nepi_IF_ImageViewer extends Component {
 
                       {/* {this.renderNavPoseSection()} */}
 
-                            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                            <div className="nepi-divider"/>
 
 
                             <NepiIFNavPose
@@ -3314,9 +3304,9 @@ class Nepi_IF_ImageViewer extends Component {
 
                   <div align={"left"} textAlign={"left"} hidden={(show_render !== true || namespace === 'None')}>
 
-                          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                          <div className="nepi-divider"/>
 
-                          <div style={{ display: 'flex' }}>
+                          <div className="nepi-flex-row">
                                 <div style={{ width: '40%' }}>
 
                                   {this.renderRenderControls()}
@@ -3347,7 +3337,7 @@ class Nepi_IF_ImageViewer extends Component {
                       </div>
 
                           {(show_save_data === true && namespace !== 'None') ?
-                          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                          <div className="nepi-divider"/>
                           : null }
                             {(show_save_data === true && namespace !== 'None') ?
                               <NepiIFSaveData

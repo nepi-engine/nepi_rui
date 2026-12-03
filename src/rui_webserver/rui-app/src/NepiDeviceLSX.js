@@ -170,7 +170,7 @@ class NepiControlsLights extends Component {
 
 
         
-          <div style={{ display: 'flex' }}>
+          <div className="nepi-flex-row">
 
               <div style={{ width: "75%" }}>
 

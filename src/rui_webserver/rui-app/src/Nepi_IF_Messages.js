@@ -281,11 +281,11 @@ class NepiIFMessages extends Component {
               <Columns>
               <Column>
             <div align={"left"} textAlign={"left"}> 
-          <label style={{fontWeight: 'bold'}}>
+          <label className="nepi-field-label">
             {"Messages"}
           </label>
           
-            <pre style={{ height: "1000px", overflowY: "auto" }}>
+            <pre className="nepi-scroll-box" style={{ height: "1000px" }}>
                 <div style={{ padding: '10px', fontFamily: 'sans-serif' }}>
                   <ul>
                     {msg_list.map((item, index) => (

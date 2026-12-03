@@ -25,7 +25,6 @@ import Section from "./Section"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import { Column, Columns } from "./Columns"
 import { setElementStyleModified, clearElementStyleModified } from "./Utilities"
@@ -33,6 +32,8 @@ import { setElementStyleModified, clearElementStyleModified } from "./Utilities"
 import NepiIFConfig from "./Nepi_IF_Config"
 import NepiIFSettings from "./Nepi_IF_Settings"
 import NepiIFAdmin from "./Nepi_IF_Admin"
+
+import "./Nepi_IF_PTX-Controls.css"
 
 @inject("ros")
 @observer
@@ -233,7 +234,7 @@ class NepiIFPTXControls extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <div hidden={(has_timed_speed_pos === false)}>
           <Label title={"Jog Speed"}>
@@ -244,7 +245,7 @@ class NepiIFPTXControls extends Component {
           </Label>
         </div>
 
-        <ButtonMenu>
+        <ButtonMenu className="nepi-ptx-controls__jog">
           <Button
             buttonDownAction={() => has_timed_speed_pos ? onPTXJogSpeedPan(namespace, 1, jog_speed_ratio) : onPTXJogPan(namespace, 1)}
             buttonUpAction={() => onPTXPanStop(namespace)}>
@@ -328,7 +329,7 @@ class NepiIFPTXControls extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         { (has_homing === false) ?
 
@@ -395,22 +396,22 @@ class NepiIFPTXControls extends Component {
 
         <div hidden={(has_abs_pos === false)}>
 
-          <Label title={""} style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
-            <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Pan"}</div>
-            <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Tilt"}</div>
+          <Label title={""} align={"left"} textAlign={"left"}>
+            <div className="nepi-pair__heading">{"Pan"}</div>
+            <div className="nepi-pair__heading">{"Tilt"}</div>
           </Label>
 
           <Label title={"GoTo Position (deg)"}>
             <Input
               id={"ConnectPTXPanGoto"}
-              style={{ width: "45%", float: "left" }}
+              className="nepi-pair__first"
               value={panGoto}
               onChange={(e) => this.onUpdateInput(e, "panGoto")}
               onKeyDown={this.onKeyInput}
             />
             <Input
               id={"ConnectPTXTiltGoto"}
-              style={{ width: "45%" }}
+              className="nepi-pair__second"
               value={tiltGoto}
               onChange={(e) => this.onUpdateInput(e, "tiltGoto")}
               onKeyDown={this.onKeyInput}
@@ -420,14 +421,14 @@ class NepiIFPTXControls extends Component {
           <Label title={"GoTo Ratio (0-1)"}>
             <Input
               id={"ConnectPTXPanGotoRatio"}
-              style={{ width: "45%", float: "left" }}
+              className="nepi-pair__first"
               value={panGotoRatio}
               onChange={(e) => this.onUpdateInput(e, "panGotoRatio")}
               onKeyDown={this.onKeyInput}
             />
             <Input
               id={"ConnectPTXTiltGotoRatio"}
-              style={{ width: "45%" }}
+              className="nepi-pair__second"
               value={tiltGotoRatio}
               onChange={(e) => this.onUpdateInput(e, "tiltGotoRatio")}
               onKeyDown={this.onKeyInput}
@@ -437,16 +438,16 @@ class NepiIFPTXControls extends Component {
         </div>
 
         <Label title={""}>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Pan"}</div>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Tilt"}</div>
+          <div className="nepi-pair__heading">{"Pan"}</div>
+          <div className="nepi-pair__heading">{"Tilt"}</div>
         </Label>
 
         <Label title={"Reverse Control"}>
-          <div style={{ display: "inline-block", width: "45%", float: "left" }}>
-            <AsyncToggle style={{justifyContent: "flex-left"}} checked={reversePanEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_pan_enable",!reversePanEnabled)} />
+          <div className="nepi-pair__heading">
+            <AsyncToggle checked={reversePanEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_pan_enable",!reversePanEnabled)} />
           </div>
-          <div style={{ display: "inline-block", width: "45%", float: "right" }}>
-            <AsyncToggle style={{justifyContent: "flex-right"}} checked={reverseTiltEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_tilt_enable",!reverseTiltEnabled)} />
+          <div className="nepi-pair__heading nepi-pair__heading--end">
+            <AsyncToggle checked={reverseTiltEnabled} onClick={() => sendBoolMsg.bind(this)(namespace + "/set_reverse_tilt_enable",!reverseTiltEnabled)} />
           </div>
         </Label>
 
@@ -457,14 +458,14 @@ class NepiIFPTXControls extends Component {
             <Label title={"Set Home Position (deg)"}>
               <Input
                 id={"ConnectPTXPanHomeSet"}
-                style={{ width: "45%", float: "left" }}
+                className="nepi-pair__first"
                 value={panHomeSet}
                 onChange={(e) => this.onUpdateInput(e, "panHomeSet")}
                 onKeyDown={this.onKeyInput}
               />
               <Input
                 id={"ConnectPTXTiltHomeSet"}
-                style={{ width: "45%" }}
+                className="nepi-pair__second"
                 value={tiltHomeSet}
                 onChange={(e) => this.onUpdateInput(e, "tiltHomeSet")}
                 onKeyDown={this.onKeyInput}
@@ -479,7 +480,7 @@ class NepiIFPTXControls extends Component {
 
         </div>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <NepiIFConfig
           namespace={namespace}

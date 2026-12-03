@@ -23,7 +23,6 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import BooleanIndicator from "./BooleanIndicator"
 import { Column, Columns } from "./Columns"
 import { round } from "./Utilities"
@@ -146,7 +145,7 @@ class NepiIFRBXData extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <Label title={"Device Name"}>
           <Input disabled value={deviceName} />

@@ -273,7 +273,8 @@ class NepiRBXMessages extends Component {
     var obj  = {}
     obj[key] = value
     this.setState(obj)
-    document.getElementById(event.target.id).style.color = Styles.vars.colors.red
+    document.getElementById(event.target.id).style.color = Styles.vars.color.inputModified
+    document.getElementById(event.target.id).style.borderColor = Styles.vars.color.inputModified
     this.render()
   }
 
@@ -289,7 +290,8 @@ class NepiRBXMessages extends Component {
         }
         this.setState({msg_queue_size: value})
       }
-      document.getElementById(event.target.id).style.color = Styles.vars.colors.black
+      document.getElementById(event.target.id).style.color = Styles.vars.color.inputText
+      document.getElementById(event.target.id).style.borderColor = ""
     }
   }
 
@@ -330,9 +332,9 @@ class NepiRBXMessages extends Component {
             </Column>
             </Columns>
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
-            <label style={{fontWeight: 'bold'}}>
+            <label className="nepi-field-label">
               {"Nav Pose"}
             </label>
 
@@ -394,7 +396,7 @@ class NepiRBXMessages extends Component {
               </Column>
               </Columns>
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
             <Columns>
             <Column>
@@ -416,22 +418,22 @@ class NepiRBXMessages extends Component {
 
             <Label title={"Last Command"} >
           </Label>
-          <pre style={{ height: "25px", overflowY: "auto" }}>
+          <pre className="nepi-scroll-box nepi-scroll-box--line">
             {this.state.last_cmd_str}
           </pre>
 
           <Label title={"Last Error"} >
           </Label>
-          <pre style={{ height: "25px", overflowY: "auto" }}>
+          <pre className="nepi-scroll-box nepi-scroll-box--line">
             {this.state.last_error_message}
           </pre>
 
 
             <div align={"left"} textAlign={"left"}> 
-        <label style={{fontWeight: 'bold'}}>
+        <label className="nepi-field-label">
           {"RBX Status"}
         </label>
-          <pre style={{ height: "600px", overflowY: "auto" }}>
+          <pre className="nepi-scroll-box" style={{ height: "600px" }}>
             {this.state.status_str_list ? this.convertStrListToJoinedStr(this.state.status_str_list) : ""}
           </pre>
           </div>

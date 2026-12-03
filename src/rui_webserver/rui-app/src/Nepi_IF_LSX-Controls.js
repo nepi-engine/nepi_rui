@@ -25,7 +25,6 @@ import Section from "./Section"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 import Label from "./Label"
 import Input from "./Input"
-import Styles from "./Styles"
 import Button, { ButtonMenu } from "./Button"
 import { Column, Columns } from "./Columns"
 import { setElementStyleModified, clearElementStyleModified } from "./Utilities"
@@ -230,7 +229,7 @@ class NepiIFLSXControls extends Component {
     return (
       <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <Label title={"On"}>
           {/* device_if_lsx subscribes standby on the 'set_empty' topic, mirrored here */}
@@ -288,7 +287,7 @@ class NepiIFLSXControls extends Component {
           <Button onClick={() => this.props.ros.sendTriggerMsg(namespace + "/reset_controls")}>{"Reset Controls"}</Button>
         </ButtonMenu>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
         <NepiIFConfig
           namespace={namespace}

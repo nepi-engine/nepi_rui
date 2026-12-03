@@ -1,0 +1,38 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  Single-purpose helpers shared across files. Keep this file small: a
+  helper earns a place here only when the same declarations recur in three
+  or more places and are not a layout pattern (those go in layout.css).
+*/
+
+/* Warning messages: stale A/B file system, motor speed, clock skew. The
+   other selectors outrank Input's and the scroll box's own text color. */
+.nepi-warning-text,
+.nepi-input.nepi-warning-text,
+.nepi-scroll-box.nepi-warning-text {
+  color: var(--nepi-color-text-warning);
+}
+
+/* A warning that is also bold. */
+.nepi-warning-text--strong {
+  font-weight: var(--nepi-font-weight-bold);
+}

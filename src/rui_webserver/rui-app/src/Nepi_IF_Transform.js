@@ -23,10 +23,10 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import { Columns, Column } from "./Columns"
 import Label from "./Label"
-import Styles from "./Styles"
 import Input from "./Input"
 import Toggle from "react-toggle"
 import Select, { Option } from "./Select"
+import "./Nepi_IF_Transform.css"
 
 
 import NepiIFConfig from "./Nepi_IF_Config"
@@ -336,21 +336,21 @@ class NepiIFTransform extends Component {
       ]
 
       const renderTfInput = ({ field, label, invertField }) => (
-        <div key={field} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-            <label style={{ fontSize: '0.75em', width: '46px', flexShrink: 0 }}>{label}</label>
+        <div key={field} className="nepi-transform__field">
+          <div className="nepi-transform__field-row">
+            <label className="nepi-transform__field-label">{label}</label>
             <Input
               value={transform_data[field]}
               id={field}
               disabled={disabled === true}
               onChange={(event) => this.onUpdateInputTransformValue(event, field)}
               onKeyDown={(event) => this.onKeySaveInputTransformValue(event, field)}
-              style={{ width: '70px' }}
+              className="nepi-transform__value"
             />
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-            <label style={{ fontSize: '0.7em', width: '46px', flexShrink: 0, color: Styles.vars.colors.grey1 }}>{'Invert'}</label>
-            <div style={{ width: '70px', display: 'flex', justifyContent: 'center' }}>
+          <div className="nepi-transform__field-row">
+            <label className="nepi-transform__field-label nepi-transform__field-label--invert">{'Invert'}</label>
+            <div className="nepi-transform__toggle-cell">
               <Toggle
                 disabled={disabled === true}
                 checked={transform_data[invertField]}
@@ -364,7 +364,7 @@ class NepiIFTransform extends Component {
       return (
         <React.Fragment>
 
-            {/* <label align={"left"} textAlign={"left"} style={{ fontSize: '0.8em', color: Styles.vars.colors.grey1 }}>
+            {/* <label align={"left"} textAlign={"left"} className="nepi-transform__desc">
             {msg}
             </label> */}
 
@@ -383,11 +383,11 @@ class NepiIFTransform extends Component {
               {'Transform ' + (expanded ? '▲' : '▼') + ' - From Source Frame to Device in ENU'}
 
             {(expanded === true) ?
-            <div style={{ marginTop: '4px' }}>
-              <div style={{ display: 'flex', gap: '8px', marginBottom: '6px', alignItems: 'flex-start' }}>{tfCols[0].map(renderTfInput)}</div>
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>{tfCols[1].map(renderTfInput)}</div>
+            <div className="nepi-transform__body">
+              <div className="nepi-transform__fields nepi-transform__fields--first">{tfCols[0].map(renderTfInput)}</div>
+              <div className="nepi-transform__fields">{tfCols[1].map(renderTfInput)}</div>
               <div hidden={disabled === true}
-                style={{ cursor: 'pointer', fontSize: '0.75em', color: Styles.vars.colors.red, marginTop: '4px', textAlign: 'right', userSelect: 'none' }}
+                className="nepi-transform__clear"
                 onClick={() => this.sendTransformClearMessage()}
               >
                 {'Clear Transform'}
@@ -484,7 +484,7 @@ class NepiIFTransform extends Component {
       return (
           <React.Fragment>
                 { (show_line === true) ?
-                  <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                  <div className="nepi-divider"/>
                 : null }
             <Label title={title}></Label>
             {this.renderTransform()}

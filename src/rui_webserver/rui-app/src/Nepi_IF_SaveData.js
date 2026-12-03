@@ -536,7 +536,8 @@ class NepiIFSaveData extends Component {
 
   onUpdateSaveDataRateValue(event) {
     this.setState({ saveDataRate: event.target.value, saveDataRateModified: true })
-    document.getElementById("save_rate").style.color = Styles.vars.colors.red
+    document.getElementById("save_rate").style.color = Styles.vars.color.inputModified
+    document.getElementById("save_rate").style.borderColor = Styles.vars.color.inputModified
   }
 
   onKeySaveDataRateValue(event) {
@@ -546,7 +547,8 @@ class NepiIFSaveData extends Component {
         this.setState({ saveDataRateModified: false })
         this.sendSaveRateUpdate('Active',rate)
       }
-      document.getElementById("save_rate").style.color = Styles.vars.colors.black
+      document.getElementById("save_rate").style.color = Styles.vars.color.inputText
+      document.getElementById("save_rate").style.borderColor = ""
     }
   }
 
@@ -555,7 +557,8 @@ class NepiIFSaveData extends Component {
 
   onUpdateInputSaveDataPrefixValue(event) {
     this.setState({ saveDataPrefix: event.target.value, saveDataPrefixModified: true })
-    document.getElementById("input_prefix").style.color = Styles.vars.colors.red
+    document.getElementById("input_prefix").style.color = Styles.vars.color.inputModified
+    document.getElementById("input_prefix").style.borderColor = Styles.vars.color.inputModified
   }
 
   onKeySaveInputSaveDataPrefixValue(event) {
@@ -565,13 +568,15 @@ class NepiIFSaveData extends Component {
     if(key === 'Enter'){
       this.setState({ saveDataPrefixModified: false })
       sendStringMsg(this.state.saveNamespace + '/save_data_prefix',value)
-      document.getElementById("input_prefix").style.color = Styles.vars.colors.black
+      document.getElementById("input_prefix").style.color = Styles.vars.color.inputText
+      document.getElementById("input_prefix").style.borderColor = ""
     }
   }
 
   onUpdateInputSaveDataSubfolderValue(event) {
     this.setState({ saveDataSubfolder: event.target.value, saveDataSubfolderModified: true })
-    document.getElementById("input_subfolder").style.color = Styles.vars.colors.red
+    document.getElementById("input_subfolder").style.color = Styles.vars.color.inputModified
+    document.getElementById("input_subfolder").style.borderColor = Styles.vars.color.inputModified
   }
 
   onKeySaveInputSaveDataSubfolderValue(event) {
@@ -581,7 +586,8 @@ class NepiIFSaveData extends Component {
     if(key === 'Enter'){
       this.setState({ saveDataSubfolderModified: false })
       sendStringMsg(this.state.saveNamespace + '/save_data_subfolder',value)
-      document.getElementById("input_subfolder").style.color = Styles.vars.colors.black
+      document.getElementById("input_subfolder").style.color = Styles.vars.color.inputText
+      document.getElementById("input_subfolder").style.borderColor = ""
     }
   }
   
@@ -637,7 +643,7 @@ class NepiIFSaveData extends Component {
     return (
 
       <React.Fragment> 
-                    <div style={{ display: 'flex' }}>
+                    <div className="nepi-flex-row">
 
                             
 
@@ -730,7 +736,7 @@ class NepiIFSaveData extends Component {
 
       <div hidden={(save_enabled === false)}>
 
-            <div style={{ display: 'flex' }}>
+            <div className="nepi-flex-row">
 
               <div style={{ width: '15%' }}>
 
@@ -874,7 +880,7 @@ class NepiIFSaveData extends Component {
       <React.Fragment>
         
 
-                <label style={{fontWeight: 'bold'}}>
+                <label className="nepi-field-label">
                   {saveNamespace}
                 </label>
               
@@ -918,21 +924,15 @@ class NepiIFSaveData extends Component {
 
                   <div  hidden={isAllNamespace === true}>
                         <Label title={"Selected Message Topics"}>
-                          <div onClick={this.doNothing} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                            <Select style={{width: "10px"}}/>
+                          <div onClick={this.doNothing} className="nepi-pick-list__header">
+                            <Select className="nepi-pick-list__arrow"/>
                           </div>
 
                             {dataProdcutSources.map((data_product) =>
                             <div onClick={this.onToggleDataProductSelection}
                                 data-product={data_product}
-                                style={{
-                                    textAlign: "center",
-                                    padding: `${Styles.vars.spacing.xs}`,
-                                    color: Styles.vars.colors.black,
-                                    backgroundColor: (selectedDataProducts.includes(data_product))? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                                    cursor: "pointer",
-                                  }}>
-                                  <body style={{color: Styles.vars.colors.black}}>{data_product}</body>
+                                className={(selectedDataProducts.includes(data_product))? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+                                  <body className="nepi-pick-list__text">{data_product}</body>
                             </div>
                             )}
                         </Label>
@@ -956,7 +956,7 @@ class NepiIFSaveData extends Component {
                           </Label>
 
 
-                      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                      <div className="nepi-divider"/>
 
                         <Label title="Filter Active">
                             {/* react-toggle (not AsyncToggle): checked is local view state, already immediate -- no backend round trip to confirm. */}
@@ -973,7 +973,7 @@ class NepiIFSaveData extends Component {
                         {/* <Label title={"All Data Save Settings"}>
                         </Label> */}
 
-                        <pre style={{ height: "400px", overflowY: "auto" }}>
+                        <pre className="nepi-scroll-box" style={{ height: "400px" }}>
                           {this.getSaveConfigString()}
                         </pre>
 
@@ -986,7 +986,7 @@ class NepiIFSaveData extends Component {
                         {/* <Label title={"Active Data Save Settings"}>
                         </Label> */}
 
-                        <pre style={{ height: "200px", overflowY: "auto" }}>
+                        <pre className="nepi-scroll-box nepi-scroll-box--tall">
                           {this.getActiveConfigString()}
                         </pre>
 
@@ -1014,7 +1014,7 @@ class NepiIFSaveData extends Component {
 
 
 
-              <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+              <div className="nepi-divider"/>
 
 
          
@@ -1060,10 +1060,10 @@ class NepiIFSaveData extends Component {
 
         <React.Fragment>
 
-        <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+        <div className="nepi-divider"/>
 
 
-        <div style={{ display: 'flex' }}>
+        <div className="nepi-flex-row">
 
           <div style={{ width: '30%' }}>
             { ((is_all_namespace === false) ) ?
@@ -1084,7 +1084,7 @@ class NepiIFSaveData extends Component {
 
         </div>
 
-        <div style={{ display: 'flex' }}>
+        <div className="nepi-flex-row">
 
           <div style={{ width: '65%' }}>
    

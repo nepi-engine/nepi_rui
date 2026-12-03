@@ -1,0 +1,314 @@
+NEPI RUI DIRECTION A SPEC (refined dark console)
+Version 1, 2026-10-06. Chosen by Skye Hobbs. Visual reference: the "RUI Dashboard Redesign" design canvas (Direction A dashboard and Direction A shared components boards).
+
+
+This file is the source of the restyle. Every value here was checked for WCAG 2.2 AA contrast; the CONTRAST PAIRS section lists the checks and their Direction A ratios. Brand blue #00ACEB is the Numurus logo blue from src/assets/logo.webp.
+
+
+RULES THAT APPLY EVERYWHERE
+1. Same controls, same text, same order. Only styling changes, plus the specific exceptions the restyle prompt lists.
+2. State is shown by shape as well as color. Indicators: on is a filled dot, off a thin ring, pending a thick ring, error a filled square. Toggles: off is an outlined track, on a filled track. Pick lists: an on item has a dot before its name; the selected item has a tint and an outline.
+3. Text must reach 4.5:1 against its background. Control boundaries, indicators, focus marks and slider tracks must reach 3:1. Card borders and dividers are decorative and have no contrast requirement.
+4. Red means a problem (invalid, danger, warning). Amber means not committed yet (edited, unvalidated) or pending. Green means on or linked. Blue means current, selected, focused or pressed.
+5. Every interactive target is at least 24 by 24 CSS pixels. Where the visible part must stay smaller (a slider handle), enlarge the hit area with padding or a pseudo-element instead.
+6. Every element that can take focus shows a visible ring on :focus-visible.
+
+
+TYPE
+The root stays 93.75% (15px at the browser default). Every font-size token is in rem so the scale follows the root.
+--nepi-font-size-small: 0.8rem (12px; was 12px). Section titles, captions, group labels.
+--nepi-font-size-label: 0.9rem (13.5px; new). Field labels, values, nav items, buttons, selects, list items, mono text.
+--nepi-font-size-regular: 1rem (15px; was 15px). Body text.
+--nepi-font-size-medium: 1.2rem (18px; was 18px).
+--nepi-font-size-large: 1.5rem (22.5px; was 22px). Page headings.
+--nepi-font-size-xl: 2rem (30px; was 28px).
+--nepi-font-size-xxl: 2.4rem (36px; was 36px).
+--nepi-font-size-offscale-tiny is retired: its uses take --nepi-font-size-small.
+--nepi-font-weight-regular: 400. --nepi-font-weight-medium: 500 (nav items, buttons, section titles, group labels). --nepi-font-weight-bold: 700 (edited values, the license banner).
+--nepi-tracking-caps: 0.08em (uppercase section titles and list headers).
+Numbers in value boxes use font-variant-numeric: tabular-nums.
+Font: Roboto, bundled. Add the 500 weight (latin and latin-ext woff2 from the same @fontsource/roboto 5.3.0 package already bundled). Monospace text keeps the existing code font stack.
+
+
+SPACING AND SHAPE
+The spacing scale is unchanged (xs 4, small 8, regular 16, medium 24, large 38, xl 56). Off-scale values fold: --nepi-space-offscale-6 to small (8px), --nepi-space-offscale-1 to xs (4px), --nepi-line-height-offscale-1 to --nepi-line-height-small; the off-scale tokens are then removed.
+--nepi-space-card: 20px (new). Padding inside a card.
+--nepi-radius-card: 10px. Sections and cards.
+--nepi-radius-popover: 8px. Menus, pick lists, list boxes, scroll boxes.
+--nepi-radius-control: 6px. Buttons, selects, inputs, value boxes, tooltips.
+--nepi-radius-item: 4px. Items inside lists and menus.
+--nepi-radius-pill: 999px. The license banner, toggle tracks.
+--nepi-size-readout: 34px. Height of inputs and value boxes.
+--nepi-size-control: 40px. Height of buttons and selects.
+--nepi-size-item: 32px. Minimum height of list and menu items.
+--nepi-size-target-min: 24px. Minimum hit area of any target.
+--nepi-size-nav-target: 44px. Height of nav items.
+--nepi-size-indicator: 14px. Indicator dots, rings and squares.
+--nepi-size-marker: 8px. The dot before an on pick-list item.
+--nepi-focus-ring-width: 2px. --nepi-focus-ring-offset: 2px. --nepi-halo-width: 4px (indicator halos). Focus halo on inputs and selects: 3px.
+--nepi-shadow-popover: 0 8px 24px var(--nepi-color-tooltip-shadow). Menus, tooltips, the slider value bubble.
+
+
+COMPONENTS
+Page: background page-bg. base.css stops setting color on every element (its * rule goes) and sets body color to text, so color inherits (decisions 11 and 12). Form controls, which do not inherit color, set their own. base.css gains one rule: :focus-visible { outline: var(--nepi-focus-ring-width) solid var(--nepi-color-focus-ring); outline-offset: var(--nepi-focus-ring-offset) }.
+public/index.html: its literal body background becomes #0B0F14, with a comment that it mirrors --nepi-color-page-bg (decision 14).
+Header and nav: header band header-bg with a 1px page-rule bottom border. The powered-by image gets a 1px border-left in border color with padding-left 16px, separating it from the logo. Nav items: min-height size-nav-target, padding 12px 14px, label size, medium weight, color nav-text, no underline. Current item: color nav-text-active and a 2px bottom border in nav-active. Hover: nav-text-active. Submenu: nav-menu-bg, 1px border, radius-popover, shadow-popover, padding 4px; items min-height size-item, padding 8px 10px, radius-item, color text; hover control-bg-hover; current submenu item color nav-active.
+License banner (UNLICENSED, EDUCATION): a pill. warning-bg fill, 1px warning-border, color text-warning, small size, bold, tracking 0.04em, padding 6px 14px, radius-pill, aligned to the start of its row.
+Section: a card. surface fill, 1px border, radius-card, padding space-card. Title: small size, medium weight, uppercase, tracking-caps, color section-title, margin-bottom 16px. Cards in a row sit 16px apart.
+Label: caption in field-label color at label size; the value side keeps its alignment.
+Input (editable): min-height size-readout, padding 0 10px, 1px control-border, radius-control, input-bg fill, input-text, label size, tabular numbers. Focus: border focus-ring plus a 3px focus-halo box-shadow. Edited and not sent (setElementStyleModified): input-modified text, bold, and border. Not yet validated (NepiSystemSetup): input-unvalidated text and border. Invalid (Utilities): input-invalid text and border. Where existing code sets only the text color for these states, it also sets the border color with the same token in the same place, and clears it where it clears the text color; nothing else in that code changes.
+Input (disabled or read-only): input-disabled-bg fill (Slate), 1px input-disabled-border, input-text. Warning text inside one (the stale A/B warning) uses text-warning.
+Adjustment value boxes (slider and range): the read-only value box look.
+Button: min-height size-control, padding 0 16px, 1px control-border, radius-control, control-bg, control-text, label size, medium weight. Hover: control-bg-hover and control-border-hover. Pressed (nepi-button--pressed and :active): control-bg-pressed fill and border, control-text-pressed text. Disabled (:disabled): control-disabled-bg, control-disabled-text, control-disabled-border, cursor not-allowed (decision 27). Caller inline styles still win.
+Select and Option: like Button, but padding 0 12px, normal weight, and color-scheme: dark so the native list opens dark. Focus: like Input.
+Pick list: container 1px border, radius-popover, overflow hidden. Header: pick-list-header-bg, color pick-list-header-text, small size, medium weight, uppercase, tracking-caps, 1px border bottom; the arrow Select inside matches. Body: pick-list-bg, padding 4px, 2px between items. Item: min-height size-item, padding 8px 10px, radius-item, color pick-list-text, transparent 1px border; hover control-bg-hover. Every item has a size-marker ::before box with margin-right 8px, transparent unless the item is on, so names align. On (the on, included or current meaning of the active modifier): the ::before is a pick-list-active-marker dot. Selected (the item whose settings are shown): pick-list-selected-bg fill and a 1px pick-list-selected-border. An item can be both. Connecting placeholder: italic, pick-list-pending-text. Read-only list (comms order): items take pick-list-readonly-bg with a 1px pick-list-readonly-border. The nested body item elements get the font settings body used to supply (decision 15 keeps the elements).
+ListBox: listbox-bg, 1px listbox-border, radius-popover, padding 4px. Items: min-height size-item, padding 6px 10px, radius-item, color listbox-text, mono, label size. Selected: listbox-selected-bg, listbox-selected-text, 1px listbox-selected-border outline. The Scripts page's 60vh height applies to the Scripts page only (decision 18).
+Scroll box (nepi-scroll-box): scroll-box-bg, 1px scroll-box-border, radius-popover, padding 12px 16px, color scroll-box-text, code font and size.
+Dividers: 1px divider. divider-muted and divider-subtle look the same. divider-blend is transparent: it keeps its spacing and draws nothing.
+Indicators: size-indicator box. BooleanIndicator on: status-ok fill plus a halo-width status-ok-halo box-shadow. Off: transparent with a 2px status-off border. Pending (NavPose connecting, nav sim running without a client): transparent with a 4px status-pending border. Error: radius 3px, status-error fill plus a status-error-halo box-shadow. Indicators sit 10px in from the end of their row. ColoredIndicator keeps its data color fill, with indicator-text.
+Toggle (react-toggle, AsyncToggle): keep react-toggle's size. Off: transparent track with a 2px toggle-track-off-border outline drawn as an inset box-shadow so the size does not change; thumb toggle-thumb with a toggle-thumb-border-off border. On: toggle-track-on fill, thumb toggle-thumb-on with a toggle-thumb-border-on border. Hover: off track takes toggle-track-off-hover fill; on track takes toggle-track-on-hover. Focus: a 2px toggle-focus-ring. Pressed: a toggle-press-ring glow. Hide react-toggle's check and cross icons with CSS (decision 31 resolved without the icons prop). AsyncToggle pending: pending on (thumb moved right, device still off) shows the whole off look including the thumb color; pending off shows the whole on look; only the thumb position moves early.
+Slider (rc-slider, adjustment widgets): rail slider-rail, 4px tall, radius 2px. Track slider-track. Handle 16px, slider-handle-bg with a 2px slider-handle-border; hover, focus and drag use slider-handle-border-active and a slider-handle-press-glow; keyboard focus shows a slider-handle-focus-ring. The control's hit area is at least size-target-min tall, with the rail centered. Marks: slider-mark-text, active marks slider-mark-text-active. Dots: slider-dot-bg with slider-dot-border, active slider-dot-border-active. Disabled: track slider-disabled-track, handle slider-disabled-handle-bg with slider-disabled-handle-border, and the row behind it transparent (slider-disabled-bg). Value bubble: slider-tooltip-bg, slider-tooltip-text, 1px tooltip-border, radius-control, shadow-popover. The adjustment widgets' handleStyle, trackStyle and railStyle props point at these slider roles, or are removed so the stylesheet applies, whichever leaves behavior identical.
+Tooltip (rc-tooltip): tooltip-bg, tooltip-text, 1px tooltip-border, radius-control, padding 8px 12px, small size, shadow-popover; the arrow matches the bubble.
+Value pairs (nepi-pair): flexbox instead of floats (decision 13). Two columns at --nepi-pair-width each with the remaining space between them, aligned to the top; the per-page inline widths stay.
+Links in text: color link, underlined; hover underline stays. Nav links are the exception (no underline).
+Transform editors: the expander and Clear Transform reach size-target-min tall through padding; Clear Transform uses text-danger.
+Nav sim app (nepi_apps): its selects take the Select look through the select-compact roles; its + and x buttons reach size-target-min; its status dots use the indicator looks (linked = on, running without a client = pending, disabled = off); captions and readouts use small size (decision 21).
+NavPose page: the connecting dot uses the pending look, the other dot state that read the never-defined grey uses the off look, and the "None" label uses text-muted (decision 8).
+
+
+DECISIONS FROM REDESIGN_INPUTS.MD SECTION 5
+Do in the restyle: 1 (delete the six ignored bold style props on Label; those captions become standard labels), 2, 3, 4, 5 (delete the canvas fillStyle and font lines only after confirming nothing draws text with them), 6 (Nepi_SDK.js: only its one inline divider becomes nepi-divider; drop its PROTECTED_LINES entry), 8, 9 (use 0), 10, 11, 12, 13, 14, 17 (where the active modifier marks the chosen item rather than an on item, use the selected modifier; className only), 18, 19, 20 (automatic: Apply Changes uses input-modified), 21, 22, 24, 25, 26 (the focus style only), 27, 28 (style_check.py checks every .js file under src/ except installed app copies), 31 (hide the icons with CSS).
+Keep as they are: 16, 23, 29.
+Not in the restyle (separate tasks): 7 (the three broken files), 15 (nested body elements to spans), the keyboard-access half of 26 (pick lists, ListBox items, the nav submenu and the transform actions cannot take focus), 30 (a container check), 32 (npm cleanup).
+
+
+COLOR TOKENS
+Replace the whole palette tier with the entries below; remove palette entries no role uses. Keep every existing role name; add the roles marked new. Each role line gives its palette entry, its value, and today's value.
+
+
+PALETTE
+--nepi-palette-ink-950: #0B0F14
+--nepi-palette-ink-925: #0D1319
+--nepi-palette-ink-900: #121922
+--nepi-palette-ink-850: #1A2330
+--nepi-palette-ink-800: #1F2A37
+--nepi-palette-ink-775: #222C38
+--nepi-palette-ink-750: #2A3646
+--nepi-palette-ink-700: #3A4757
+--nepi-palette-ink-600: #5B6B7D
+--nepi-palette-ink-400: #9AA8B6
+--nepi-palette-ink-300: #C9D4DE
+--nepi-palette-ink-100: #E6EDF3
+--nepi-palette-brand-blue: #00ACEB
+--nepi-palette-brand-blue-light: #5CCBF3
+--nepi-palette-brand-blue-tint: #0E3A52
+--nepi-palette-green: #34C77B
+--nepi-palette-amber: #F5B841
+--nepi-palette-red: #FF6B6B
+--nepi-palette-red-soft: #FF8A8A
+--nepi-palette-red-tint: #2A1517
+--nepi-palette-red-deep: #5C2626
+--nepi-palette-brand-blue-alpha-30: rgba(0, 172, 235, 0.3)
+--nepi-palette-green-alpha-18: rgba(52, 199, 123, 0.18)
+--nepi-palette-red-alpha-18: rgba(255, 107, 107, 0.18)
+--nepi-palette-black-alpha-40: rgba(0, 0, 0, 0.4)
+--nepi-palette-transparent: transparent
+ROLES
+--nepi-color-page-bg: ink-950 #0B0F14, was #000000
+--nepi-color-surface: ink-900 #121922, was new (card background: Section, message panel)
+--nepi-color-header-bg: ink-950 #0B0F14, was new (header band behind the logo and nav)
+--nepi-color-text: ink-100 #E6EDF3, was #ffffff (set on body; inherits (decision 11))
+--nepi-color-text-muted: ink-400 #9AA8B6, was #a5abb4
+--nepi-color-text-subtle: ink-400 #9AA8B6, was #e1e6e9 (NavPose frame captions: same as muted)
+--nepi-color-field-label: ink-400 #9AA8B6, was new (Label captions)
+--nepi-color-section-title: ink-400 #9AA8B6, was new (Section titles: 12px, 600, caps, 0.08em)
+--nepi-color-text-warning: red-soft #FF8A8A, was #a52a2a (inline warnings and the license banner)
+--nepi-color-text-danger: red #FF6B6B, was #a52a2a (Clear Transform)
+--nepi-color-control-group-label: ink-400 #9AA8B6, was #aaaaaa
+--nepi-color-text-caption: ink-400 #9AA8B6, was #aaaaaa
+--nepi-color-text-readout: ink-100 #E6EDF3, was #dddddd
+--nepi-color-link: brand-blue #00ACEB, was #00a5ed
+--nepi-color-canvas-text: red #FF6B6B, was #ff0000 (set but unused)
+--nepi-color-warning-bg: red-tint #2A1517, was new (license banner fill)
+--nepi-color-warning-border: red-deep #5C2626, was new (license banner outline)
+--nepi-color-nav-text: ink-400 #9AA8B6, was new (nav items not current)
+--nepi-color-nav-text-active: ink-100 #E6EDF3, was new (current top-level nav item text)
+--nepi-color-nav-active: brand-blue #00ACEB, was #00a5ed (underline of the current item; current submenu item text)
+--nepi-color-nav-menu-bg: ink-850 #1A2330, was #3e4043
+--nepi-color-page-rule: ink-775 #222C38, was #a5abb4 (rule under the header)
+--nepi-color-border: ink-750 #2A3646, was #a5abb4
+--nepi-color-divider: ink-775 #222C38, was #ffffff
+--nepi-color-divider-muted: ink-775 #222C38, was #999999 (same as divider)
+--nepi-color-divider-blend: transparent transparent, was #000000 (spacing only; page color would show as a line on a card)
+--nepi-color-divider-subtle: ink-775 #222C38, was #555555 (same as divider)
+--nepi-color-focus-ring: brand-blue #00ACEB, was new (:focus-visible outline 2px, offset 2px)
+--nepi-color-focus-halo: brand-blue-alpha-30 rgba(0, 172, 235, 0.3), was new (3px glow around a focused Input or Select)
+--nepi-color-control-bg: ink-850 #1A2330, was #e1e6e9
+--nepi-color-control-text: ink-100 #E6EDF3, was #000000
+--nepi-color-control-border: ink-600 #5B6B7D, was new
+--nepi-color-control-bg-hover: ink-775 #222C38, was new
+--nepi-color-control-border-hover: ink-400 #9AA8B6, was new
+--nepi-color-control-bg-pressed: brand-blue #00ACEB, was #00a5ed
+--nepi-color-control-text-pressed: ink-950 #0B0F14, was new
+--nepi-color-control-disabled-bg: ink-900 #121922, was new
+--nepi-color-control-disabled-text: ink-600 #5B6B7D, was new
+--nepi-color-control-disabled-border: ink-750 #2A3646, was new
+--nepi-color-select-compact-bg: ink-850 #1A2330, was #333333 (nav sim selects join the shared Select look (decision 21))
+--nepi-color-select-compact-text: ink-100 #E6EDF3, was #dddddd
+--nepi-color-select-compact-border: ink-600 #5B6B7D, was #555555
+--nepi-color-input-text: ink-100 #E6EDF3, was #000000
+--nepi-color-input-bg: ink-925 #0D1319, was #ffffff (editable Input fields and adjustment value boxes)
+--nepi-color-input-disabled-bg: ink-800 #1F2A37, was #ffd000 (read-only values: Slate)
+--nepi-color-input-disabled-border: ink-700 #3A4757, was new
+--nepi-color-input-modified: amber #F5B841, was #a52a2a (edited, not sent: text and border, bold)
+--nepi-color-input-unvalidated: amber #F5B841, was #800080 (same as edited: not committed yet)
+--nepi-color-input-invalid: red #FF6B6B, was #ff0000 (text and border)
+--nepi-color-status-ok: green #34C77B, was #228b22 (on: filled dot with a 4px halo)
+--nepi-color-status-ok-halo: green-alpha-18 rgba(52, 199, 123, 0.18), was new
+--nepi-color-status-off: ink-600 #5B6B7D, was #a5abb4 (off: 2px ring, no fill)
+--nepi-color-status-pending: amber #F5B841, was #ffd000 (pending: 4px ring, no fill)
+--nepi-color-status-error: red #FF6B6B, was new (error: filled square)
+--nepi-color-status-error-halo: red-alpha-18 rgba(255, 107, 107, 0.18), was new
+--nepi-color-indicator-text: ink-950 #0B0F14, was #000000 (text on a ColoredIndicator)
+--nepi-color-status-linked: green #34C77B, was #00cc44 (nav sim: same as status-ok)
+--nepi-color-status-active: amber #F5B841, was #ff9900 (nav sim running: same as status-pending)
+--nepi-color-status-idle: ink-400 #9AA8B6, was #999999 (nav sim idle text: muted)
+--nepi-color-status-disabled: ink-600 #5B6B7D, was #555555 (nav sim disabled dot: off ring)
+--nepi-color-pick-list-header-bg: ink-850 #1A2330, was new
+--nepi-color-pick-list-header-text: ink-400 #9AA8B6, was new
+--nepi-color-pick-list-bg: ink-925 #0D1319, was #e1e6e9 (list body and plain items)
+--nepi-color-pick-list-text: ink-100 #E6EDF3, was #000000
+--nepi-color-pick-list-selected-bg: brand-blue-tint #0E3A52, was #228b22 (the item whose settings are shown)
+--nepi-color-pick-list-selected-border: brand-blue #00ACEB, was new (1px outline on the selected item)
+--nepi-color-pick-list-active-bg: ink-925 #0D1319, was #00a5ed (on items keep the plain fill)
+--nepi-color-pick-list-active-marker: green #34C77B, was new (8px dot before the name, via ::before)
+--nepi-color-pick-list-pending-text: ink-400 #9AA8B6, was #00a5ed (Connecting placeholder, italic)
+--nepi-color-pick-list-readonly-bg: ink-800 #1F2A37, was #ffd000 (read-only comms order list: Slate)
+--nepi-color-pick-list-readonly-border: ink-700 #3A4757, was new
+--nepi-color-listbox-bg: ink-925 #0D1319, was #000000
+--nepi-color-listbox-text: ink-300 #C9D4DE, was #ffffff
+--nepi-color-listbox-border: ink-750 #2A3646, was #cccccc
+--nepi-color-listbox-selected-bg: brand-blue-tint #0E3A52, was #007bff
+--nepi-color-listbox-selected-text: ink-100 #E6EDF3, was #ffffff
+--nepi-color-listbox-selected-border: brand-blue #00ACEB, was new
+--nepi-color-scroll-box-bg: ink-925 #0D1319, was new
+--nepi-color-scroll-box-border: ink-775 #222C38, was new
+--nepi-color-scroll-box-text: ink-300 #C9D4DE, was new
+--nepi-color-slider-disabled-bg: transparent transparent, was #000000 (disabled rows sit on the card)
+--nepi-color-slider-tap-highlight: transparent transparent, was transparent
+--nepi-color-slider-rail: ink-750 #2A3646, was #e9e9e9
+--nepi-color-slider-track: brand-blue #00ACEB, was #abe2fb
+--nepi-color-slider-handle-bg: ink-100 #E6EDF3, was #ffffff
+--nepi-color-slider-handle-border: brand-blue #00ACEB, was #96dbfa
+--nepi-color-slider-handle-border-active: brand-blue-light #5CCBF3, was #57c5f7
+--nepi-color-slider-handle-focus-ring: brand-blue #00ACEB, was #96dbfa
+--nepi-color-slider-handle-press-glow: brand-blue-alpha-30 rgba(0, 172, 235, 0.3), was #57c5f7
+--nepi-color-slider-mark-text: ink-400 #9AA8B6, was #999999
+--nepi-color-slider-mark-text-active: ink-100 #E6EDF3, was #666666
+--nepi-color-slider-step-bg: transparent transparent, was transparent
+--nepi-color-slider-dot-bg: ink-900 #121922, was #ffffff
+--nepi-color-slider-dot-border: ink-750 #2A3646, was #e9e9e9
+--nepi-color-slider-dot-border-active: brand-blue #00ACEB, was #96dbfa
+--nepi-color-slider-disabled-default-bg: transparent transparent, was #e9e9e9
+--nepi-color-slider-disabled-track: ink-700 #3A4757, was #cccccc
+--nepi-color-slider-disabled-handle-border: ink-600 #5B6B7D, was #cccccc
+--nepi-color-slider-disabled-handle-bg: ink-700 #3A4757, was #ffffff
+--nepi-color-slider-tooltip-text: ink-100 #E6EDF3, was #ffffff
+--nepi-color-slider-tooltip-bg: ink-850 #1A2330, was #6c6c6c
+--nepi-color-slider-tooltip-shadow: black-alpha-40 rgba(0, 0, 0, 0.4), was #d9d9d9
+--nepi-color-slider-tooltip-arrow-clear: transparent transparent, was transparent
+--nepi-color-tooltip-text: ink-100 #E6EDF3, was #ffffff
+--nepi-color-tooltip-bg: ink-850 #1A2330, was #373737
+--nepi-color-tooltip-border: ink-750 #2A3646, was new
+--nepi-color-tooltip-shadow: black-alpha-40 rgba(0, 0, 0, 0.4), was rgba(0, 0, 0, 0.17)
+--nepi-color-tooltip-arrow-clear: transparent transparent, was transparent
+--nepi-color-body-text: ink-100 #E6EDF3, was hsla(0,0%,0%,0.8) (body color = text (decision 12))
+--nepi-color-link-bg: transparent transparent, was transparent
+--nepi-color-mark-bg: amber #F5B841, was #ffff00
+--nepi-color-mark-text: ink-950 #0B0F14, was #000000
+--nepi-color-button-focus-ring: brand-blue #00ACEB, was ButtonText
+--nepi-color-fieldset-border: ink-750 #2A3646, was #c0c0c0
+--nepi-color-hr: ink-775 #222C38, was hsla(0,0%,0%,0.2)
+--nepi-color-abbr-underline: ink-400 #9AA8B6, was hsla(0,0%,0%,0.5)
+--nepi-color-table-rule: ink-775 #222C38, was hsla(0,0%,0%,0.12)
+--nepi-color-toggle-track-off: transparent transparent, was #4d4d4d (off track has no fill)
+--nepi-color-toggle-track-off-border: ink-400 #9AA8B6, was new (2px outline of the off track)
+--nepi-color-toggle-track-off-hover: ink-850 #1A2330, was #000000
+--nepi-color-toggle-track-on: brand-blue #00ACEB, was #19ab27
+--nepi-color-toggle-track-on-hover: brand-blue-light #5CCBF3, was #128d15
+--nepi-color-toggle-thumb-border-off: ink-400 #9AA8B6, was #4d4d4d
+--nepi-color-toggle-thumb-border-on: brand-blue #00ACEB, was #19ab27
+--nepi-color-toggle-bg: transparent transparent, was transparent
+--nepi-color-toggle-tap-highlight: transparent transparent, was transparent
+--nepi-color-toggle-thumb: ink-400 #9AA8B6, was #fafafa (thumb on the off track)
+--nepi-color-toggle-thumb-on: ink-950 #0B0F14, was new (thumb on the on track)
+--nepi-color-toggle-focus-ring: brand-blue #00ACEB, was #0099e0
+--nepi-color-toggle-press-ring: brand-blue-alpha-30 rgba(0, 172, 235, 0.3), was #0099e0
+
+
+CONTRAST PAIRS
+tools/contrast_check.py checks these pairs (role on role) against the thresholds shown. Transparent backgrounds are checked against surface.
+
+
+text 4.5: text on page-bg (body text on the page), Direction A 16.27
+text 4.5: text on surface (body text on a card), Direction A 14.96
+text 4.5: text-muted on surface (muted text on a card), Direction A 7.28
+text 4.5: field-label on surface (field labels), Direction A 7.28
+text 4.5: section-title on surface (section titles), Direction A 7.28
+text 4.5: text-caption on surface (captions), Direction A 7.28
+text 4.5: text-readout on surface (nav sim GPS values), Direction A 14.96
+text 4.5: status-idle on surface (nav sim idle text), Direction A 7.28
+text 4.5: text-warning on page-bg (warning text on the page), Direction A 8.47
+text 4.5: text-warning on surface (warning text on a card), Direction A 7.79
+text 4.5: text-warning on warning-bg (license banner), Direction A 7.6
+text 4.5: text-danger on surface (Clear Transform), Direction A 6.37
+text 4.5: link on page-bg (links on the page), Direction A 7.41
+text 4.5: link on surface (links on a card), Direction A 6.82
+text 4.5: nav-text on header-bg (nav items), Direction A 7.92
+text 4.5: nav-text-active on header-bg (current nav item), Direction A 16.27
+text 4.5: text on nav-menu-bg (submenu items), Direction A 13.39
+text 4.5: nav-active on nav-menu-bg (current submenu item), Direction A 6.1
+text 4.5: control-text on control-bg (Button, Select), Direction A 13.39
+text 4.5: control-text on control-bg-hover (Button hover), Direction A 11.96
+text 4.5: control-text-pressed on control-bg-pressed (Button pressed), Direction A 7.41
+text 4.5: input-text on input-bg (editable Input), Direction A 15.81
+text 4.5: input-text on input-disabled-bg (read-only value), Direction A 12.3
+text 4.5: input-modified on input-bg (edited, not sent), Direction A 10.51
+text 4.5: input-unvalidated on input-bg (subnet and gateway before a valid entry), Direction A 10.51
+text 4.5: input-invalid on input-bg (invalid entry), Direction A 6.73
+text 4.5: text-warning on input-disabled-bg (stale A/B warning in a read-only Input), Direction A 6.41
+text 4.5: input-modified on input-disabled-bg (Onvif UUID box, read-only and edited), Direction A 8.18
+text 4.5: pick-list-header-text on pick-list-header-bg (pick list header), Direction A 6.52
+text 4.5: pick-list-text on pick-list-bg (pick list item), Direction A 15.81
+text 4.5: pick-list-text on pick-list-selected-bg (selected pick list item), Direction A 10.18
+text 4.5: pick-list-pending-text on pick-list-bg (Connecting placeholder), Direction A 7.69
+text 4.5: pick-list-text on pick-list-readonly-bg (read-only comms list), Direction A 12.3
+text 4.5: listbox-text on listbox-bg (ListBox item), Direction A 12.41
+text 4.5: listbox-selected-text on listbox-selected-bg (selected ListBox item), Direction A 10.18
+text 4.5: scroll-box-text on scroll-box-bg (scroll boxes and logs), Direction A 12.41
+text 4.5: slider-tooltip-text on slider-tooltip-bg (slider value bubble), Direction A 13.39
+text 4.5: slider-mark-text on surface (slider marks), Direction A 7.28
+text 4.5: tooltip-text on tooltip-bg (hover tooltips), Direction A 13.39
+text 4.5: indicator-text on status-ok (text on a green ColoredIndicator), Direction A 8.79
+non-text 3.0: control-border on surface (Button, Select, Input outline on a card), Direction A 3.24
+non-text 3.0: control-border on page-bg (control outline on the page), Direction A 3.52
+non-text 3.0: focus-ring on surface (focus ring on a card), Direction A 6.82
+non-text 3.0: focus-ring on page-bg (focus ring on the page), Direction A 7.41
+non-text 3.0: status-ok on surface (on indicator), Direction A 8.08
+non-text 3.0: status-off on surface (off indicator ring), Direction A 3.24
+non-text 3.0: status-pending on surface (pending indicator ring), Direction A 9.95
+non-text 3.0: status-error on surface (error indicator), Direction A 6.37
+non-text 3.0: pick-list-selected-border on pick-list-bg (selected item outline), Direction A 7.21
+non-text 3.0: pick-list-active-marker on pick-list-bg (active item dot), Direction A 8.54
+non-text 3.0: listbox-selected-border on listbox-bg (selected ListBox outline), Direction A 7.21
+non-text 3.0: toggle-track-off-border on surface (off toggle outline), Direction A 7.28
+non-text 3.0: toggle-track-on on surface (on toggle track), Direction A 6.82
+non-text 3.0: toggle-thumb on surface (off thumb (track has no fill)), Direction A 7.28
+non-text 3.0: toggle-thumb-on on toggle-track-on (on thumb), Direction A 7.41
+non-text 3.0: toggle-focus-ring on surface (toggle focus ring), Direction A 6.82
+non-text 3.0: slider-track on slider-rail (slider track against its rail), Direction A 4.72
+non-text 3.0: slider-track on surface (slider track on a card), Direction A 6.82
+non-text 3.0: slider-handle-bg on surface (slider handle), Direction A 14.96
+non-text 3.0: slider-handle-border on surface (slider handle border), Direction A 6.82
+non-text 3.0: input-modified on input-bg (edited input border), Direction A 10.51
+non-text 3.0: input-invalid on input-bg (invalid input border), Direction A 6.73

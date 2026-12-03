@@ -150,11 +150,11 @@ class NepiIFMessagesSelector extends Component {
       <Columns>
         <Column>
 
-        <label style={{fontWeight: 'bold'}}>
+        <label className="nepi-field-label">
             {"Select System Messages"}
           </label>
 
-          <div style={{ marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+          <div className="nepi-spacer"/>
 
 
             <Select onChange={this.onChangeMessageSelection}
@@ -255,7 +255,7 @@ class NepiIFMessagesSelector extends Component {
     return (
 
 
-      <div style={{ display: 'flex' }}>
+      <div className="nepi-flex-row">
         <div style={{ width: '20%' }}>
                     {this.renderSelection()}
 
@@ -291,7 +291,7 @@ class NepiIFMessagesSelector extends Component {
         </div>
 
         <div hidden={hide_app} style={{ width: '75%' }}>
-          <label style={{fontWeight: 'bold'}}>
+          <label className="nepi-field-label">
             {selected_topic}
           </label>
           {this.renderApplication()}

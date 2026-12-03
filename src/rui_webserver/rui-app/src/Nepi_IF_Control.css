@@ -1,0 +1,43 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  Nepi_IF_Control: the grouped-control row, where several controls share
+  one line under a single label. The label gutter's width stays in the JS
+  (ROW_LABEL_WIDTH) so every row in a set lines up.
+*/
+
+.nepi-control__row-label {
+  flex-shrink: 0;
+}
+
+/* 1px apart: each control in a group now carries its own label inline
+   (renderControl's last argument), so the row needs no extra space. */
+.nepi-control__group-row {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+/* The label after the first control in a group. */
+.nepi-control__group-label {
+  font-size: var(--nepi-font-size-small);
+  color: var(--nepi-color-control-group-label);
+}

@@ -64,7 +64,7 @@ class NepiIFApps extends Component {
       const AppToRender = appsClassMap.get(rui_main_class);
       return (
         <div>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {rui_menu_name}
             </label>
 
@@ -75,7 +75,7 @@ class NepiIFApps extends Component {
     else {
       return (
         <React.Fragment>
-            <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
             {sel_app + " NOT AVAILABLE"}
           </label>
 

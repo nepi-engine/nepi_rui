@@ -23,9 +23,9 @@ import { observer, inject } from "mobx-react"
 import Section from "./Section"
 import Toggle from "react-toggle"
 import Label from "./Label"
-import Styles from "./Styles"
 import Input from "./Input"
 import { Column, Columns } from "./Columns"
+import "./Nepi_IF_Pointcloud-Controls.css"
 import { onUpdateSetStateValue, onEnterSendIntValue, onEnterSendFloatValue, onChangeSwitchStateValue} from "./Utilities"
 
 @inject("ros")
@@ -189,7 +189,7 @@ class NepiIFPointcloudControls extends Component {
 
         <div hidden={show_controls === false}>
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
                   <Label title={"Process Controls"}></Label>
 
@@ -229,9 +229,9 @@ class NepiIFPointcloudControls extends Component {
                     />
                   </Label>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
-                <pre style={{ whiteSpace: "pre-wrap" }}>
+                <pre className="nepi-pointcloud-controls__help">
                   {"All three reduce the number of points published.\n" +
                    "Voxel size is in METERS, so 0.05 is 5 cm. A value typed as if it were centimeters will throw away nearly every point.\n" +
                    "Voxel and uniform downsampling trade detail for throughput. Outlier removal trades throughput for a cleaner cloud and is the most expensive of the three.\n" +

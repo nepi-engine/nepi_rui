@@ -27,7 +27,6 @@ import {SliderAdjustment} from "./AdjustmentWidgets"
 import Toggle from "react-toggle"
 import AsyncToggle from "./AsyncToggle"
 import Label from "./Label"
-import Styles from "./Styles"
 import Input from "./Input"
 import { Column, Columns } from "./Columns"
 import { onUpdateSetStateValue, onEnterSendIntValue, onEnterSendFloatValue, onChangeSwitchStateValue} from "./Utilities"
@@ -248,7 +247,7 @@ class NepiIFIDXControls extends Component {
 
             <div hidden={show_controls === false}>
 
-                <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                <div className="nepi-divider"/>
 
                       <Label title={"Controls"}></Label>
 

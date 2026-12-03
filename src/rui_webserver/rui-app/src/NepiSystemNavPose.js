@@ -30,6 +30,10 @@ import Label from "./Label"
 import { Column, Columns } from "./Columns"
 import Styles from "./Styles"
 import Input from "./Input"
+// The transform editor below is a copy of Nepi_IF_Transform's, so it shares
+// that component's stylesheet.
+import "./Nepi_IF_Transform.css"
+import "./NepiSystemNavPose.css"
 
 import { round, onChangeSwitchStateValue, createMenuBaseName as createMenuBaseNameUtil, setElementStyleModified, clearElementStyleModified } from "./Utilities"
 
@@ -277,12 +281,12 @@ class NavPoseMgr extends Component {
         </Label>
 
         {show_edit_frames && (
-          <div style={{ marginTop: Styles.vars.spacing.xs }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: Styles.vars.spacing.xs }}>
-              <label style={{ fontSize: '0.85em', whiteSpace: 'nowrap' }}>{'Name'}</label>
+          <div className="nepi-system-navpose__frame-editor">
+            <div className="nepi-system-navpose__name-row">
+              <label className="nepi-system-navpose__caption">{'Name'}</label>
               <Input
                 id={'NavPoseFrameName'}
-                style={{ flex: 1, minWidth: 0 }}
+                className="nepi-system-navpose__fill"
                 value={edit_frame_name}
                 onChange={(e) => {
                   const el = document.getElementById('NavPoseFrameName')
@@ -298,19 +302,19 @@ class NavPoseMgr extends Component {
                 }}
               />
             </div>
-            <div style={{ display: 'flex', gap: '4px', marginBottom: Styles.vars.spacing.small }}>
-              <Button style={{ flex: 1, padding: '2px 0', fontSize: '0.8em' }} onClick={onNew}>
+            <div className="nepi-system-navpose__frame-buttons">
+              <Button className="nepi-system-navpose__frame-button" onClick={onNew}>
                 {'New'}
               </Button>
               <Button
-                style={{ flex: 1, padding: '2px 0', fontSize: '0.8em', opacity: hasSelection ? 1 : 0.4 }}
+                className={hasSelection ? "nepi-system-navpose__frame-button" : "nepi-system-navpose__frame-button nepi-system-navpose__frame-button--disabled"}
                 disabled={!hasSelection}
                 onClick={onCopy}
               >
                 {'Copy'}
               </Button>
               <Button
-                style={{ flex: 1, padding: '2px 0', fontSize: '0.8em', opacity: canDelete ? 1 : 0.4 }}
+                className={canDelete ? "nepi-system-navpose__frame-button" : "nepi-system-navpose__frame-button nepi-system-navpose__frame-button--disabled"}
                 disabled={!canDelete}
                 onClick={onDelete}
               >
@@ -320,30 +324,23 @@ class NavPoseMgr extends Component {
           </div>
         )}
 
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {"Select NavPose Frame"}
         </label>
 
-        <div style={{ marginTop: Styles.vars.spacing.medium }}>
+        <div className="nepi-system-navpose__frames">
           {(navpose_frames && navpose_frames.length > 0)
             ? navpose_frames.map((name, i) => (
                 <div
                   key={navpose_frames_topics[i]}
                   onClick={() => this.onSelectFrame(i)}
-                  style={{
-                    textAlign: "center",
-                    padding: `${Styles.vars.spacing.xs}`,
-                    color: Styles.vars.colors.black,
-                    backgroundColor: (navpose_frames_topics[i] === selected_frame_topic)
-                      ? Styles.vars.colors.blue
-                      : Styles.vars.colors.grey0,
-                    cursor: "pointer",
-                    marginBottom: "2px"
-                  }}>
+                  className={(navpose_frames_topics[i] === selected_frame_topic)
+                      ? "nepi-pick-list__item nepi-pick-list__item--selected nepi-system-navpose__frame"
+                      : "nepi-pick-list__item nepi-system-navpose__frame"}>
                   {name}
                 </div>
               ))
-            : <div style={{color: Styles.vars.colors.grey}}> {'None'} </div>
+            : <div style={{color: Styles.vars.color.textMuted}}> {'None'} </div>
           }
         </div>
 
@@ -454,10 +451,10 @@ class NavPoseMgr extends Component {
 
     const renderCompTopicSection = (typeLabel, typeKey, availKey, connectedKey, connectingKey, availableKey, rateKey) => (
       <React.Fragment>
-        <label style={{fontWeight: 'bold'}} align={"left"} textAlign={"left"}>
+        <label className="nepi-field-label" align={"left"} textAlign={"left"}>
           {typeLabel}
         </label>
-        <div style={{ marginTop: Styles.vars.spacing.small }}>
+        <div className="nepi-system-navpose__components">
           {components_info.map((comp) => {
             const availTopics = comp[availKey] || []
             const currentTopic = comp[typeKey] || 'None'
@@ -466,39 +463,31 @@ class NavPoseMgr extends Component {
             const isAvailable = comp[availableKey]
             const typeShort = typeKey.replace('_topic', '')
 
-            const statusColor = isConnected
-              ? Styles.vars.colors.green
-              : isConnecting
-                ? Styles.vars.colors.orange
-                : isAvailable
-                  ? Styles.vars.colors.yellow
-                  : Styles.vars.colors.grey
-
             const optionsList = comp[typeShort + '_options_list'] || []
             const currentOption = comp[typeShort + '_option'] || ''
 
       
 
             return (
-              <div key={comp.comp_name} style={{ marginBottom: Styles.vars.spacing.small }}>
+              <div key={comp.comp_name} className="nepi-system-navpose__component">
 
-                <div style={{ display: 'flex', alignItems: 'center' }}>
-                  <div style={{
-                    width: '10px', height: '10px', borderRadius: '50%',
-                    backgroundColor: statusColor,
-                    marginRight: Styles.vars.spacing.xs,
-                    flexShrink: 0
-                  }} />
-                  <label style={{ fontWeight: 'bold', textTransform: 'capitalize' }}>
+                <div className="nepi-system-navpose__component-head">
+                  {/* The dot's look by state: connected on, connecting or available pending, otherwise off. */}
+                  <div className={isConnected
+                    ? "nepi-indicator nepi-indicator--on nepi-system-navpose__status-dot"
+                    : (isConnecting || isAvailable)
+                      ? "nepi-indicator nepi-indicator--pending nepi-system-navpose__status-dot"
+                      : "nepi-indicator nepi-indicator--off nepi-system-navpose__status-dot"} />
+                  <label className="nepi-field-label nepi-system-navpose__component-name">
                     {comp.comp_name}
                   </label>
                 </div>
 
                   
 
-                <div style={{ marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div className="nepi-system-navpose__topic-row">
                   <Select
-                    style={{ flex: 1, minWidth: 0 }}
+                    className="nepi-system-navpose__fill"
                     value={currentTopic}
                     onChange={(e) => {
                       this.props.ros.sendUpdateStringMsg(
@@ -526,7 +515,7 @@ class NavPoseMgr extends Component {
 
                   {optionsList.length > 0 && currentTopic !== 'None' && (
                     <Select
-                      style={{ width: '120px', flexShrink: 0 }}
+                      className="nepi-system-navpose__option-select"
                       value={currentOption}
                       onChange={(e) => {
                         this.props.ros.sendUpdateStringMsg(
@@ -546,15 +535,15 @@ class NavPoseMgr extends Component {
                 </div>
 
                 {currentTopic !== 'None' && (
-                  <div style={{ fontSize: '0.8em', color: Styles.vars.colors.grey1, marginTop: '2px' }}>
+                  <div className="nepi-system-navpose__comp-status">
                     {isConnected ? 'Connected' : isConnecting ? 'Connecting...' : isAvailable ? 'Available' : 'Unavailable'}
                     {comp[rateKey] > 0 && ` · ${comp[rateKey].toFixed(1)} Hz`}
                   </div>
                 )}
 
                 {typeShort === 'init' && currentOption === 'TIMED' && currentTopic !== 'None' && (
-                  <div style={{ marginTop: '4px', display: 'flex', alignItems: 'center' }}>
-                    <label style={{ fontSize: '0.85em', color: Styles.vars.colors.grey0, marginRight: '6px', whiteSpace: 'nowrap' }}>
+                  <div className="nepi-system-navpose__option-row">
+                    <label className="nepi-system-navpose__caption nepi-system-navpose__caption--subtle nepi-system-navpose__caption--spaced">
                       {'Interval (s)'}
                     </label>
                     <Input
@@ -581,9 +570,9 @@ class NavPoseMgr extends Component {
                 )}
 
                 {typeShort === 'reset' && currentTopic !== 'None' && (
-                  <div style={{ marginTop: '4px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <label style={{ fontSize: '0.85em', color: Styles.vars.colors.grey0, whiteSpace: 'nowrap' }}>
+                  <div className="nepi-system-navpose__reset">
+                    <div className="nepi-system-navpose__toggle-row">
+                      <label className="nepi-system-navpose__caption nepi-system-navpose__caption--subtle">
                         {'Reset on Crossing'}
                       </label>
                       <AsyncToggle
@@ -599,8 +588,8 @@ class NavPoseMgr extends Component {
                       />
                     </div>
                     {!!comp.reset_resets_on_crossing && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
-                        <label style={{ fontSize: '0.85em', color: Styles.vars.colors.grey0, whiteSpace: 'nowrap' }}>
+                      <div className="nepi-system-navpose__toggle-row nepi-system-navpose__toggle-row--below">
+                        <label className="nepi-system-navpose__caption nepi-system-navpose__caption--subtle">
                           {'Crossing'}
                         </label>
                         <Input
@@ -657,9 +646,9 @@ class NavPoseMgr extends Component {
                   const renderTfInput = ({ field, label, invertField }) => {
                     const invertChecked = !!tf[invertField]
                     return (
-                      <div key={field} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                          <label style={{ fontSize: '0.75em', width: '46px', flexShrink: 0 }}>{label}</label>
+                      <div key={field} className="nepi-transform__field">
+                        <div className="nepi-transform__field-row">
+                          <label className="nepi-transform__field-label">{label}</label>
                           <Input
                             defaultValue={tf[field] != null ? Number(tf[field]).toFixed(3) : '0.000'}
                             key={tfKey + '_' + field + '_' + tf[field]}
@@ -673,12 +662,12 @@ class NavPoseMgr extends Component {
                                 }
                               }
                             }}
-                            style={{ width: '70px' }}
+                            className="nepi-transform__value"
                           />
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                          <label style={{ fontSize: '0.7em', width: '46px', flexShrink: 0, color: Styles.vars.colors.grey1 }}>{'Invert'}</label>
-                          <div style={{ width: '70px', display: 'flex', justifyContent: 'center' }}>
+                        <div className="nepi-transform__field-row">
+                          <label className="nepi-transform__field-label nepi-transform__field-label--invert">{'Invert'}</label>
+                          <div className="nepi-transform__toggle-cell">
                             <AsyncToggle
                               checked={invertChecked}
                               onClick={() => sendTransform({ [invertField]: !invertChecked })}
@@ -692,11 +681,11 @@ class NavPoseMgr extends Component {
                     <div>
                       {'Transform ' + (isExpanded ? '▲' : '▼') + ' - ' + (comp.comp_name === 'pan_tilt' ? 'From Frame to PanTilt in ENU' : 'From Frame to Source in ENU')}
                       {isExpanded && (
-                        <div style={{ marginTop: '4px' }}>
-                          <div style={{ display: 'flex', gap: '8px', marginBottom: '6px', alignItems: 'flex-start' }}>{tfCols[0].map(renderTfInput)}</div>
-                          <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>{tfCols[1].map(renderTfInput)}</div>
+                        <div className="nepi-transform__body">
+                          <div className="nepi-transform__fields nepi-transform__fields--first">{tfCols[0].map(renderTfInput)}</div>
+                          <div className="nepi-transform__fields">{tfCols[1].map(renderTfInput)}</div>
                           <div
-                            style={{ cursor: 'pointer', fontSize: '0.75em', color: Styles.vars.colors.red, marginTop: '4px', textAlign: 'right', userSelect: 'none' }}
+                            className="nepi-transform__clear"
                             onClick={() => {
                               const zeros = tfFields.reduce((acc, { field, invertField }) => {
                                 acc[field] = 0
@@ -735,7 +724,7 @@ class NavPoseMgr extends Component {
       <React.Fragment>
 
         <Select
-          style={{ width: '100%', marginBottom: Styles.vars.spacing.small }}
+          className="nepi-system-navpose__config-select"
           value={selected_topic_config}
           onChange={(e) => this.setState({ selected_topic_config: e.target.value })}
         >
@@ -797,7 +786,7 @@ class NavPoseMgr extends Component {
         <React.Fragment>
 
 
-               <div style={{ display: 'flex' }}>
+               <div className="nepi-flex-row">
                         <div style={{ width: '13%' }} >
 
                           {this.renderFrameSelection()}
@@ -830,7 +819,7 @@ class NavPoseMgr extends Component {
                         <div style={{ width: '26%' }}>
 
                        <Section title={"NAVPOSE MANAGER"}>
-                        <label style={{ fontWeight: 'bold', textTransform: 'capitalize' }}>
+                        <label className="nepi-field-label nepi-system-navpose__component-name">
                           {frame_name}
                         </label>
                     
@@ -854,15 +843,15 @@ class NavPoseMgr extends Component {
 
 
                       <Label title={""}>
-                        <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Max"}</div>
-                        <div style={{ display: "inline-block", width: "45%", float: "left" }}>{"Avg"}</div>
+                        <div className="nepi-pair__heading">{"Max"}</div>
+                        <div className="nepi-pair__heading">{"Avg"}</div>
                       </Label>
 
 
                           <Label title={"Pub Rate"}>
                         <Input
                               id={'NavPosePubRate'}
-                              style={{ flex: 1, width: "45%", float: "left" }}
+                              className="nepi-pair__first"
                               value={edit_frame_rate}
                               onChange={(e) => {
                                 const el = document.getElementById('NavPosePubRate')
@@ -881,12 +870,12 @@ class NavPoseMgr extends Component {
                                 }
                               }}
                           />
-                      <Input disabled style={{ width: "45%" }} value={avg_rate != null ? round(avg_rate, 2) : '0.00'} />
+                      <Input disabled className="nepi-pair__second" value={avg_rate != null ? round(avg_rate, 2) : '0.00'} />
                       </Label>
 
                 
 
-                           <div style={{ borderTop: "1px solid #000000", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                           <div className="nepi-divider nepi-divider--blend"/>
 
 
                           {this.renderFrameConfig()}

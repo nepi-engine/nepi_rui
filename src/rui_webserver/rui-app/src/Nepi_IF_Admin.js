@@ -37,12 +37,14 @@ import NepiIFAdminManagers from "./Nepi_IF_AdminManagers"
 import NepiIFAdminUser from "./Nepi_IF_AdminUser"
 
 function styleTextEdited(text_box_element) {
-  text_box_element.style.color = Styles.vars.colors.red
+  text_box_element.style.color = Styles.vars.color.inputModified
+  text_box_element.style.borderColor = Styles.vars.color.inputModified
   text_box_element.style.fontWeight = "bold"
 }
 
 function styleTextUnedited(text_box_element) {
-  text_box_element.style.color = Styles.vars.colors.black
+  text_box_element.style.color = Styles.vars.color.inputText
+  text_box_element.style.borderColor = ""
   text_box_element.style.fontWeight = "normal"
 }
 

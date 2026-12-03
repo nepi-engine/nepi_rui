@@ -29,6 +29,7 @@ import Button, { ButtonMenu } from "./Button"
 import Select, { Option } from "./Select"
 import Styles from "./Styles"
 import BooleanIndicator from "./BooleanIndicator"
+import "./NepiSystemDevice.css"
 
 import NepiIFAdmin from "./Nepi_IF_Admin"
 
@@ -37,22 +38,17 @@ function round(value, decimals = 0) {
 }
 
 function styleTextEdited(text_box_element) {
-  text_box_element.style.color = Styles.vars.colors.red
+  text_box_element.style.color = Styles.vars.color.inputModified
+  text_box_element.style.borderColor = Styles.vars.color.inputModified
   text_box_element.style.fontWeight = "bold"
 }
 
 function styleTextUnedited(text_box_element) {
-  text_box_element.style.color = Styles.vars.colors.black
+  text_box_element.style.color = Styles.vars.color.inputText
+  text_box_element.style.borderColor = ""
   text_box_element.style.fontWeight = "normal"
 }
 
-const styles = Styles.Create({
-  link_style: {
-    color: Styles.vars.colors.blue,
-    fontSize: Styles.vars.fontSize.medium,
-    //lineHeight: Styles.vars.lineHeights.xl 
-  }
-})
 
 
 const IS_LOCAL = window.location.hostname === "localhost"
@@ -441,7 +437,7 @@ updateMgrTimeStatusListener() {
                 <Columns>
                   <Column>
           
-                  <pre style={{ height: "25px", overflowY: "auto" }}>
+                  <pre className="nepi-scroll-box nepi-scroll-box--line">
                       {"No License Found. Valid for Demo use only"}
                     </pre>
 
@@ -451,8 +447,8 @@ updateMgrTimeStatusListener() {
                     </ButtonMenu>
 
 
-                      <div style={{textAlign: "center"}}>
-                        <Link to={{ pathname: "license_request_instructions.html" }} target="_blank" style={styles.link_style}>
+                      <div className="nepi-system-device__link-row">
+                        <Link to={{ pathname: "license_request_instructions.html" }} target="_blank" className="nepi-system-device__link">
                           Open license request instructions
                         </Link>
                       </div>
@@ -509,7 +505,7 @@ updateMgrTimeStatusListener() {
                 <Columns>
                   <Column>
           
-                  <pre style={{ height: "25px", overflowY: "auto" }}>
+                  <pre className="nepi-scroll-box nepi-scroll-box--line">
                       {"No License Found. Valid for Demo use only"}
                     </pre>
 
@@ -647,7 +643,7 @@ updateMgrTimeStatusListener() {
 
               <Columns>
               <Column>
-                    <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                    <div className="nepi-divider"/>
 
                     <Label title={"Clock Sync Config"}>
                     </Label>
@@ -682,7 +678,7 @@ updateMgrTimeStatusListener() {
 
                         <div hidden={auto_sync_timezones === false}>
 
-                        <pre style={{ height: "31px", overflowY: "auto" }}>
+                        <pre className="nepi-scroll-box" style={{ height: "31px" }}>
                           {""}
                         </pre>
 
@@ -699,20 +695,14 @@ updateMgrTimeStatusListener() {
                             
 
 
-                                    <div onClick={this.toggleTimezonesListViewable} style={{backgroundColor: Styles.vars.colors.grey0}}>
-                                              <Select style={{width: "10px"}}/>
+                                    <div onClick={this.toggleTimezonesListViewable} className="nepi-pick-list__header">
+                                              <Select className="nepi-pick-list__arrow"/>
                                             </div>
                                             <div hidden={timezones_list_viewable === false}>
                                             {timezoneOptions.map( (Timezone) =>
                                             <div onClick={this.onToggleTimezoneSelection}
-                                              style={{
-                                                textAlign: "center",
-                                                padding: `${Styles.vars.spacing.xs}`,
-                                                color: Styles.vars.colors.black,
-                                                backgroundColor: (Timezone === timezone)? Styles.vars.colors.blue : Styles.vars.colors.grey0,
-                                                cursor: "pointer",
-                                                }}>
-                                                <body timezone_name ={Timezone} style={{color: Styles.vars.colors.black}}>{Timezone}</body>
+                                              className={(Timezone === timezone)? "nepi-pick-list__item nepi-pick-list__item--active" : "nepi-pick-list__item"}>
+                                                <body timezone_name ={Timezone} className="nepi-pick-list__text">{Timezone}</body>
                                             </div>
                                             )}
                                       </div>
@@ -733,14 +723,14 @@ updateMgrTimeStatusListener() {
                 <Columns>
                 <Column>
 
-                    <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                    <div className="nepi-divider"/>
 
                     <Label title={"NTP Config"}>
                     </Label>
 
 
                     <Label title={"NTP Addresses:"}>
-                              <pre style={{ height: "25px", overflowY: "auto" }}>
+                              <pre className="nepi-scroll-box nepi-scroll-box--line">
                                 {'  ' + ntp_sources }
                               </pre>
                     </Label>
@@ -860,13 +850,13 @@ updateMgrTimeStatusListener() {
 
 
         <Label title={"Primary IP Address:"}>
-                      <pre style={{ height: "25px", overflowY: "auto" }}>
+                      <pre className="nepi-scroll-box nepi-scroll-box--line">
                         {'  ' + primary_addr }
                       </pre>
         </Label>
 
         <Label title={"IP Aliases"}>
-          <pre style={{ height: "75px", overflowY: "auto" }}>
+          <pre className="nepi-scroll-box" style={{ height: "75px" }}>
             {'\n' + managed_addrs.join('\n')}
           </pre>
         </Label>        
@@ -896,7 +886,7 @@ updateMgrTimeStatusListener() {
 
                   <div hidden={clock_skewed === false}> 
 
-                            <pre style={{ height: "25px", overflowY: "auto" , color: Styles.vars.colors.red }}>
+                            <pre className="nepi-scroll-box nepi-scroll-box--line nepi-warning-text">
                                 {message}
                               </pre>
 
@@ -906,7 +896,7 @@ updateMgrTimeStatusListener() {
           </Columns>
 
 
-          <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+          <div className="nepi-divider"/>
 
           <div hidden={ network_controls_restricted === true }> 
 
@@ -914,7 +904,7 @@ updateMgrTimeStatusListener() {
                 <Column>
 
 
-                      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                      <div className="nepi-divider"/>
 
                       <Label title={"Add/Remove IP Alias"}>
                         <Input value={ipAddrVal} onChange={ this.onIPAddrValChange} />
@@ -1011,11 +1001,13 @@ updateMgrTimeStatusListener() {
   onWifiNetworkSelected(e) {
     var passphrase_textbox = document.getElementById("wifi_client_passphrase_textbox")
     if (e.target.value !== "" && e.target.value !== "None") {
-      passphrase_textbox.style.color = Styles.vars.colors.red
+      passphrase_textbox.style.color = Styles.vars.color.inputModified
+      passphrase_textbox.style.borderColor = Styles.vars.color.inputModified
       passphrase_textbox.style.fontWeight = "bold"
     }
     else {
-      passphrase_textbox.style.color = Styles.vars.colors.black
+      passphrase_textbox.style.color = Styles.vars.color.inputText
+      passphrase_textbox.style.borderColor = ""
       passphrase_textbox.style.fontWeight = "normal"  
     }
 
@@ -1178,13 +1170,13 @@ updateMgrTimeStatusListener() {
 
             <div hidden={ network_controls_restricted === true }> 
 
-            <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+            <div className="nepi-divider"/>
 
                 <Columns>
                     <Column>
                     <div hidden={clock_skewed === false && wifi_enabled === true}> 
 
-                        <pre style={{ height: "25px", overflowY: "auto" , color: Styles.vars.colors.red }}>
+                        <pre className="nepi-scroll-box nepi-scroll-box--line nepi-warning-text">
                             {message}
                           </pre>
 

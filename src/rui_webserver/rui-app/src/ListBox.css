@@ -17,22 +17,39 @@
 # - mailto:nepi@numurus.com
 #
  */
-.ListBox {
+
+/*
+  ListBox and IndexedListBox: a scrolling list of selectable rows in the
+  code font. The Scripts page makes its two lists tall (Scripts.css).
+*/
+
+.nepi-listbox {
   list-style: none;
-  padding: 0;
-  border: 1px solid #ccc;
+  margin: 0;
+  padding: var(--nepi-space-xs);
+  border: var(--nepi-border-width) solid var(--nepi-color-listbox-border);
+  border-radius: var(--nepi-radius-popover);
   overflow-y: scroll;
-  background-color: #000; /* Change the background-color to black */
+  background-color: var(--nepi-color-listbox-bg);
 }
 
-.ListBox li {
-  padding: 0px;
+/* A row. Its 1px border takes the list's color until it is selected. */
+.nepi-listbox__item {
+  display: flex;
+  align-items: center;
+  min-height: var(--nepi-size-item);
+  margin-bottom: 0;
+  padding: 6px 10px;
+  border: var(--nepi-border-width) solid var(--nepi-color-listbox-bg);
+  border-radius: var(--nepi-radius-item);
+  color: var(--nepi-color-listbox-text);
+  font-family: monospace, monospace;
+  font-size: var(--nepi-font-size-label);
   cursor: pointer;
-  color: #fff; /* Add this line to make the text color white, for better visibility on the black background */
-  margin-bottom: 0
 }
 
-.ListBox li.selected {
-  background-color: #007bff;
-  color: #fff;
+.nepi-listbox__item--selected {
+  background-color: var(--nepi-color-listbox-selected-bg);
+  border-color: var(--nepi-color-listbox-selected-border);
+  color: var(--nepi-color-listbox-selected-text);
 }

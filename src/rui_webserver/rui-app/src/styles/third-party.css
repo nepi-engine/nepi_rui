@@ -1,0 +1,315 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  The third-party controls in the Direction A look: react-toggle 4.0.2
+  (react-toggle/style.css), rc-slider 8.6.9 (rc-slider/assets/index.css)
+  and rc-tooltip 3.7.3 (rc-tooltip/assets/bootstrap.css). Colors come from
+  the toggle, slider and tooltip roles in tokens.css.
+
+  Specificity, not stylesheet order, makes these win. Each selector is the
+  library's with its last class written twice (.rc-slider-rail.rc-slider-rail):
+  exactly one class more specific than the rule it overrides, whatever order
+  the bundle loads the two files in. Every rule a library writes for one of
+  the properties re-declared here is repeated, in the library's own order,
+  so the libraries' rules still win over each other as before.
+
+  The NEPI rules that override these libraries outrank this file too:
+  AsyncToggle.css's pending looks, the disabled adjustment rows in
+  AdjustmentWidgets.css and RangeAdjustment.css, and the invisible slider.
+  Inline handleStyle, trackStyle and railStyle props win over everything.
+
+  rc-tooltip draws its popups in a <div> it appends to <body>, outside the
+  RUI's root, so nothing here is scoped under a page class.
+
+  react-circular-progressbar's stylesheet is still imported by index.js,
+  but nothing renders a CircularProgressbar, so it is left alone.
+
+  index.js imports this file after the third-party stylesheets.
+*/
+
+/* ---- react-toggle 4.0.2 --------------------------------------------- */
+
+/* Off is an outlined track with no fill (the outline is an inset shadow,
+   so the size does not change); on is a filled track. The thumb is light
+   on the off track and dark on the on track. Only its position moves when
+   an AsyncToggle request is pending (AsyncToggle.css). */
+
+/* react-toggle writes the tap highlight twice (rgba(0,0,0,0), then
+   transparent); the second, the same color, is the one that applies. */
+.react-toggle.react-toggle {
+  background-color: var(--nepi-color-toggle-bg);
+  -webkit-tap-highlight-color: var(--nepi-color-toggle-tap-highlight);
+}
+
+/* The check and cross icons are hidden: the track's shape and fill show
+   the state. */
+.react-toggle-track-check.react-toggle-track-check,
+.react-toggle-track-x.react-toggle-track-x {
+  display: none;
+}
+
+.react-toggle-track.react-toggle-track {
+  background-color: var(--nepi-color-toggle-track-off);
+  border-radius: var(--nepi-radius-pill);
+  box-shadow: inset 0 0 0 2px var(--nepi-color-toggle-track-off-border);
+}
+
+.react-toggle:hover:not(.react-toggle--disabled) .react-toggle-track.react-toggle-track {
+  background-color: var(--nepi-color-toggle-track-off-hover);
+}
+
+.react-toggle--checked .react-toggle-track.react-toggle-track {
+  background-color: var(--nepi-color-toggle-track-on);
+  box-shadow: none;
+}
+
+.react-toggle--checked:hover:not(.react-toggle--disabled) .react-toggle-track.react-toggle-track {
+  background-color: var(--nepi-color-toggle-track-on-hover);
+}
+
+.react-toggle-thumb.react-toggle-thumb {
+  border: 1px solid var(--nepi-color-toggle-thumb-border-off);
+  background-color: var(--nepi-color-toggle-thumb);
+}
+
+.react-toggle--checked .react-toggle-thumb.react-toggle-thumb {
+  border-color: var(--nepi-color-toggle-thumb-border-on);
+  background-color: var(--nepi-color-toggle-thumb-on);
+}
+
+/* Focus: a 2px ring around the thumb. The checkbox that takes the focus is
+   hidden, so the ring is drawn here. */
+.react-toggle--focus .react-toggle-thumb.react-toggle-thumb {
+  -webkit-box-shadow: 0 0 0 2px var(--nepi-color-toggle-focus-ring);
+  -moz-box-shadow: 0 0 0 2px var(--nepi-color-toggle-focus-ring);
+  box-shadow: 0 0 0 2px var(--nepi-color-toggle-focus-ring);
+}
+
+/* Pressed: a glow. */
+.react-toggle:active:not(.react-toggle--disabled) .react-toggle-thumb.react-toggle-thumb {
+  -webkit-box-shadow: 0 0 0 5px var(--nepi-color-toggle-press-ring);
+  -moz-box-shadow: 0 0 0 5px var(--nepi-color-toggle-press-ring);
+  box-shadow: 0 0 0 5px var(--nepi-color-toggle-press-ring);
+}
+
+/* ---- rc-slider 8.6.9 ------------------------------------------------ */
+
+.rc-slider.rc-slider {
+  -webkit-tap-highlight-color: var(--nepi-color-slider-tap-highlight);
+}
+
+/* The hit area: 24px tall, with the 4px rail centered in it (horizontal
+   sliders; a vertical one is 24px wide, below). */
+.rc-slider.rc-slider:not(.rc-slider-vertical) {
+  height: var(--nepi-size-target-min);
+  padding: 10px 0;
+}
+
+.rc-slider.rc-slider-vertical.rc-slider-vertical {
+  width: var(--nepi-size-target-min);
+  padding: 0 10px;
+}
+
+.rc-slider.rc-slider * {
+  -webkit-tap-highlight-color: var(--nepi-color-slider-tap-highlight);
+}
+
+.rc-slider-rail.rc-slider-rail {
+  background-color: var(--nepi-color-slider-rail);
+  border-radius: 2px;
+}
+
+.rc-slider-track.rc-slider-track {
+  background-color: var(--nepi-color-slider-track);
+  border-radius: 2px;
+}
+
+/* A 16px handle centered on the rail. */
+.rc-slider-handle.rc-slider-handle {
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -6px;
+  border: solid 2px var(--nepi-color-slider-handle-border);
+  background-color: var(--nepi-color-slider-handle-bg);
+}
+
+.rc-slider-vertical .rc-slider-handle.rc-slider-handle {
+  margin-left: -6px;
+  margin-top: 0;
+  margin-bottom: -8px;
+}
+
+/* The handle's hit area is 24px across; the visible part stays 16px. */
+.rc-slider-handle.rc-slider-handle::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
+}
+
+/* Hover, focus and drag: a lighter border and a glow. */
+.rc-slider-handle.rc-slider-handle:focus {
+  border-color: var(--nepi-color-slider-handle-border-active);
+  box-shadow: 0 0 0 5px var(--nepi-color-slider-handle-press-glow);
+}
+
+.rc-slider-handle-click-focused.rc-slider-handle-click-focused:focus {
+  border-color: var(--nepi-color-slider-handle-border-active);
+  box-shadow: 0 0 0 5px var(--nepi-color-slider-handle-press-glow);
+}
+
+.rc-slider-handle.rc-slider-handle:hover {
+  border-color: var(--nepi-color-slider-handle-border-active);
+  box-shadow: 0 0 0 5px var(--nepi-color-slider-handle-press-glow);
+}
+
+.rc-slider-handle.rc-slider-handle:active {
+  border-color: var(--nepi-color-slider-handle-border-active);
+  box-shadow: 0 0 0 5px var(--nepi-color-slider-handle-press-glow);
+}
+
+/* Keyboard focus also draws the focus ring. rc-slider removes the outline
+   on :focus; this outranks that. */
+.rc-slider-handle.rc-slider-handle:focus-visible {
+  outline: var(--nepi-focus-ring-width) solid var(--nepi-color-slider-handle-focus-ring);
+  outline-offset: var(--nepi-focus-ring-offset);
+}
+
+/* Marks sit below the 24px hit area. */
+.rc-slider:not(.rc-slider-vertical) .rc-slider-mark.rc-slider-mark {
+  top: 28px;
+}
+
+.rc-slider-mark-text.rc-slider-mark-text {
+  color: var(--nepi-color-slider-mark-text);
+}
+
+.rc-slider-mark-text-active.rc-slider-mark-text-active {
+  color: var(--nepi-color-slider-mark-text-active);
+}
+
+.rc-slider-step.rc-slider-step {
+  background: var(--nepi-color-slider-step-bg);
+}
+
+.rc-slider-dot.rc-slider-dot {
+  border: 2px solid var(--nepi-color-slider-dot-border);
+  background-color: var(--nepi-color-slider-dot-bg);
+}
+
+.rc-slider-dot-active.rc-slider-dot-active {
+  border-color: var(--nepi-color-slider-dot-border-active);
+}
+
+/* The adjustment widgets' disabled rows cover this with
+   --nepi-color-slider-disabled-bg (three classes). */
+.rc-slider-disabled.rc-slider-disabled {
+  background-color: var(--nepi-color-slider-disabled-default-bg);
+}
+
+.rc-slider-disabled .rc-slider-track.rc-slider-track {
+  background-color: var(--nepi-color-slider-disabled-track);
+}
+
+.rc-slider-disabled .rc-slider-handle.rc-slider-handle,
+.rc-slider-disabled .rc-slider-dot.rc-slider-dot {
+  border-color: var(--nepi-color-slider-disabled-handle-border);
+  box-shadow: none;
+  background-color: var(--nepi-color-slider-disabled-handle-bg);
+}
+
+/* The value bubble over a dragged handle (rc-tooltip with the
+   rc-slider-tooltip prefix, styled by rc-slider's stylesheet). */
+.rc-slider-tooltip.rc-slider-tooltip {
+  -webkit-tap-highlight-color: var(--nepi-color-slider-tap-highlight);
+}
+
+.rc-slider-tooltip.rc-slider-tooltip * {
+  -webkit-tap-highlight-color: var(--nepi-color-slider-tap-highlight);
+}
+
+/* rc-slider makes the bubble 24px tall; its padding makes room for the
+   border. */
+.rc-slider-tooltip-inner.rc-slider-tooltip-inner {
+  padding: 5px 4px;
+  color: var(--nepi-color-slider-tooltip-text);
+  background-color: var(--nepi-color-slider-tooltip-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-tooltip-border);
+  border-radius: var(--nepi-radius-control);
+  box-shadow: var(--nepi-shadow-popover);
+}
+
+.rc-slider-tooltip-arrow.rc-slider-tooltip-arrow {
+  border-color: var(--nepi-color-slider-tooltip-arrow-clear);
+}
+
+.rc-slider-tooltip-placement-top .rc-slider-tooltip-arrow.rc-slider-tooltip-arrow {
+  border-top-color: var(--nepi-color-slider-tooltip-bg);
+}
+
+/* ---- rc-tooltip 3.7.3 (bootstrap theme) ----------------------------- */
+
+/* Fully opaque (the theme draws it at 0.9), so the text keeps its
+   contrast over whatever is behind it. */
+.rc-tooltip.rc-tooltip {
+  opacity: 1;
+}
+
+.rc-tooltip-inner.rc-tooltip-inner {
+  padding: var(--nepi-space-small) 12px;
+  color: var(--nepi-color-tooltip-text);
+  background-color: var(--nepi-color-tooltip-bg);
+  border: var(--nepi-border-width) solid var(--nepi-color-tooltip-border);
+  border-radius: var(--nepi-radius-control);
+  font-size: var(--nepi-font-size-small);
+  box-shadow: var(--nepi-shadow-popover);
+}
+
+.rc-tooltip-arrow.rc-tooltip-arrow {
+  border-color: var(--nepi-color-tooltip-arrow-clear);
+}
+
+.rc-tooltip-placement-top .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-topLeft .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-topRight .rc-tooltip-arrow.rc-tooltip-arrow {
+  border-top-color: var(--nepi-color-tooltip-bg);
+}
+
+.rc-tooltip-placement-right .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-rightTop .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-rightBottom .rc-tooltip-arrow.rc-tooltip-arrow {
+  border-right-color: var(--nepi-color-tooltip-bg);
+}
+
+.rc-tooltip-placement-left .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-leftTop .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-leftBottom .rc-tooltip-arrow.rc-tooltip-arrow {
+  border-left-color: var(--nepi-color-tooltip-bg);
+}
+
+.rc-tooltip-placement-bottom .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-bottomLeft .rc-tooltip-arrow.rc-tooltip-arrow,
+.rc-tooltip-placement-bottomRight .rc-tooltip-arrow.rc-tooltip-arrow {
+  border-bottom-color: var(--nepi-color-tooltip-bg);
+}

@@ -1,0 +1,49 @@
+/*
+#
+# Copyright (c) 2024 Numurus <https://www.numurus.com>.
+#
+# This file is part of nepi rui (nepi_rui) repo
+# (see https://github.com/nepi-engine/nepi_rui)
+#
+# License: NEPI RUI repo source-code and NEPI Images that use this source-code
+# are licensed under the "Numurus Software License",
+# which can be found at: <https://numurus.com/wp-content/uploads/Numurus-Software-License-Terms.pdf>
+#
+# Redistributions in source code must retain this top-level comment block.
+# Plagiarizing this software to sidestep the license obligations is illegal.
+#
+# Contact Information:
+# ====================
+# - mailto:nepi@numurus.com
+#
+ */
+
+/*
+  BooleanIndicator: on is a filled green dot with a halo, off a thin ring.
+  It renders a disabled Button, so each rule names .nepi-button and
+  :disabled as well, to outrank Button's own look (including its disabled
+  look) whatever order the stylesheets load in. It sits 10px in from the
+  end of its row.
+*/
+
+.nepi-button.nepi-boolean-indicator:disabled {
+  width: var(--nepi-size-indicator);
+  height: var(--nepi-size-indicator);
+  min-height: 0;
+  margin-right: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  vertical-align: middle;
+  cursor: default;
+}
+
+.nepi-button.nepi-boolean-indicator--on:disabled {
+  background-color: var(--nepi-color-status-ok);
+  box-shadow: 0 0 0 var(--nepi-halo-width) var(--nepi-color-status-ok-halo);
+}
+
+.nepi-button.nepi-boolean-indicator--off:disabled {
+  background: none;
+  border: 2px solid var(--nepi-color-status-off);
+}
