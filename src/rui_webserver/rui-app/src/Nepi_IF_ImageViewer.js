@@ -921,19 +921,18 @@ class Nepi_IF_ImageViewer extends Component {
     const status_msg = this.state.status_msg
     var msg = ""
     if (status_msg !== null){
-      const navpose_frame = status_msg.navpose_frame
+      // const navpose_frame = status_msg.navpose_frame
       const encoding = status_msg.encoding
       const width_px = round(status_msg.width_px, 0)
       const height_px = round(status_msg.height_px, 0)
       const width_deg = round(status_msg.width_deg, 0)
       const height_deg = round(status_msg.height_deg, 0)
+      const rotate_deg = round(status_msg.stabilize_rotate_deg, 0)
       const perspective = status_msg.perspective
 
-      msg = ("\n\n3D Frame: " + navpose_frame + 
-      "\n\nEncoding: " + encoding + 
-      "\n\nWidth/Height (Pixals): " + width_px.replace('.','') + ':' + height_px.replace('.','') +
+      msg = ("\n\nWidth/Height (Pixals): " + width_px.replace('.','') + ':' + height_px.replace('.','') +
       "\n\nWidth/Height (Deg): " + width_deg.replace('.','') + ':' + height_deg.replace('.','') +
-      "\nPerspective: " + perspective )
+      "\n\nStabilize (Deg): " + rotate_deg.replace('.','') )
     }
     else {
       msg = "No Stats Available"

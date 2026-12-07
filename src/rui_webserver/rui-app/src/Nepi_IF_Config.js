@@ -41,22 +41,6 @@ class NepiIFConfig extends Component {
   }
 
 
-  supports_all_config(namespace){
-    var supports = false
-    const show_save_all = (this.props.show_save_all !== undefined) ? this.props.show_save_all : false
-    const save_all_config_ids = this.state.save_all_config_ids
-    if (show_save_all === true){
-      for (var i = 0; i < save_all_config_ids.length; i++) {
-        if (namespace.indexOf('/' + save_all_config_ids[i]) !== -1) {
-          supports = true
-          break
-        }
-      }
-    }
-    return supports
-
-  }
-
 
 
   sendConfigMsg(topic_name) {
@@ -92,8 +76,8 @@ class NepiIFConfig extends Component {
     }
 
     else {
-    const show_save_all =  this.supports_all_config(namespace)
-    const all_config_restricted = (this.props.ros.userRestricted.indexOf('Sav-All') !== -1)
+    const show_save_all = (this.props.show_save_all !== undefined) ? this.props.show_save_all : false
+    const all_config_restricted = (this.props.ros.userRestricted.indexOf('SAVE-All') !== -1)
         return (
 
           <React.Fragment>
