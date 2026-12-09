@@ -26,6 +26,7 @@ import AsyncToggle from "./AsyncToggle"
 import Label from "./Label"
 import { Column, Columns } from "./Columns"
 import Select from "./Select"
+import Button, { ButtonMenu } from "./Button"
 import Input from "./Input"
 import { SliderAdjustment } from "./AdjustmentWidgets"
 
@@ -318,6 +319,7 @@ class Nepi_IF_Settings extends Component {
     const ignore_restrictions = (this.props.ignore_restrictions !== undefined) ? this.props.ignore_restrictions : false
     const settings_controls_restricted = userRestricted.indexOf('SYSTEM-SETTINGS-CONTROL') !== -1 && (ignore_restrictions === false)
 
+    const show_reset = ((this.props.show_reset !== undefined) ? this.props.show_reset : true && settings_controls_restricted === false)
 
       return (
         <React.Fragment>
@@ -346,9 +348,23 @@ class Nepi_IF_Settings extends Component {
                    this.renderConfigs()
                   : null }
 
+                  {(show_reset === true) ?
+                      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+
+                  : null }
+
+                  {(show_reset === true) ?
+                     <ButtonMenu >
+                       <Button onClick={() => this.props.ros.sendTriggerMsg( this.state.settingsNamespace + "/reset_settings")}>{"Reset"}</Button>
+                      </ButtonMenu>
+
+                  : null }
+
                   {(show_settings === true) ?
                     this.renderSettingValues()
                   : null }
+
+
 
 
             

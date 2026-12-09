@@ -740,6 +740,7 @@ class SystemMgr extends Component {
                                   <NepiIFSettings
                                     settingsNamespace={base_namespace + '/settings'}
                                     show_controls={show_controls}
+                                    show_reset={false}
                                     make_section={false}
                                     title={"System Config"}
                                     />
