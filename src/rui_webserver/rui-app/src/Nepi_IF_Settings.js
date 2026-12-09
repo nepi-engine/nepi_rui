@@ -349,7 +349,7 @@ class Nepi_IF_Settings extends Component {
                   : null }
 
                   {(show_reset === true) ?
-                      <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
+                      <div className="nepi-divider"/>
 
                   : null }
 
