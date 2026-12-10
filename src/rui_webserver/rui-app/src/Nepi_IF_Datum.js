@@ -204,7 +204,8 @@ class Nepi_IF_Datum extends Component {
       const IS_TRIGGER_TYPE = this.TRIGGER_TYPES.indexOf(datum_type)
 
 
-      const show_value = datum_value
+      // -999 is NEPI's unset value: a number reading it shows a dash instead
+      const show_value = (IS_BOOL_TYPE === -1 && Number(datum_value) === -999) ? "\u2014" : datum_value
 
 
     if (IS_BOOL_TYPE !== -1){
