@@ -27,9 +27,13 @@ import Button, { ButtonMenu } from "./Button"
 import { Columns, Column } from "./Columns"
 import Input from "./Input"
 import Label from "./Label"
+import Toggle from "react-toggle"
 
 import NepiIFAdminEnable from "./Nepi_IF_AdminEnable"
 import NepiIFSettings from "./Nepi_IF_Settings"
+
+import { createMenuListFromStrList, onChangeSwitchStateValue,
+         setElementStyleModified, clearElementStyleModified } from "./Utilities"
 
 function roundWithSuffix(value, decimals, suffix) {
   return value && (value.toFixed(decimals) + " " + suffix)
@@ -55,8 +59,9 @@ class SystemMgr extends Component {
       settingsNamesList: [],
       settingsValuesList: [],
 
-      expand_armed: false
-
+      expand_armed: false,
+      has_disabled: false,
+      show_disabled: false
     }
 
     this.expandArmTimer = null
@@ -660,6 +665,7 @@ class SystemMgr extends Component {
     const show_admin = (admin_mode_set === true || admin_view_restricted === false)
 
     const show_controls = (admin_mode_set === true && nepi_service_running === true)
+    const show_disabled = this.state.show_disabled && admin_mode_set
     
     if (systemMgrStatus == null || base_namespace == null || show_admin === false){
       return (
@@ -737,14 +743,30 @@ class SystemMgr extends Component {
 
                                   </div>
 
+                                { admin_mode_set === true ?
+                                <Label title={"Show Disabled"}>
+                                  <Toggle
+                                    disabled={false}
+                                    checked={show_disabled}
+                                    onClick={() => onChangeSwitchStateValue.bind(this)('show_disabled',show_disabled)}
+                                  />
+                                </Label>
+
+                                : null }
+
                                   <NepiIFSettings
                                     settingsNamespace={base_namespace + '/settings'}
                                     show_controls={show_controls}
+                                    show_disabled={show_disabled}
+                                    sort_list={false}
+                                    selected_setting={'NEPI_ALIAS_IP_1'}
                                     show_reset={false}
                                     make_section={false}
                                     title={"System Config"}
                                     />
 
+
+         
                                   
                             </Section>
 

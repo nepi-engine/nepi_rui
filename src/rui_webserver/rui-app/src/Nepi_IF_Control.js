@@ -643,7 +643,7 @@ class Nepi_IF_Control extends Component {
 
 
 
-      if (control_hidden === true || values == null){
+      if (control_hidden === true || control_disabled === true || values == null){
         return (
           <React.Fragment>
 
