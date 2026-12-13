@@ -832,7 +832,8 @@ updateMgrTimeStatusListener() {
     const network_view_restricted = userRestricted.indexOf('MANAGER-NETWORK-VIEW') !== -1
     const network_controls_restricted = userRestricted.indexOf('MANAGER-NETWORK-CONTROL') !== -1
 
-
+    const systemMgrStatus = this.props.ros.systemMgrStatus
+    const disabled = systemMgrStatus.nepi_service_running
 
     if (systemManagesNetwork === false || manager_running === false || network_view_restricted === true){
 
@@ -873,7 +874,7 @@ updateMgrTimeStatusListener() {
 
                   <ButtonMenu>
                       <Button
-                      disabled={false}
+                      disabled={disabled}
                       onClick={() => this.props.ros.sendTriggerMsg(base_namespace + "/connect_internet")}>{"Connect Internet"}
                     </Button>
                 </ButtonMenu>
@@ -907,7 +908,10 @@ updateMgrTimeStatusListener() {
                       <div className="nepi-divider"/>
 
                       <Label title={"Add/Remove IP Alias"}>
-                        <Input value={ipAddrVal} onChange={ this.onIPAddrValChange} />
+              
+                        <Input value={ipAddrVal} 
+                          disabled={disabled}
+                          onChange={ this.onIPAddrValChange} />
                       </Label>
                       <ButtonMenu>
                         <Button onClick={this.onAddButtonPressed}>{"Add"}</Button>
@@ -976,6 +980,7 @@ updateMgrTimeStatusListener() {
                       </Label>
                       <Label title={"TX Rate Limit (Mbps)"}>
                         <Input
+                          disabled={disabled}
                           id="txRateLimit"
                           value={((this.state.tx_bandwidth_user_editing === true) || (bandwidth_usage_query_response === null))?
                             this.state.tx_bandwidth_limit : bandwidth_usage_query_response.tx_limit_mbps}
@@ -1110,7 +1115,8 @@ updateMgrTimeStatusListener() {
     const network_view_restricted = userRestricted.indexOf('MANAGER-NETWORK-VIEW') !== -1
     const network_controls_restricted = userRestricted.indexOf('MANAGER-NETWORK-CONTROL') !== -1
 
-
+    const systemMgrStatus = this.props.ros.systemMgrStatus
+    const disabled = systemMgrStatus.nepi_service_running
     // Update on User Change
     var sel_wifi_ssid = 'None'
     var sel_passphrase = ''
@@ -1190,6 +1196,7 @@ updateMgrTimeStatusListener() {
                     <Column>
                       <Label title={"WiFi Enable"}>
                         <AsyncToggle
+                          disabled={disabled}
                           checked={wifi_enabled}
                           onClick= {onToggleWifiClientEnabled}
                         />
