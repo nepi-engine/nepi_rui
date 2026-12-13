@@ -833,8 +833,9 @@ updateMgrTimeStatusListener() {
     const network_controls_restricted = userRestricted.indexOf('MANAGER-NETWORK-CONTROL') !== -1
 
     const systemMgrStatus = this.props.ros.systemMgrStatus
-    const disabled = systemMgrStatus.nepi_service_running
-
+    const show_control = systemMgrStatus.nepi_service_running == true
+    const hidden = systemMgrStatus.nepi_service_running == false
+    const disabled = systemMgrStatus.nepi_service_running == false
     if (systemManagesNetwork === false || manager_running === false || network_view_restricted === true){
 
       return (
@@ -871,13 +872,13 @@ updateMgrTimeStatusListener() {
               </Label>
               </Column>
           <Column>
-
-                  <ButtonMenu>
-                      <Button
-                      disabled={disabled}
-                      onClick={() => this.props.ros.sendTriggerMsg(base_namespace + "/connect_internet")}>{"Connect Internet"}
-                    </Button>
-                </ButtonMenu>
+                  {show_control=== true ?
+                      <ButtonMenu>
+                          <Button
+                          onClick={() => this.props.ros.sendTriggerMsg(base_namespace + "/connect_internet")}>{"Connect Internet"}
+                        </Button>
+                    </ButtonMenu>
+                  : null }
 
               </Column>
           </Columns>
@@ -907,17 +908,21 @@ updateMgrTimeStatusListener() {
 
                       <div className="nepi-divider"/>
 
+                  {show_control=== true ?
                       <Label title={"Add/Remove IP Alias"}>
               
                         <Input value={ipAddrVal} 
-                          disabled={disabled}
                           onChange={ this.onIPAddrValChange} />
                       </Label>
+                : null }
+
+
+                  {show_control=== true ?
                       <ButtonMenu>
                         <Button onClick={this.onAddButtonPressed}>{"Add"}</Button>
                         <Button onClick={this.onRemoveButtonPressed}>{"Remove"}</Button>
                       </ButtonMenu>
-
+                  : null }
 
 
 
@@ -1116,7 +1121,9 @@ updateMgrTimeStatusListener() {
     const network_controls_restricted = userRestricted.indexOf('MANAGER-NETWORK-CONTROL') !== -1
 
     const systemMgrStatus = this.props.ros.systemMgrStatus
-    const disabled = systemMgrStatus.nepi_service_running
+    const show_control = systemMgrStatus.nepi_service_running == true
+    const hidden = systemMgrStatus.nepi_service_running == false
+    const disabled = systemMgrStatus.nepi_service_running == false
     // Update on User Change
     var sel_wifi_ssid = 'None'
     var sel_passphrase = ''
@@ -1180,7 +1187,7 @@ updateMgrTimeStatusListener() {
 
                 <Columns>
                     <Column>
-                    <div hidden={clock_skewed === false && wifi_enabled === true}> 
+                    <div hidden={clock_skewed === false && wifi_enabled === true && hidden === false}> 
 
                         <pre className="nepi-scroll-box nepi-scroll-box--line nepi-warning-text">
                             {message}
@@ -1194,6 +1201,7 @@ updateMgrTimeStatusListener() {
 
                   <Columns>
                     <Column>
+                    
                       <Label title={"WiFi Enable"}>
                         <AsyncToggle
                           disabled={disabled}
@@ -1201,6 +1209,7 @@ updateMgrTimeStatusListener() {
                           onClick= {onToggleWifiClientEnabled}
                         />
                       </Label>
+                   
 
                     </Column>
                     <Column>
@@ -1218,6 +1227,7 @@ updateMgrTimeStatusListener() {
 
                         <Label title={"Selected Network"} >
                           <Select
+                            disabled={disabled}
                             onChange={this.onWifiNetworkSelected}
                             value={sel_wifi_ssid}
                           >
@@ -1235,6 +1245,7 @@ updateMgrTimeStatusListener() {
 
                         <Label title={"Passphrase"} >
                           <Input 
+                            disabled={disabled}
                             id={"wifi_client_passphrase_textbox"}
                             type={"password"}
                             value={sel_passphrase}
@@ -1243,6 +1254,7 @@ updateMgrTimeStatusListener() {
                         </Label>
 
                         <ButtonMenu>
+                        disabled={disabled}
                         <Button onClick={this.onConnectClientWifiButton}>{"Connect"}</Button>
                         </ButtonMenu>
 

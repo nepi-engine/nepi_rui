@@ -157,10 +157,7 @@ class ROSConnectionStore {
       this.systemStatusTopics = null
       this.systemStatusTopicTypes = null
       this.systemStatusServices = null
-
-      this.systemHwType = null
-      this.systemHwModel = null
-      this.systemInContainer = false
+      this.systemNepiServiceRunning = false
       this.systemManagesSSH = false
       this.systemManagesSHARE = false
       this.systemManagesTime = false
@@ -868,6 +865,7 @@ class ROSConnectionStore {
   @observable systemStatusTopics = null
   @observable systemStatusTopicTypes = null
   @observable systemStatusServices = null
+  @observable systemNepiServiceRunning = false
   @observable systemHwType = null
   @observable systemHwModel = null
   @observable systemInContainer = false
@@ -943,6 +941,7 @@ class ROSConnectionStore {
         this.systemStatusTopics = message.active_topics
         this.systemStatusTopicTypes = message.active_topic_types
         this.systemStatusServices = message.active_services
+        this.systemNepiServiceRunning = message.nepi_service_running
         this.systemHwType = message.hw_type
         this.systemHwModel = message.hw_model
         this.systemInContainer = message.in_container
