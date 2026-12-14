@@ -882,7 +882,7 @@ updateMgrTimeStatusListener() {
         </Label>
 
         {recovery_addr !== '' ?
-          <Label title={"Primary IP Address:"}>
+          <Label title={"Recovery IP Address:"}>
                 <pre className="nepi-scroll-box nepi-scroll-box--line">
                   {'  ' + recovery_addr }
                 </pre>
