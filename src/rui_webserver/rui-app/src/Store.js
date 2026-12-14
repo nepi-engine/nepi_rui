@@ -200,6 +200,8 @@ class ROSConnectionStore {
       this.userRestrictions = []
       this.userRestricted = []
 
+      this.systemStatusStr = ''
+
       this.userLoginEnabled = false
       this.userLoginPasswordValid = false
       this.userLoginModeSet = false
@@ -914,6 +916,7 @@ class ROSConnectionStore {
   @observable userRestrictions = []
   @observable userRestricted = []
 
+  @observable systemStatusStr = ''
 
 
   @observable userLoginEnabled = false
@@ -1003,7 +1006,7 @@ class ROSConnectionStore {
         this.userRestrictions = message.user_restrictions
         this.userRestricted = message.user_restricted
 
-
+        this.systemStatusStr = message.system_status_str
 
 
         ///////////////////

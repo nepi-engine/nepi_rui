@@ -543,7 +543,7 @@ class SystemMgr extends Component {
         systemDefsDiskCapacityMB,
         //Unused diskUsagePercent
       } = this.props.ros
-      const netlist = systemMgrStatus.netlist_str
+      const system_status = systemMgrStatus.system_status_str
       // const { wifi_query_response } = this.props.ros
       const internet_connected = (systemMgrStatus != null) ? systemMgrStatus.internet_connected : false
       const date_time_str = (systemMgrStatus != null) ? systemMgrStatus.date_time_str : ''
@@ -625,7 +625,7 @@ class SystemMgr extends Component {
 
                 <Label title={"Network Connections"}></Label>
                 <label className="nepi-field-label" align={"left"} textAlign={"left"}>
-                  {netlist}
+                  {system_status}
                 </label> 
                                   
         </Section>
