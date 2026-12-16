@@ -364,7 +364,9 @@ updateMgrTimeStatusListener() {
                       <Label title={"Has Cuda"}>
                         <BooleanIndicator value={systemMgrStatus.has_cuda} />
                       </Label>
-
+                      <Label title={"Has Hailo"}>
+                        <BooleanIndicator value={systemMgrStatus.has_hailo} />
+                      </Label>
 
                     </Column>
                       </Columns>
@@ -820,7 +822,10 @@ updateMgrTimeStatusListener() {
     const base_namespace = this.getBaseNamespace()
     const netStatus = this.state.netStatus
     // const dhcp_enabled = (netStatus !== null)? netStatus.dhcp_enabled : false
+    const wired_interfaces = (netStatus !== null)? netStatus.available_wired_interfaces : []
+    const wired_interface = (netStatus !== null)? netStatus.selected_wired_interface : ''
     const primary_addr = (netStatus !== null)? netStatus.primary_ip_addr : ''
+    const recovery_addr = (netStatus !== null)? netStatus.recovery_ip_addr : ''
     const managed_addrs = (netStatus !== null)? netStatus.managed_ip_addrs : []
     // const dhcp_addr = (netStatus !== null)? netStatus.dhcp_ip_addr : ''
     const internet_connected = (netStatus !== null)? netStatus.internet_connected : false
@@ -832,8 +837,10 @@ updateMgrTimeStatusListener() {
     const network_view_restricted = userRestricted.indexOf('MANAGER-NETWORK-VIEW') !== -1
     const network_controls_restricted = userRestricted.indexOf('MANAGER-NETWORK-CONTROL') !== -1
 
-
-
+    const systemMgrStatus = this.props.ros.systemMgrStatus
+    const show_control = systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === true
+    const hidden = systemMgrStatus.manages_network === false || systemMgrStatus.nepi_service_running === false
+    const disabled = systemMgrStatus.manages_network === false || systemMgrStatus.nepi_service_running === false
     if (systemManagesNetwork === false || manager_running === false || network_view_restricted === true){
 
       return (
@@ -844,16 +851,44 @@ updateMgrTimeStatusListener() {
         </Columns>
       )
     }
+    else if (systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === false){
+
+      return (
+      <Section title={"Ethernet"}>
+
+        {(systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === false) ?
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
+            {'NEPI SERVICE NOT RUNNING. Start Nepi Service to enable Network Controls'}
+          </label> 
+        : null }
+
+        </Section>
+      )
+    }
     else {
     return (
       <Section title={"Ethernet"}>
 
+        {/* <Label title={"Wired Interface:"}>
+                      <pre className="nepi-scroll-box nepi-scroll-box--line">
+                        {'  ' + wired_interfaces }
+                      </pre>
+        </Label> */}
 
         <Label title={"Primary IP Address:"}>
                       <pre className="nepi-scroll-box nepi-scroll-box--line">
                         {'  ' + primary_addr }
                       </pre>
         </Label>
+
+        {recovery_addr !== '' ?
+          <Label title={"Recovery IP Address:"}>
+                <pre className="nepi-scroll-box nepi-scroll-box--line">
+                  {'  ' + recovery_addr }
+                </pre>
+          </Label>
+      
+        : null }
 
         <Label title={"IP Aliases"}>
           <pre className="nepi-scroll-box" style={{ height: "75px" }}>
@@ -870,13 +905,13 @@ updateMgrTimeStatusListener() {
               </Label>
               </Column>
           <Column>
-
-                  <ButtonMenu>
-                      <Button
-                      disabled={false}
-                      onClick={() => this.props.ros.sendTriggerMsg(base_namespace + "/connect_internet")}>{"Connect Internet"}
-                    </Button>
-                </ButtonMenu>
+                   <div hidden={hidden === true}>
+                      <ButtonMenu>
+                          <Button
+                          onClick={() => this.props.ros.sendTriggerMsg(base_namespace + "/connect_internet")}>{"Connect Internet"}
+                        </Button>
+                    </ButtonMenu>
+                  </div>
 
               </Column>
           </Columns>
@@ -906,14 +941,21 @@ updateMgrTimeStatusListener() {
 
                       <div className="nepi-divider"/>
 
+                  {show_control=== true ?
                       <Label title={"Add/Remove IP Alias"}>
-                        <Input value={ipAddrVal} onChange={ this.onIPAddrValChange} />
+              
+                        <Input value={ipAddrVal} 
+                          onChange={ this.onIPAddrValChange} />
                       </Label>
+                : null }
+
+
+                  <div hidden={hidden === true}>
                       <ButtonMenu>
                         <Button onClick={this.onAddButtonPressed}>{"Add"}</Button>
                         <Button onClick={this.onRemoveButtonPressed}>{"Remove"}</Button>
                       </ButtonMenu>
-
+                  </div>
 
 
 
@@ -976,6 +1018,7 @@ updateMgrTimeStatusListener() {
                       </Label>
                       <Label title={"TX Rate Limit (Mbps)"}>
                         <Input
+                          disabled={disabled}
                           id="txRateLimit"
                           value={((this.state.tx_bandwidth_user_editing === true) || (bandwidth_usage_query_response === null))?
                             this.state.tx_bandwidth_limit : bandwidth_usage_query_response.tx_limit_mbps}
@@ -1110,7 +1153,11 @@ updateMgrTimeStatusListener() {
     const network_view_restricted = userRestricted.indexOf('MANAGER-NETWORK-VIEW') !== -1
     const network_controls_restricted = userRestricted.indexOf('MANAGER-NETWORK-CONTROL') !== -1
 
-
+    const systemMgrStatus = this.props.ros.systemMgrStatus
+    const show_control = systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === true
+    const hidden = systemMgrStatus.manages_network === false || systemMgrStatus.nepi_service_running === false
+    const disabled = systemMgrStatus.manages_network === false || systemMgrStatus.nepi_service_running === false
+   
     // Update on User Change
     var sel_wifi_ssid = 'None'
     var sel_passphrase = ''
@@ -1159,6 +1206,20 @@ updateMgrTimeStatusListener() {
       )
 
     }
+    else if (systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === false){
+
+      return (
+      <Section title={"Ethernet"}>
+
+        {(systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === false) ?
+          <label className="nepi-field-label" align={"left"} textAlign={"left"}>
+            {'NEPI SERVICE NOT RUNNING. Start Nepi Service to enable Network Controls'}
+          </label> 
+        : null }
+
+        </Section>
+      )
+    }
     else {
     
         return (
@@ -1170,11 +1231,17 @@ updateMgrTimeStatusListener() {
 
             <div hidden={ network_controls_restricted === true }> 
 
+          {(systemMgrStatus.manages_network === true && systemMgrStatus.nepi_service_running === false) ?
+            <label className="nepi-field-label" align={"left"} textAlign={"left"}>
+              {'NEPI SERVICE NOT RUNNING. Start Nepi Service to enable Network Controls'}
+            </label> 
+          : null }
+
             <div className="nepi-divider"/>
 
                 <Columns>
                     <Column>
-                    <div hidden={clock_skewed === false && wifi_enabled === true}> 
+                    <div hidden={clock_skewed === false && wifi_enabled === true && hidden === false}> 
 
                         <pre className="nepi-scroll-box nepi-scroll-box--line nepi-warning-text">
                             {message}
@@ -1188,12 +1255,15 @@ updateMgrTimeStatusListener() {
 
                   <Columns>
                     <Column>
+                    
                       <Label title={"WiFi Enable"}>
                         <AsyncToggle
+                          disabled={disabled}
                           checked={wifi_enabled}
                           onClick= {onToggleWifiClientEnabled}
                         />
                       </Label>
+                   
 
                     </Column>
                     <Column>
@@ -1211,6 +1281,7 @@ updateMgrTimeStatusListener() {
 
                         <Label title={"Selected Network"} >
                           <Select
+                            disabled={disabled}
                             onChange={this.onWifiNetworkSelected}
                             value={sel_wifi_ssid}
                           >
@@ -1228,6 +1299,7 @@ updateMgrTimeStatusListener() {
 
                         <Label title={"Passphrase"} >
                           <Input 
+                            disabled={disabled}
                             id={"wifi_client_passphrase_textbox"}
                             type={"password"}
                             value={sel_passphrase}
@@ -1236,7 +1308,10 @@ updateMgrTimeStatusListener() {
                         </Label>
 
                         <ButtonMenu>
-                        <Button onClick={this.onConnectClientWifiButton}>{"Connect"}</Button>
+                        
+                        <Button 
+                          disabled={disabled}
+                          onClick={this.onConnectClientWifiButton}>{"Connect"}</Button>
                         </ButtonMenu>
 
 

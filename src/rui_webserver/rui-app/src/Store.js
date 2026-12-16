@@ -157,10 +157,7 @@ class ROSConnectionStore {
       this.systemStatusTopics = null
       this.systemStatusTopicTypes = null
       this.systemStatusServices = null
-
-      this.systemHwType = null
-      this.systemHwModel = null
-      this.systemInContainer = false
+      this.systemNepiServiceRunning = false
       this.systemManagesSSH = false
       this.systemManagesSHARE = false
       this.systemManagesTime = false
@@ -202,6 +199,8 @@ class ROSConnectionStore {
       this.userRestrictionOptions = []
       this.userRestrictions = []
       this.userRestricted = []
+
+      this.systemStatusStr = ''
 
       this.userLoginEnabled = false
       this.userLoginPasswordValid = false
@@ -868,6 +867,7 @@ class ROSConnectionStore {
   @observable systemStatusTopics = null
   @observable systemStatusTopicTypes = null
   @observable systemStatusServices = null
+  @observable systemNepiServiceRunning = false
   @observable systemHwType = null
   @observable systemHwModel = null
   @observable systemInContainer = false
@@ -916,6 +916,7 @@ class ROSConnectionStore {
   @observable userRestrictions = []
   @observable userRestricted = []
 
+  @observable systemStatusStr = ''
 
 
   @observable userLoginEnabled = false
@@ -943,6 +944,7 @@ class ROSConnectionStore {
         this.systemStatusTopics = message.active_topics
         this.systemStatusTopicTypes = message.active_topic_types
         this.systemStatusServices = message.active_services
+        this.systemNepiServiceRunning = message.nepi_service_running
         this.systemHwType = message.hw_type
         this.systemHwModel = message.hw_model
         this.systemInContainer = message.in_container
@@ -1004,7 +1006,7 @@ class ROSConnectionStore {
         this.userRestrictions = message.user_restrictions
         this.userRestricted = message.user_restricted
 
-
+        this.systemStatusStr = message.system_status_str
 
 
         ///////////////////

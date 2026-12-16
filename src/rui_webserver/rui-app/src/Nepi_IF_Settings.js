@@ -62,8 +62,7 @@ class Nepi_IF_Settings extends Component {
       status_msg: null,
 
       show_controls: (this.props.show_controls !== undefined) ? this.props.show_controls : true,
-
-      selectedSettingName: "",
+      selectedSettingName: (this.props.selected_setting !== undefined) ? this.props.selected_setting : '',
       selectedSettingInput: "",
 
       settingsListener: null,
@@ -78,6 +77,7 @@ class Nepi_IF_Settings extends Component {
     this.getSelectedSettingName = this.getSelectedSettingName.bind(this)
 
     this.getSettingNames = this.getSettingNames.bind(this)
+    this.getEnabledSettingNames = this.getEnabledSettingNames.bind(this)
     this.getSettingIndex = this.getSettingIndex.bind(this)
     this.getSettingType = this.getSettingType.bind(this)
     this.getSettingMsg = this.getSettingMsg.bind(this)
@@ -205,20 +205,38 @@ class Nepi_IF_Settings extends Component {
     return names.indexOf(name)
   }
 
-    getSettingNames() {
+  getSettingNames() {
     const status_msg = this.getStatusMsg()
     if (status_msg == null) { return [] }
     const names = status_msg.controls_name_list || []
     const msgs = status_msg.controls_msg_list || []
-    // Hidden settings are not offered in the selector.
+    const show_disabled = (this.props.show_disabled !== undefined) ? this.props.show_disabled : true
+    // Hidden and Disabled settings are not offered in the selector.
     var shown = []
+    var msg = null
     for (let i = 0; i < names.length; i++) {
-      if (msgs[i] != null && msgs[i].hidden === true) { continue }
+      msg = msgs[i]
+      if (msg.display_hidden || (msg.display_disabled && show_disabled === false)) { continue }
       shown.push(names[i])
     }
     return shown
   }
 
+  getEnabledSettingNames() {
+    const status_msg = this.getStatusMsg()
+    if (status_msg == null) { return [] }
+    const names = status_msg.controls_name_list || []
+    const msgs = status_msg.controls_msg_list || []
+    // Hidden and Disabled settings are not offered in the selector.
+    var shown = []
+    var msg = null
+    for (let i = 0; i < names.length; i++) {
+      msg = msgs[i]
+      if (msg.display_hidden || msg.display_disabled) { continue }
+      shown.push(names[i])
+    }
+    return shown
+  }
 
   getSettingType(name) {
     const status_msg = this.getStatusMsg()
@@ -280,10 +298,43 @@ class Nepi_IF_Settings extends Component {
     const names = this.getSettingNames()
     var settingsStrList = []
     var sortedStrList = ["None"]
+    const show_disabled = (this.props.show_disabled !== undefined) ? this.props.show_disabled : true
+    const sort_list = (this.props.sort_list !== undefined) ? this.props.sort_list : true
+    var msg = null
+    var hidden = false
     for (let ind = 0; ind < names.length; ind++){
-      settingsStrList.push(names[ind] + ": " + this.getSettingValueString(names[ind]))
+      msg = this.getSettingMsg(names[ind])
+      hidden = msg.display_hidden || (msg.display_disabled && show_disabled === false)
+      if (hidden === false) {
+        settingsStrList.push(names[ind] + ": " + this.getSettingValueString(names[ind]))
+      }
     }
-    if (settingsStrList.length > 0){
+    sortedStrList = settingsStrList
+    if (settingsStrList.length > 0 && sort_list === true){
+      sortedStrList = settingsStrList.sort()
+    }
+    for (let ind = 0; ind < sortedStrList.length; ind++){
+      sortedStrList[ind] = sortedStrList[ind] + "\n"
+    }
+    return sortedStrList.join("")
+  }
+
+  getEnabledSettingsAsString() {
+    const names = this.getEnabledSettingNames()
+    const sort_list = (this.props.sort_list !== undefined) ? this.props.sort_list : true
+    var settingsStrList = []
+    var sortedStrList = ["None"]
+    var msg = null
+    var hidden = false
+    for (let ind = 0; ind < names.length; ind++){
+      msg = this.getSettingMsg(names[ind])
+      hidden = msg.display_hidden || msg.display_disabled
+      if (hidden === false) {
+        settingsStrList.push(names[ind] + ": " + this.getSettingValueString(names[ind]))
+      }
+    }
+    sortedStrList = settingsStrList
+    if (settingsStrList.length > 0 && sort_list === true){
       sortedStrList = settingsStrList.sort()
     }
     for (let ind = 0; ind < sortedStrList.length; ind++){
@@ -295,10 +346,12 @@ class Nepi_IF_Settings extends Component {
   getSortedStrList(strList){
     var copiedStrList = []
     var sortedStrList = []
+    const sort_list = (this.props.sort_list !== undefined) ? this.props.sort_list : true
     for (let ind = 0; ind < strList.length; ind++){
       copiedStrList.push(strList[ind])
     }
-    if (copiedStrList.length > 0){
+    sortedStrList = copiedStrList
+    if (copiedStrList.length > 0 && sort_list === true){
       sortedStrList = copiedStrList.sort()
     }
     return sortedStrList
@@ -306,7 +359,7 @@ class Nepi_IF_Settings extends Component {
 
   renderSettings() {
 
-    const settingNamesOrdered = this.getSortedStrList(this.getSettingNames())
+    const settingNamesOrdered = this.getSortedStrList(this.getEnabledSettingNames())
     const settingsHeight = settingNamesOrdered.length * 25
     const settingsHeightStr = settingsHeight.toString() + 'px'
 
