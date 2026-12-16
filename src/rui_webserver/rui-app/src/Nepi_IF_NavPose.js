@@ -50,7 +50,6 @@ class NepiIFNavPose extends Component {
       statusListener: null,
       status_msg: null,
 
-      dataListener: null,
       navpose_msg: null,
 
       navpose_msg: null,
@@ -70,9 +69,7 @@ class NepiIFNavPose extends Component {
     this.updateStatusListener = this.updateStatusListener.bind(this)
     this.statusListener = this.statusListener.bind(this)
 
-    this.updateDataListener = this.updateDataListener.bind(this)
-    this.dataListener = this.dataListener.bind(this)
-
+    this.updateData = this.updateData.bind(this)
     this.renderData = this.renderData.bind(this)
 
     this.sendNavposeUpdateMessage = this.sendNavposeUpdateMessage.bind(this)
@@ -91,12 +88,78 @@ class NepiIFNavPose extends Component {
         status_msg: message, 
         connected: true
       })
+    this.updateData(message)
     
     }
   }
 
-  dataListener(message) {
+  updateStatusListener(navposeNamespace) {
+    if (this.state.statusListener != null) {
+      this.state.statusListener.unsubscribe()
+      this.setState({statusListener: null, 
+                    status_msg: null, 
+                    navpose_msg: null, 
+                    navpose_msg: null,
+                    navpose_times: null,
+                    connected: false})
+    }
+    if (this.state.statusListener !== 'None') {
+        const statusListener = this.props.ros.setupStatusListener(
+          navposeNamespace + '/status',
+          "nepi_interfaces/NavPoseStatus",
+          this.statusListener 
+        )
+      this.setState({ 
+        statusListener: statusListener,
+      })
+    }
+ 
+  }
 
+
+
+
+    componentDidMount() {
+      this.setState({needs_update: true, data_needs_update: true})
+    }
+
+
+  // Lifecycle method called when compnent updates.
+  // Used to track changes in the topic
+  componentDidUpdate(prevProps, prevState, snapshot) {
+    const navpose_msg = (this.props.navpose_msg !== undefined) ? this.props.navpose_msg : null
+    const navposeNamespace = (this.props.navposeNamespace !== undefined && this.props.navposeNamespace !== '' && this.props.navposeNamespace !== 'None' && this.props.navposeNamespace !== null) ? 
+                             this.props.navposeNamespace : this.state.navposeNamespace
+    if (this.state.navposeNamespace !== navposeNamespace){
+        this.setState({
+          navposeNamespace: navposeNamespace,
+        })
+
+        if (navpose_msg == null){
+          this.updateStatusListener(navposeNamespace)
+        } 
+    } 
+
+  }
+  
+
+  
+  // Lifecycle method called just before the component umounts.
+  // Used to unsubscribe to StatusNPX message
+  componentWillUnmount() {
+    if (this.state.statusListener) {
+      this.state.statusListener.unsubscribe()
+      this.setState({navpose_msg: null, data_needs_update: false})
+    }
+   
+  }
+
+
+
+
+  updateData(status_message) {
+
+    const message = status_message.navpose_msg
 
     const last_navpose_msg = this.state.navpose_msg
     
@@ -205,92 +268,6 @@ class NepiIFNavPose extends Component {
       })
 
   }
-
-  updateStatusListener(navposeNamespace) {
-    if (this.state.statusListener != null) {
-      this.state.statusListener.unsubscribe()
-      this.setState({statusListener: null, 
-                    status_msg: null, 
-                    navpose_msg: null, 
-                    navpose_msg: null,
-                    navpose_times: null,
-                    connected: false})
-    }
-    if (this.state.statusListener !== 'None') {
-        const statusListener = this.props.ros.setupStatusListener(
-          navposeNamespace + '/status',
-          "nepi_interfaces/NavPoseStatus",
-          this.statusListener 
-        )
-      this.setState({ 
-        statusListener: statusListener,
-      })
-    }
- 
-  }
-
-
-
-  updateDataListener(navposeNamespace) {
-    if (this.state.dataListener != null) {
-      this.state.dataListener.unsubscribe()
-      this.setState({dataListener: null, navpose_msg: null, 
-                    navpose_msg: null, data_needs_update: false})
-    }
-    if (this.state.dataListener !== 'None') {
-        const dataListener = this.props.ros.setupDataListener(
-            navposeNamespace,
-            "nepi_interfaces/NavPose",
-            this.dataListener 
-          )
-        this.setState({ 
-          dataListener: dataListener,
-        })
-    }
- 
-  }
-
-    componentDidMount() {
-      this.setState({needs_update: true, data_needs_update: true})
-    }
-
-
-  // Lifecycle method called when compnent updates.
-  // Used to track changes in the topic
-  componentDidUpdate(prevProps, prevState, snapshot) {
-    const navpose_msg = (this.props.navpose_msg !== undefined) ? this.props.navpose_msg : null
-    const navposeNamespace = (this.props.navposeNamespace !== undefined && this.props.navposeNamespace !== '' && this.props.navposeNamespace !== 'None' && this.props.navposeNamespace !== null) ? 
-                             this.props.navposeNamespace : this.state.navposeNamespace
-    if (this.state.navposeNamespace !== navposeNamespace){
-        this.setState({
-          navposeNamespace: navposeNamespace,
-        })
-
-        if (navpose_msg == null){
-          this.updateStatusListener(navposeNamespace)
-          this.updateDataListener(navposeNamespace)
-        } 
-    } 
-
-  }
-  
-
-  
-  // Lifecycle method called just before the component umounts.
-  // Used to unsubscribe to StatusNPX message
-  componentWillUnmount() {
-    if (this.state.statusListener) {
-      this.state.statusListener.unsubscribe()
-    }
-    if (this.state.dataListener != null) {
-      this.state.dataListener.unsubscribe()
-      this.setState({dataListener: null, navpose_msg: null, 
-                    navpose_msg: null, data_needs_update: false})
-    }
-  }
-
-
-
 
 
   sendNavposeUpdateMessage(navpose_msg){

@@ -452,6 +452,14 @@ import NepiIFSettings from "./Nepi_IF_Settings"
 
                         
 
+                        <Label title="Filter Driver List">
+                            <Select onChange={this.onChangetypeSelection}
+                            id="DrvtypeSelector"
+                            value={this.state.selected_type}>
+                            {drv_type_options}
+                            </Select>
+                        </Label>
+                        
                         <label className="nepi-field-label" align={"left"} textAlign={"left"}>
                           {"Select Driver"}
                         </label>
@@ -498,13 +506,6 @@ import NepiIFSettings from "./Nepi_IF_Settings"
                         </AsyncToggle>
                         </Label>
 
-                        <Label title="Filter Driver List">
-                            <Select onChange={this.onChangetypeSelection}
-                            id="DrvtypeSelector"
-                            value={this.state.selected_type}>
-                            {drv_type_options}
-                            </Select>
-                        </Label>
 
                 </Column>
                 <Column>

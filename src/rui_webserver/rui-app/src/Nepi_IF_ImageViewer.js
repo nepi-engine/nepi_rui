@@ -331,10 +331,10 @@ class Nepi_IF_ImageViewer extends Component {
     // as they do before any status arrives. An unknown type (the topic list
     // has not caught up yet) keeps the ImageStatus subscribe.
     if (status_topic !== 'None' && status_topic !== 'None Available' && status_topic != null ){
-      const status_type = this.getTopicType(status_topic + '/status')
+      const status_type = this.getTopicType(status_topic + '/status_throttled')
       if (status_type === null || status_type === "nepi_interfaces/ImageStatus") {
         var status_listenter = this.props.ros.setupStatusListener(
-              status_topic + '/status',
+              status_topic + '/status_throttled',
               "nepi_interfaces/ImageStatus",
               this.statusListener
             )

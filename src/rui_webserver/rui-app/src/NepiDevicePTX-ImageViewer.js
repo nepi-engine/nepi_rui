@@ -135,7 +135,7 @@ componentDidUpdate(prevProps, prevState, snapshot) {
 
     const use_images_selector = (this.props.use_images_selector !== undefined) ? this.props.use_images_selector : false
     const show_save_controls = (this.props.show_save_controls !== undefined) ? this.props.show_save_controls : false
-    const show_image_controls = (this.props.show_image_controls !== undefined) ? this.props.show_image_controls : false
+    const show_image_controls = (this.props.show_image_controls !== undefined) ? this.props.show_image_controls : true
     const mouse_event_topic = (this.props.mouse_event_topic !== undefined) ? this.props.mouse_event_topic : null
 
 

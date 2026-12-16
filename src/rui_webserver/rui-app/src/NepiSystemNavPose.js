@@ -79,10 +79,6 @@ class NavPoseMgr extends Component {
       selected_frame_rate: 0.0,
 
       show_fixed: false,
-      show_init: false,
-      show_update: false,
-      show_replace: false,
-      show_offset: false,
 
       show_edit_frames: false,
       edit_frame_rate: 0.0,
