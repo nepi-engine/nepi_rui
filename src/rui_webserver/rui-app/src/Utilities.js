@@ -604,7 +604,8 @@ export function onEnterSendUpdateIntValue(event, namespace, name, name2 = '', na
     if (!isNaN(value)){
       sendUpdateIntMsg(namespace,name,value,name2,name3)
     }
-    document.getElementById(event.target.id).style.color = Styles.vars.colors.black
+    document.getElementById(event.target.id).style.color = Styles.vars.color.inputText
+    document.getElementById(event.target.id).style.borderColor = ""
   }
 }
 
