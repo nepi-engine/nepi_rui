@@ -72,7 +72,6 @@ class NepiIFNavPose extends Component {
     this.updateData = this.updateData.bind(this)
     this.renderData = this.renderData.bind(this)
 
-    this.sendNavposeUpdateMessage = this.sendNavposeUpdateMessage.bind(this)
     this.sendNavposeClearMessage = this.sendNavposeClearMessage.bind(this)
 
     this.onUpdateInputNavposeValue = this.onUpdateInputNavposeValue.bind(this)
@@ -83,14 +82,20 @@ class NepiIFNavPose extends Component {
   // Callback for handling ROS StatusNPX messages
   statusListener(message) {
 
-    if (message.navpose_topic === this.state.navposeNamespace) {
-      this.setState({
-        status_msg: message, 
-        connected: true
-      })
-    this.updateData(message)
+    // if (message.navpose_topic === this.state.navposeNamespace) {
+    //   this.setState({
+    //     status_msg: message, 
+    //     connected: true
+    //   })
+    // this.updateData(message)
     
-    }
+    // }
+    this.setState({
+      status_msg: message, 
+      connected: true
+    })
+    this.updateData(message)
+
   }
 
   updateStatusListener(navposeNamespace) {

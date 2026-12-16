@@ -419,6 +419,7 @@ class NepiIFConnectNavPose extends Component {
               navposeNamespace={navpose_topic}
               read_only={true}
               show_line={false}
+              show_save={false}
               make_section={false}
             />
 
