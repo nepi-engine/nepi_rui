@@ -401,7 +401,7 @@ class NavPoseMgr extends Component {
   
 
               <NepiIFNavPose
-                navposeNamespace={this.state.selected_frame_topic + '/navpose_fixed'}
+                navposeNamespace={this.state.selected_frame_topic + '/fixed/navpose'}
                 title={"Init Fixed Data"}
                 make_section={false}
                 update_namespace={this.getMgrNamespace() + '/set_frame_fixed_navpose'}
