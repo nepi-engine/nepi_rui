@@ -2442,8 +2442,7 @@ class Nepi_IF_ImageViewer extends Component {
                 </Column>
               </Columns>
 
-              <div hidden={crosshairs_enabled === false}>
-
+           
                 <Columns>
                 <Column>
 
@@ -2552,7 +2551,7 @@ class Nepi_IF_ImageViewer extends Component {
                 </Column>
               </Columns>
                 
-               </div>
+    
 
                 
 
@@ -2621,7 +2620,6 @@ class Nepi_IF_ImageViewer extends Component {
                 </Column>
               </Columns>
 
-              <div hidden={targets_enabled === false}>
 
                 <Columns>
                 <Column>
@@ -2731,8 +2729,6 @@ class Nepi_IF_ImageViewer extends Component {
                 </Column>
               </Columns>
                 
-              </div>
-
 
                 
 

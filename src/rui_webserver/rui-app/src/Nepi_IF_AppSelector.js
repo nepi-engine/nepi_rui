@@ -710,24 +710,7 @@ class NepiIFAppSelector extends Component {
         if (restricted.indexOf('MANAGER-DEVICE-VIEW') === -1) { 
             items.push(<Option value={'Device Manager'}>{'Device Manager'}</Option>)
         }   
-        
-        if (restricted.indexOf('MANAGER-NEPI-VIEW') === -1) { 
-            items.push(<Option value={'NEPI Manager'}>{'NEPI Manager'}</Option>)
-        }   
-
-        if (restricted.indexOf('MANAGER-SYSTEM-VIEW') === -1) { 
-            items.push(<Option value={'System Manager'}>{'System Manager'}</Option>)
-        }   
-
-        if (restricted.indexOf('MANAGER-DATA-VIEW') === -1) { 
-          items.push(<Option value={"Data Manager"}>{"Data Manager"}</Option>)
-        }
-
-        if (restricted.indexOf('MANAGER-SOFTWARE-VIEW') === -1 && managers_running.indexOf('MANAGER-SOFTWARE') !== -1 ) {
-            items.push(<Option value={'Software Manager'}>{'Software Manager'}</Option>)
-        }        
-        
-
+               
         if (restricted.indexOf('MANAGER-NAVPOSE-VIEW') === -1 && managers_running.indexOf('MANAGER-NAVPOSE') !== -1 ) {
             items.push(<Option value={"NavPose Manager"}>{"NavPose Manager"}</Option>)
         }
@@ -761,6 +744,22 @@ class NepiIFAppSelector extends Component {
         if (activeModelTypes.indexOf('orientation') !== -1 && restricted.indexOf('MANAGER-AI-ORIENTATION-VIEW') === -1){
           items.push(<Option value={'AI Orienation'}>{'AI Orienation'}</Option>)
         }        
+
+        if (restricted.indexOf('MANAGER-DATA-VIEW') === -1) { 
+          items.push(<Option value={"Data Manager"}>{"Data Manager"}</Option>)
+        }
+
+        if (restricted.indexOf('MANAGER-SOFTWARE-VIEW') === -1 && managers_running.indexOf('MANAGER-SOFTWARE') !== -1 ) {
+            items.push(<Option value={'Software Manager'}>{'Software Manager'}</Option>)
+        }        
+
+        if (restricted.indexOf('MANAGER-NEPI-VIEW') === -1) { 
+            items.push(<Option value={'NEPI Manager'}>{'NEPI Manager'}</Option>)
+        }   
+
+        if (restricted.indexOf('MANAGER-SYSTEM-VIEW') === -1) { 
+            items.push(<Option value={'System Manager'}>{'System Manager'}</Option>)
+        }   
 
 
         }   
