@@ -1389,7 +1389,7 @@ updateMgrTimeStatusListener() {
           {<NepiIFAdmin
               title={"Advanced Settings"}
               show_advanced_option={false}
-              show_admin_user_restrict={true}
+              show_admin_deploy_restrict={true}
               make_section={true}
         />}
         </Column>

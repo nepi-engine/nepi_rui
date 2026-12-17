@@ -31,9 +31,11 @@ import HorizontalDivider from "./HorizontalDivider"
 
 import Background from "./Background"
 
-import MainMenuDevelop from "./MainMenuDevelop"
-import MainMenuDeploy from "./MainMenuDeploy"
 
+
+import MainMenuDeploy from "./MainMenuDeploy"
+import MainMenuSetup from "./MainMenuSetup"
+import MainMenuDevelop from "./MainMenuDevelop"
 // Imported last, so the stylesheets it brings in keep their place in the
 // bundle: all but its own StyleGuide.css are imported by the pages above.
 import StyleGuide from "./StyleGuide"
@@ -85,17 +87,24 @@ class App extends Component {
       </Page>
       )
     }
-    else if (systemRunMode === 'deploy'){
+    else if (systemRunMode === 'develop'){
       return (
       <React.Fragment>
-        <MainMenuDeploy/>
+        <MainMenuDevelop/>
+      </React.Fragment>
+      )
+    }
+    else if (systemRunMode === 'setup'){
+      return (
+      <React.Fragment>
+        <MainMenuSetup/>
       </React.Fragment>
       )
     }
     else {
       return (
       <React.Fragment>
-        <MainMenuDevelop/>
+        <MainMenuDeploy/>
       </React.Fragment>
       )
     }

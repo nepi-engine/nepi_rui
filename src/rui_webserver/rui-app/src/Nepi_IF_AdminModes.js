@@ -126,7 +126,7 @@ class NepiIFAdminModes extends Component {
     const run_mode = this.props.ros.systemRunMode
     const develop_mode = run_mode === 'develop'
     const deploy_mode = run_mode === 'deploy'
-
+    const setup_mode = run_mode === 'setup'
 
     return (
 
@@ -135,7 +135,7 @@ class NepiIFAdminModes extends Component {
 
 
                 <div className="nepi-flex-row">
-                        <div style={{ width: '40%' }} >
+                        <div style={{ width: '30%' }} >
  
                                 <Label title="Develop Mode">
                                       <AsyncToggle
@@ -148,7 +148,17 @@ class NepiIFAdminModes extends Component {
                         </div>
 
 
-                        <div style={{ width: '20%' }}>
+                        <div style={{ width: '30%' }}>
+
+                              <Label title="Setup Mode">
+                                    <AsyncToggle
+                                    checked={setup_mode === true}
+                                    disbled={setup_mode === true}
+                                    onClick={() => this.sendModeSelection('setup')}>
+                                  </AsyncToggle>
+                              </Label>
+
+
                         </div>
 
             

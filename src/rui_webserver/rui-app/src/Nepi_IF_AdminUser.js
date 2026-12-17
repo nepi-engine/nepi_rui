@@ -60,19 +60,19 @@ class NepiIFAdminUser extends Component {
   sendUserRestriction(name,value,type){
     const base_namespace = this.getBaseNamespace()
     if (value === true){
-      this.props.ros.sendStringMsg(base_namespace + "/add_user_restriction", name + '-' + type)
+      this.props.ros.sendStringMsg(base_namespace + "/add_deploy_restriction", name + '-' + type)
     }
     else {
-      this.props.ros.sendStringMsg(base_namespace + "/remove_user_restriction", name + '-' + type)
+      this.props.ros.sendStringMsg(base_namespace + "/remove_deploy_restriction", name + '-' + type)
     }
   }
 
 
     
     renderAdminRestriction(name) {
-    const {userRestrictions} = this.props.ros
-    const view_restricted = userRestrictions.indexOf(name + '-VIEW') !== -1
-    const control_restricted = userRestrictions.indexOf(name + '-CONTROL') !== -1
+    const {deployRestrictions} = this.props.ros
+    const view_restricted = deployRestrictions.indexOf(name + '-VIEW') !== -1
+    const control_restricted = deployRestrictions.indexOf(name + '-CONTROL') !== -1
 
     return (
 
@@ -114,7 +114,7 @@ class NepiIFAdminUser extends Component {
 
   renderAdminUser() {
     const base_namespace = this.getBaseNamespace()
-    const restriction_options = this.props.ros.userRestrictionOptions
+    const restriction_options = this.props.ros.restrictionOptions
     const user_login_enabled = this.props.ros.userLoginEnabled
     return (
 

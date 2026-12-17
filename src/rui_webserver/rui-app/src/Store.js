@@ -196,9 +196,9 @@ class ROSConnectionStore {
       this.managers_running_list = []
 
 
-      this.userRestrictionOptions = []
-      this.userRestrictions = []
-      this.userRestricted = []
+      this.restrictionOptions = []
+      this.deployRestrictions = []
+      this.deployRestricted = []
 
       this.systemStatusStr = ''
 
@@ -912,9 +912,9 @@ class ROSConnectionStore {
   @observable systemRunModeOptions = []
   @observable systemRunMode = null
 
-  @observable userRestrictionOptions = []
-  @observable userRestrictions = []
-  @observable userRestricted = []
+  @observable restrictionOptions = []
+  @observable deployRestrictions = []
+  @observable deployRestricted = []
 
   @observable systemStatusStr = ''
 
@@ -1002,11 +1002,11 @@ class ROSConnectionStore {
         this.userLoginPasswordValid=message.user_login_password_valid
         this.userLoginModeSet = message.user_login_mode_set
 
-        this.userRestrictionOptions = message.user_restriction_options
-        this.userRestrictions = message.user_restrictions
+        this.restrictionOptions = message.restriction_options
+        this.setupRestrictions = message.setup_restrictions
+        this.deployRestrictions = message.deploy_restrictions
         this.userRestricted = message.user_restricted
 
-        this.systemStatusStr = message.system_status_str
 
 
         ///////////////////
