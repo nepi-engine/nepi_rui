@@ -711,22 +711,21 @@ class NepiIFAppSelector extends Component {
             items.push(<Option value={'Device Manager'}>{'Device Manager'}</Option>)
         }   
                
-        if (restricted.indexOf('MANAGER-NAVPOSE-VIEW') === -1 && managers_running.indexOf('MANAGER-NAVPOSE') !== -1 ) {
-            items.push(<Option value={"NavPose Manager"}>{"NavPose Manager"}</Option>)
-        }
 
 
         if (restricted.indexOf('MANAGER-DRIVERS-VIEW') === -1 && managers_running.indexOf('MANAGER-DRIVERS') !== -1 ) {
             items.push(<Option value={'Drivers Manager'}>{'Drivers Manager'}</Option>)
         }   
-        
+
+        if (restricted.indexOf('MANAGER-NAVPOSE-VIEW') === -1 && managers_running.indexOf('MANAGER-NAVPOSE') !== -1 ) {
+            items.push(<Option value={"NavPose Manager"}>{"NavPose Manager"}</Option>)
+        }
+
         if (restricted.indexOf('MANAGER-APPS-VIEW') === -1 && managers_running.indexOf('MANAGER-APPS') !== -1 ) {
            items.push(<Option value={'Apps Manager'}>{'Apps Manager'}</Option>)
         }   
 
-        if (restricted.indexOf('MANAGER-SCRIPTS-VIEW') === -1 && managers_running.indexOf('MANAGER-SCRIPTS') !== -1 ) {
-           items.push(<Option value={'Scripts Mgr'}>{'Scripts Manager'}</Option>)
-        }
+   
         
         if (restricted.indexOf('MANAGER-AI_MODELS-VIEW') === -1 && managers_running.indexOf('MANAGER-AI-MODELS') !== -1 ) {
            items.push(<Option value={'AI Model Manager'}>{'AI Model Manager'}</Option>)
@@ -747,6 +746,10 @@ class NepiIFAppSelector extends Component {
 
         if (restricted.indexOf('MANAGER-DATA-VIEW') === -1) { 
           items.push(<Option value={"Data Manager"}>{"Data Manager"}</Option>)
+        }
+
+             if (restricted.indexOf('MANAGER-SCRIPTS-VIEW') === -1 && managers_running.indexOf('MANAGER-SCRIPTS') !== -1 ) {
+           items.push(<Option value={'Scripts Mgr'}>{'Scripts Manager'}</Option>)
         }
 
         if (restricted.indexOf('MANAGER-SOFTWARE-VIEW') === -1 && managers_running.indexOf('MANAGER-SOFTWARE') !== -1 ) {

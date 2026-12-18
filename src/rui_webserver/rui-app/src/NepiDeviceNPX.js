@@ -31,7 +31,6 @@ import NepiIFNavPose from "./Nepi_IF_NavPose"
 
 
 import NepiIFSaveData from "./Nepi_IF_SaveData"
-import NepiIFConnectNavPose from "./Nepi_IF_ConnectNavPose"
 import NepiIFSettings from "./Nepi_IF_Settings"
 import NepiIFMessages from "./Nepi_IF_Messages"
 
