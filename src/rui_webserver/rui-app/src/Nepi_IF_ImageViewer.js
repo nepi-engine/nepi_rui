@@ -151,7 +151,13 @@ class Nepi_IF_ImageViewer extends Component {
     this.mouseDownEvent = this.mouseDownEvent.bind(this)
     this.mouseDragEvent = this.mouseDragEvent.bind(this)
     this.mouseUpEvent = this.mouseUpEvent.bind(this)
+    this.windowMouseUpEvent = this.windowMouseUpEvent.bind(this)
     this.mouseScrollEvent = this.mouseScrollEvent.bind(this)
+    this.endTargetDrag = this.endTargetDrag.bind(this)
+
+    // The drag shaping a target, {namespace, window}, from its first drag event until the
+    // mouse is released anywhere (see endTargetDrag); null when no such drag is on
+    this.target_drag = null
 
     this.sendImageMouseEventMsg = this.sendImageMouseEventMsg.bind(this)
 
@@ -379,6 +385,7 @@ class Nepi_IF_ImageViewer extends Component {
   }
 
   componentWillUnmount() {
+    window.removeEventListener('mouseup', this.windowMouseUpEvent)
     this.setState({ shouldUpdate: false })
     if (this.image) {
       this.image.src = null
@@ -394,6 +401,7 @@ class Nepi_IF_ImageViewer extends Component {
   componentDidMount() {
     this.updateImageSource()
     this.updateStatusListener()
+    window.addEventListener('mouseup', this.windowMouseUpEvent)
   }
 
 
@@ -637,13 +645,46 @@ class Nepi_IF_ImageViewer extends Component {
                                                       this.state.status_msg
                                                       )
             }
+              this.target_drag = (drag_targets_enabled === true) ? {namespace: drag_namespace, window: {x_min: x1, x_max: x2, y_min: y1, y_max: y2}} : null
           }
       }
     }
   }
 
+  // Ends a drag that shaped a target with the window event a zoom drag ends with. With drag
+  // targets on, the image IF takes it as the release, never as a zoom: it drops the drag box
+  // a crosshair or reticle drag shows, and the next drag makes a new target.
+  endTargetDrag(){
+      const target_drag = this.target_drag
+      this.target_drag = null
+      if (target_drag != null && this.state.status_msg != null){
+        this.sendImageMouseEventMsg(target_drag.namespace,
+                                    this.state.image_topic,
+                                    this.state.image_index,
+                                    null,
+                                    null,
+                                    null,
+                                    target_drag.window,
+                                    this.state.status_msg
+                                    )
+      }
+  }
+
+  // A release outside the canvas never reaches mouseUpEvent. End the drag here too, so a
+  // target drag's box goes away and a later move over the image does not go on dragging.
+  windowMouseUpEvent(event){
+      if (this.canvas != null && event.target === this.canvas){
+        return
+      }
+      if (this.target_drag != null || this.state.mouse_drag === true){
+        this.endTargetDrag()
+        this.setState({pixel: null, mouse_drag: false})
+      }
+  }
+
   mouseUpEvent(canvas,event){
       // const {sendImagePixelMsg, sendImageWindowMsg} = this.props.ros
+      this.endTargetDrag()
       var namespace = (this.props.mouse_event_topic !== undefined && this.props.mouse_event_topic != null) ? this.props.mouse_event_topic : this.state.image_topic + '/mouse_event'
       if (namespace === 'None Available') {
           namespace = 'None'
@@ -2269,7 +2310,8 @@ class Nepi_IF_ImageViewer extends Component {
 
   // Targets menu: one style lit at a time, like the Config/Render/NavPose/Overlays bar.
   // The lit style is what a click or drag adds; targets of every style stay drawn.
-  // Controls shows the selected style's settings, which restyle its targets at once.
+  // Controls shows the selected style's settings. Like the lock frame, a change applies
+  // only to targets made after it: each target keeps the settings it was made with.
   renderTargetsControls() {
     const { sendTriggerMsg, sendBoolMsg, sendStringMsg } = this.props.ros
     const namespace = this.state.image_topic
