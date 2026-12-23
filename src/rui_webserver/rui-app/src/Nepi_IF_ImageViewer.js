@@ -95,6 +95,7 @@ class Nepi_IF_ImageViewer extends Component {
       has_navpose: false,
       show_navpose: false,
       selected_control: 'NONE',
+      show_targets_controls: false,
       hasInitialized: false,
       shouldUpdate: true,
       streamWidth: null,
@@ -142,7 +143,6 @@ class Nepi_IF_ImageViewer extends Component {
     this.renderAspectControls = this.renderAspectControls.bind(this)
     this.renderORControls = this.renderORControls.bind(this)
     this.renderTextControls = this.renderTextControls.bind(this)
-    this.renderCrosshairsControls = this.renderCrosshairsControls.bind(this)
     this.renderTargetsControls = this.renderTargetsControls.bind(this)
 
     this.renderStats = this.renderStats.bind(this)
@@ -200,77 +200,6 @@ class Nepi_IF_ImageViewer extends Component {
   }
 
 
-  // onChangeNavposeFrame(event) {
-  //   const frame = event.target.value
-  //   this.setState({ selected_frame: frame })
-  //   const tf = this.state.transform_topic
-  //   if (tf !== undefined && tf !== '' && tf !== 'None') {
-  //     this.props.ros.sendStringMsg(tf + '/set_source_ref', frame)
-  //   }
-  // }
-
-  // // Renders the NavPose Data section: a reference-frame selector (navpose manager
-  // // frames), the selected frame's NavPose readout, and the camera mount transform.
-  // renderNavPoseSection() {
-  //   const { navpose_frames, navpose_frames_topics } = this.props.ros
-  //   const nav_frames = navpose_frames || []
-  //   const nav_frame_topics = navpose_frames_topics || []
-  //   var sel_frame = this.state.selected_frame
-  //   if ((sel_frame === 'None' || sel_frame === '' || nav_frames.indexOf(sel_frame) === -1) && nav_frames.length > 0) {
-  //     sel_frame = nav_frames[0]
-  //   }
-  //   const sel_idx = nav_frames.indexOf(sel_frame)
-  //   var navpose_ns = this.state.navpose_topic
-  //   if ((navpose_ns == null || navpose_ns === '' || navpose_ns === 'None') && sel_idx >= 0 && nav_frame_topics[sel_idx]) {
-  //     navpose_ns = nav_frame_topics[sel_idx] + '/navpose'
-  //   }
-  //   const transform_topic = this.state.transform_topic
-  //   const has_transform = (transform_topic !== undefined && transform_topic !== '' && transform_topic !== 'None')
-  //   // Transformed navpose is published at <idx_ns>/navpose (reference navpose + mount transform)
-  //   var transformed_ns = ''
-  //   const tf_suffix = '/navpose_frame_transform'
-  //   if (has_transform === true && transform_topic.endsWith(tf_suffix)) {
-  //     transformed_ns = transform_topic.slice(0, transform_topic.length - tf_suffix.length) + '/navpose'
-  //   }
-  //   // Always display the camera's navpose (reference navpose + mount transform), published
-  //   // at <idx_ns>/navpose. Fall back to the raw reference-frame navpose only if this device
-  //   // has no mount transform (transformed_ns unavailable).
-  //   const navpose_display_ns = transformed_ns !== '' ? transformed_ns : navpose_ns
-  //   return (
-  //     <React.Fragment>
-
-  //     <div style={{ borderTop: "1px solid #ffffff", marginTop: Styles.vars.spacing.medium, marginBottom: Styles.vars.spacing.xs }}/>
-
-  //       {(nav_frames.length > 0) ?
-  //       <Label title={"Reference Frame"}>
-  //         <Select value={sel_frame} onChange={this.onChangeNavposeFrame}>
-  //           {nav_frames.map((f, i) => <Option key={i} value={f}>{f}</Option>)}
-  //         </Select>
-  //       </Label>
-  //       : null }
-
-  //       <NepiIFNavPose
-  //         navposeNamespace={navpose_display_ns}
-  //         title={"NavPose Data"}
-  //         show_line={false}
-  //         read_only={true}
-  //         make_section={false}
-  //       />
-
-  //       {(has_transform === true) ?
-  //       <NepiIFTransform
-  //         transformNamespace={transform_topic}
-  //         title={"Camera Frame Transform"}
-  //         device_transform={true}
-  //         show_line={false}
-  //         show_config={false}
-  //         make_section={false}
-  //       />
-  //       : null }
-
-  //     </React.Fragment>
-  //   )
-  // }
 
   // Advertised type of a topic from the store's topic list, or null when the
   // list does not carry it (yet).
@@ -671,8 +600,12 @@ class Nepi_IF_ImageViewer extends Component {
       //const rect = canvas.getBoundingClientRect()
 
       const is_drag = this.state.mouse_drag
-      if (is_drag === true && allow_pan_zoom === true && namespace !== 'None'){
-          const drag_namespace = (this.props.mouse_drag_topic !== undefined && this.props.mouse_drag_topic != null) ? this.props.mouse_drag_topic : namespace
+      const drag_targets_enabled = (this.state.status_msg != null && this.state.status_msg.drag_targets_enabled === true)
+      if (is_drag === true && (allow_pan_zoom === true || drag_targets_enabled === true) && namespace !== 'None'){
+          var drag_namespace = (this.props.mouse_drag_topic !== undefined && this.props.mouse_drag_topic != null) ? this.props.mouse_drag_topic : namespace
+          if (drag_targets_enabled === true){
+            drag_namespace = namespace
+          }
 
 
           const start_pixel = this.state.pixel
@@ -733,10 +666,9 @@ class Nepi_IF_ImageViewer extends Component {
           const pt = 5
           if (dx <= pt && dy <= pt){
             var click_namespace = (this.props.mouse_click_topic !== undefined && this.props.mouse_click_topic != null) ? this.props.mouse_click_topic : namespace
+            // Click targets go to this image's own mouse event topic
             const status_msg = this.state.status_msg
-            // const num_crosshairs = status_msg.num_crosshairs
-            const click_crosshair_enabled = status_msg.click_crosshair_enabled
-            if (click_crosshair_enabled === true && status_msg != null){
+            if (status_msg != null && status_msg.click_targets_enabled === true){
               click_namespace = namespace
             }
             // const [r,g,b,a] = this.getPixelColor(canvas,x1, y1)
@@ -772,7 +704,9 @@ class Nepi_IF_ImageViewer extends Component {
           else {
             const window_namespace = (this.props.mouse_window_topic !== undefined && this.props.mouse_window_topic != null) ? this.props.mouse_window_topic : namespace
             const wt = Math.max(canvas.width, canvas.height) * 0.05
-            if (dx > wt && dy > wt && allow_pan_zoom === true){
+            // A drag that shaped a target is not also a zoom window
+            const drag_targets_enabled = (this.state.status_msg != null && this.state.status_msg.drag_targets_enabled === true)
+            if (dx > wt && dy > wt && allow_pan_zoom === true && drag_targets_enabled === false){
               // Send Mouse Window Event
               //sendImageWindowMsg(namespace + '/set_window',x1,x2,y1,y2)
               if (this.state.status_msg != null){
@@ -826,67 +760,6 @@ class Nepi_IF_ImageViewer extends Component {
   sendImageMouseEventMsg(namespace, image_topic, image_index, mouse_click, mouse_drag_start, mouse_drag_stop , mouse_window, status_msg, mouse_scroll = null, scroll_amount = 0 ) {
     if (mouse_click !== null){
         const status_msg = this.state.status_msg
-        // const num_crosshairs = status_msg.num_crosshairs
-        // const click_text_enabled = status_msg.click_text_enabled
-        // const click_crosshair_enabled = status_msg.click_crosshair_enabled
-        // const click_target_enabled = status_msg.click_target_enabled
-        // if (click_text_enabled === true && status_msg != null){
-        //     const name = 'click'
-        //     const width_px = status_msg.width_px
-        //     const height_px = status_msg.height_px
-        //     const width_deg = status_msg.width_deg
-        //     const height_deg = status_msg.height_deg
-        //     const x_pixel = mouse_click.x
-        //     const y_pixel = mouse_click.y
-        //     const x_ratio = x_pixel / (width_px)
-        //     const y_ratio = y_pixel / (height_px)
-        //     const x_offset_pixel = width_px/2 + (x_ratio - 0.5) * width_px
-        //     const y_offset_pixel = height_px/2 + (y_ratio - 0.5) * height_px
-        //     const x_offset_deg = width_deg/2 + (x_ratio - 0.5) * width_deg
-        //     const y_offset_deg = height_deg/2 + (y_ratio - 0.5) * height_deg
-        //     const r = status_msg.crosshairs_color_r
-        //     const g = status_msg.crosshairs_color_g
-        //     const b = status_msg.crosshairs_color_b
-        //     this.props.ros.sendImageCrosshairMsg(namespace.replace('/mouse_event','') + '/add_crosshair_ratios', name, x_pixel, y_pixel, x_ratio, y_ratio, x_offset_deg, y_offset_deg, x_offset_pixel, y_offset_pixel, r, g, b, '' )
-        // }
-        // if (click_crosshair_enabled === true && status_msg != null){
-        //     const name = 'click'
-        //     const width_px = status_msg.width_px
-        //     const height_px = status_msg.height_px
-        //     const width_deg = status_msg.width_deg
-        //     const height_deg = status_msg.height_deg
-        //     const x_pixel = mouse_click.x
-        //     const y_pixel = mouse_click.y
-        //     const x_ratio = x_pixel / (width_px)
-        //     const y_ratio = y_pixel / (height_px)
-        //     const x_offset_pixel = width_px/2 + (x_ratio - 0.5) * width_px
-        //     const y_offset_pixel = height_px/2 + (y_ratio - 0.5) * height_px
-        //     const x_offset_deg = width_deg/2 + (x_ratio - 0.5) * width_deg
-        //     const y_offset_deg = height_deg/2 + (y_ratio - 0.5) * height_deg
-        //     const r = status_msg.crosshairs_color_r
-        //     const g = status_msg.crosshairs_color_g
-        //     const b = status_msg.crosshairs_color_b
-        //     this.props.ros.sendImageCrosshairMsg(namespace.replace('/mouse_event','') + '/add_crosshair_ratios', name, x_pixel, y_pixel, x_ratio, y_ratio, x_offset_deg, y_offset_deg, x_offset_pixel, y_offset_pixel, r, g, b, '' )
-        // }
-        // else if (click_target_enabled === true && status_msg != null) {
-        //     const name = 'click'
-        //     const width_px = status_msg.width_px
-        //     const height_px = status_msg.height_px
-        //     const width_deg = status_msg.width_deg
-        //     const height_deg = status_msg.height_deg
-        //     const x_pixel = mouse_click.x
-        //     const y_pixel = mouse_click.y
-        //     const x_ratio = x_pixel / (width_px)
-        //     const y_ratio = y_pixel / (height_px)
-        //     const x_offset_pixel = width_px/2 + (x_ratio - 0.5) * width_px
-        //     const y_offset_pixel = height_px/2 + (y_ratio - 0.5) * height_px
-        //     const x_offset_deg = width_deg/2 + (x_ratio - 0.5) * width_deg
-        //     const y_offset_deg = height_deg/2 + (y_ratio - 0.5) * height_deg
-        //     const r = status_msg.crosshairs_color_r
-        //     const g = status_msg.crosshairs_color_g
-        //     const b = status_msg.crosshairs_color_b
-        //     this.props.ros.sendImageTargetMsg(namespace.replace('/mouse_event','') + '/add_target_ratios', name, x_pixel, y_pixel, x_ratio, y_ratio, x_offset_deg, y_offset_deg, x_offset_pixel, y_offset_pixel, r, g, b, '' )
-        // }
         
           this.props.ros.sendMouseClickEventMsg(namespace, image_topic, image_index, mouse_click, this.state.click_count, status_msg )
         
@@ -2394,346 +2267,273 @@ class Nepi_IF_ImageViewer extends Component {
 
   }
 
-  renderCrosshairsControls() {
-    const { sendTriggerMsg, sendBoolMsg } = this.props.ros
+  // Targets menu: one style lit at a time, like the Config/Render/NavPose/Overlays bar.
+  // The lit style is what a click or drag adds; targets of every style stay drawn.
+  // Controls shows the selected style's settings, which restyle its targets at once.
+  renderTargetsControls() {
+    const { sendTriggerMsg, sendBoolMsg, sendStringMsg } = this.props.ros
     const namespace = this.state.image_topic
-    // const show_overlay_controls = this.props.show_overlay_controls ? this.props.show_overlay_controls : true
-   
+
     if (this.state.status_msg !== null && namespace !== null){
       const message = this.state.status_msg
 
-      const crosshairs_enabled = message.crosshairs_enabled
-      const click_crosshair = message.click_crosshair_enabled && crosshairs_enabled === true
-      const crosshairs_size_ratio = message.crosshairs_size_ratio
-      const crosshairs_thickness_ratio = message.crosshairs_thickness_ratio
-      const crosshairs_text_ratio = message.crosshairs_text_ratio
-      const crosshair_names = message.overlay_crosshair_names && crosshairs_enabled === true
-      const crosshair_pixels = message.overlay_crosshair_pixels && crosshairs_enabled === true
-      const crosshair_degrees = message.overlay_crosshair_degrees && crosshairs_enabled === true
-      const crosshair_msgs = message.overlay_crosshair_text && crosshairs_enabled === true
-      
-      // const crosshairs_color_r = message.crosshairs_color_r
-      // const crosshairs_color_g = message.crosshairs_color_g
-      // const crosshairs_color_b = message.crosshairs_color_b
+      // Names of nepi_targets.TARGET_DISPLAY_TYPE_OPTIONS and TARGET_FRAME_OPTIONS as the menu shows them
+      const style_labels = {crosshair: 'Crosshair', reticle: 'Reticle', bbox: 'Bounding Box', box: 'Rectangle'}
+      const style_plurals = {crosshair: 'Crosshairs', reticle: 'Reticles', bbox: 'Bounding Boxes', box: 'Rectangles'}
+      const frame_labels = {source: 'Source', system: 'System', global: 'Global'}
 
-      
+      const targets_enabled = message.targets_enabled === true
+      const display_types = (message.targets_display_types != null) ? message.targets_display_types : []
+      const display_type = message.targets_display_type
+      const style_label = (style_labels[display_type] !== undefined) ? style_labels[display_type] : display_type
+      const style_plural = (style_plurals[display_type] !== undefined) ? style_plurals[display_type] : display_type
+      const frames = (message.targets_frames != null) ? message.targets_frames : []
+      const targets_frame = message.targets_frame
+      const show_controls = this.state.show_targets_controls === true
+
+      // Size sets a crosshair or reticle mark; a box is as big as its target
+      const has_size = (display_type === 'crosshair' || display_type === 'reticle')
+      // A rectangle is filled, so it has no line thickness
+      const has_thickness = (display_type !== 'box')
+
+      const click_targets = message.click_targets_enabled === true
+      const drag_targets = message.drag_targets_enabled === true
+      const multi_targets = message.multi_targets_enabled === true
+      const zoomed = message.zoom_ratio > 0.01
+
+      const show_name = message.show_targets_name === true
+      const show_frame = message.show_targets_frame === true
+      const show_pixel = message.show_targets_pixel === true
+      const show_source = message.show_targets_source_nav === true
+      const show_system = message.show_targets_system_nav === true
+      const show_global = message.show_targets_global_nav === true
+      const show_text = message.show_targets_text === true
 
       return (
 
         <Columns>
         <Column>
 
-      <Label title={"CROSSHAIR OVERLAYS"} />
+          <Label title={"TARGETS"} />
 
+          {/* Each style name sits over its own toggle; a rule sets the Controls switch apart from the styles */}
+          <div className="nepi-image-viewer__targets-row">
+
+            {display_types.map((type) => {
+              const lit = (targets_enabled === true && display_type === type)
+              const label = (style_labels[type] !== undefined) ? style_labels[type] : type
+              return (
+                <div key={type} className="nepi-image-viewer__targets-item">
+                  <Label title={label}>
+                    <AsyncToggle
+                      checked={lit}
+                      onClick={() => {
+                        if (lit === true) {
+                          sendBoolMsg(namespace + '/targets_enable', false)
+                        }
+                        else {
+                          sendStringMsg(namespace + '/set_targets_type', type)
+                          sendBoolMsg(namespace + '/targets_enable', true)
+                        }
+                      }}
+                    />
+                  </Label>
+                </div>
+              )
+            })}
+
+            <div className="nepi-image-viewer__targets-item nepi-image-viewer__targets-item--view">
+              <Label title={"Controls"}>
+                {/* react-toggle (not AsyncToggle): checked is local view state, already immediate -- no backend round trip to confirm. */}
+                <Toggle
+                  checked={show_controls}
+                  onClick={() => onChangeChangeStateValue.bind(this)("show_targets_controls", show_controls !== true)}>
+                </Toggle>
+              </Label>
+            </div>
+
+          </div>
+
+          {/* The frame each new target is locked to. A target keeps the frame it was made with, so a change here only affects targets made after it. */}
+          <Label title={"LOCK FRAME"} />
+
+          <div className="nepi-image-viewer__targets-row">
+
+            {frames.map((frame) => {
+              const lit = (targets_frame === frame)
+              const label = (frame_labels[frame] !== undefined) ? frame_labels[frame] : frame
+              return (
+                <div key={frame} className="nepi-image-viewer__targets-item">
+                  <Label title={label}>
+                    {/* One frame is always selected: a press on the lit one changes nothing, so its thumb returns at once. */}
+                    <AsyncToggle
+                      checked={lit}
+                      confirmTimeoutMs={(lit === true) ? 0 : undefined}
+                      onClick={() => {
+                        if (lit !== true) {
+                          sendStringMsg(namespace + '/set_targets_frame', frame)
+                        }
+                      }}
+                    />
+                  </Label>
+                </div>
+              )
+            })}
+
+          </div>
+
+          <div hidden={show_controls !== true}>
+
+            <div className="nepi-divider"/>
+
+            <Label title={String(style_label).toUpperCase() + " CONTROLS"} />
 
             <Columns>
             <Column>
-                
-                      <Label title={"Show Crosshairs"}>
-                      <AsyncToggle
-                        checked={crosshairs_enabled}
-                        onClick={() => sendBoolMsg(namespace + '/crosshairs_enable',!crosshairs_enabled)}
-                      /> 
-                    </Label>
 
-                </Column>
-                <Column>
+                {(has_size === true) ?
+                  <SliderAdjustment
+                      title={"Size"}
+                      msgType={"std_msgs/Float32"}
+                      adjustment={message.targets_size_ratio}
+                      topic={namespace + "/set_targets_size_ratio"}
+                      scaled={0.01}
+                      min={0}
+                      max={100}
+                      disabled={false}
+                      tooltip={"Target mark size"}
+                      noTextBox={true}
+                  />
+                : null }
 
-                </Column>
-              </Columns>
+                {(has_thickness === true) ?
+                  <SliderAdjustment
+                      title={"Thickness"}
+                      msgType={"std_msgs/Float32"}
+                      adjustment={message.targets_thickness_ratio}
+                      topic={namespace + "/set_targets_thickness_ratio"}
+                      scaled={0.01}
+                      min={0}
+                      max={100}
+                      disabled={false}
+                      tooltip={"Target line thickness"}
+                      noTextBox={true}
+                  />
+                : null }
 
-           
-                <Columns>
-                <Column>
+                  <SliderAdjustment
+                      title={"Text Size"}
+                      msgType={"std_msgs/Float32"}
+                      adjustment={message.targets_text_ratio}
+                      topic={namespace + "/set_targets_text_ratio"}
+                      scaled={0.01}
+                      min={0}
+                      max={100}
+                      disabled={false}
+                      tooltip={"Target text size"}
+                      noTextBox={true}
+                  />
 
-                       <SliderAdjustment
-                            title={"Crosshair Size"}
-                            msgType={"std_msgs/Float32"}
-                            adjustment={crosshairs_size_ratio}
-                            topic={namespace + "/set_crosshairs_size_ratio"}
-                            scaled={0.01}
-                            min={0}
-                            max={100}
-                            disabled={false}
-                            tooltip={"Overlay crosshair size controls"}
-                            noTextBox={true}
-                        />
+                  <SliderAdjustment
+                      title={"Transparency"}
+                      msgType={"std_msgs/Float32"}
+                      adjustment={message.targets_transparency_ratio}
+                      topic={namespace + "/set_targets_transparency_ratio"}
+                      scaled={0.01}
+                      min={0}
+                      max={100}
+                      disabled={false}
+                      tooltip={"Target transparency"}
+                      noTextBox={true}
+                  />
 
-                       <SliderAdjustment
-                            title={"Crosshair Thickness"}
-                            msgType={"std_msgs/Float32"}
-                            adjustment={crosshairs_thickness_ratio}
-                            topic={namespace + "/set_crosshairs_thickness_ratio"}
-                            scaled={0.01}
-                            min={0}
-                            max={100}
-                            disabled={false}
-                            tooltip={"Overlay crosshair thickness controls"}
-                            noTextBox={true}
-                        />
+                  <Label title={"Click Targets"}>
+                    <AsyncToggle
+                      disabled={zoomed}
+                      checked={click_targets}
+                      onClick={() => sendBoolMsg(namespace + '/click_targets_enable', !click_targets)}
+                    />
+                  </Label>
 
-                       <SliderAdjustment
-                            title={"Crosshair Text"}
-                            msgType={"std_msgs/Float32"}
-                            adjustment={crosshairs_text_ratio}
-                            topic={namespace + "/set_crosshairs_text_ratio"}
-                            scaled={0.01}
-                            min={0}
-                            max={100}
-                            disabled={false}
-                            tooltip={"Overlay crosshair text controls"}
-                            noTextBox={true}
-                        />
-                        
-                        <Label title={"Enable Click Crosshair"}>
-                              <AsyncToggle
-                                disabled={message.zoom_ratio > 0.01}
-                                checked={click_crosshair}
-                                onClick={() => sendBoolMsg(namespace + '/click_crosshair_enable',!click_crosshair)}
-                              /> 
-                            </Label>
+                  <Label title={"Drag Targets"}>
+                    <AsyncToggle
+                      disabled={zoomed}
+                      checked={drag_targets}
+                      onClick={() => sendBoolMsg(namespace + '/drag_targets_enable', !drag_targets)}
+                    />
+                  </Label>
 
+                  <Label title={"Multi Targets"}>
+                    <AsyncToggle
+                      checked={multi_targets}
+                      onClick={() => sendBoolMsg(namespace + '/multi_targets_enable', !multi_targets)}
+                    />
+                  </Label>
 
+            </Column>
+            <Column>
 
+                  <Label title={"Show Name"}>
+                    <AsyncToggle
+                      checked={show_name}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_name', !show_name)}
+                    />
+                  </Label>
 
+                  <Label title={"Show Frame"}>
+                    <AsyncToggle
+                      checked={show_frame}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_frame', !show_frame)}
+                    />
+                  </Label>
 
-                </Column>
-                <Column>
+                  <Label title={"Show Pixel"}>
+                    <AsyncToggle
+                      checked={show_pixel}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_pixel', !show_pixel)}
+                    />
+                  </Label>
 
-                            <Label title={"   Show Names"}>
-                              <AsyncToggle
-                                disabled={crosshairs_enabled === false}
-                                checked={crosshair_names}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_crosshair_names',!crosshair_names)}
-                              /> 
-                            </Label>
+                  <Label title={"Show Source Nav"}>
+                    <AsyncToggle
+                      checked={show_source}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_source', !show_source)}
+                    />
+                  </Label>
 
-                          <Label title={"   Show Pixels"}>
-                              <AsyncToggle
-                                disabled={crosshairs_enabled === false}
-                                checked={crosshair_pixels}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_crosshair_pixels',!crosshair_pixels)}
-                              /> 
-                            </Label>
+                  <Label title={"Show System Nav"}>
+                    <AsyncToggle
+                      checked={show_system}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_system', !show_system)}
+                    />
+                  </Label>
 
-                            <Label title={"   Show Degs"}>
-                              <AsyncToggle
-                                disabled={crosshairs_enabled === false}
-                                checked={crosshair_degrees}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_crosshair_degrees',!crosshair_degrees)}
-                              /> 
-                            </Label>
+                  <Label title={"Show Global Nav"}>
+                    <AsyncToggle
+                      checked={show_global}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_global', !show_global)}
+                    />
+                  </Label>
 
-        
-                            <Label title={"   Show Msgs"}>
-                              <AsyncToggle
-                                disabled={crosshairs_enabled === false}
-                                checked={crosshair_msgs}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_crosshair_text',!crosshair_msgs)}
-                              /> 
-                            </Label>
+                  <Label title={"Show Msgs"}>
+                    <AsyncToggle
+                      checked={show_text}
+                      onClick={() => sendBoolMsg(namespace + '/show_targets_text', !show_text)}
+                    />
+                  </Label>
 
-                </Column>
-              </Columns>
+            </Column>
+            </Columns>
 
+            <ButtonMenu>
+              <Button onClick={() => sendStringMsg(namespace + "/clear_targets_type", display_type)}>{"Clear " + style_plural}</Button>
+              <Button onClick={() => sendTriggerMsg(namespace + "/clear_targets")}>{"Clear All Targets"}</Button>
+            </ButtonMenu>
 
-
-
-                <Columns>
-                <Column>
-                                    
-                        <ButtonMenu>
-                          <Button onClick={() => sendTriggerMsg( namespace + "/clear_crosshairs")}>{"Clear Crosshairs"}</Button>
-                        </ButtonMenu>  
-                </Column>
-                <Column>
-
-                </Column>
-              </Columns>
-                
-    
-
-                
-
-      </Column>
-      </Columns>
-      )
-    }
-    else {
-      return (
-        <Columns>
-        <Column>
+          </div>
 
         </Column>
         </Columns>
-      )
-
-    }
-
-  }
-
-  renderTargetsControls() {
-    const { sendTriggerMsg, sendBoolMsg } = this.props.ros
-    const namespace = this.state.image_topic
-    // const show_overlay_controls = this.props.show_overlay_controls ? this.props.show_overlay_controls : true
-   
-    if (this.state.status_msg !== null && namespace !== null){
-      const message = this.state.status_msg
-
-      const targets_enabled = message.targets_enabled
-      const click_target = message.click_target_enabled && targets_enabled === true
-      const targets_size_ratio = message.targets_size_ratio
-      const targets_thickness_ratio = message.targets_thickness_ratio
-      const targets_text_ratio = message.targets_text_ratio
-      const target_names = message.overlay_target_names && targets_enabled === true
-      const target_pixels = message.overlay_target_pixels && targets_enabled === true
-      const target_degrees = message.overlay_target_degrees && targets_enabled === true
-      const target_msgs = message.overlay_target_text && targets_enabled === true
-      
-      // const targets_color_r = message.targets_color_r
-      // const targets_color_g = message.targets_color_g
-      // const targets_color_b = message.targets_color_b
-
-      
-
-      return (
-
-        <Columns>
-        <Column>
-
-      <Label title={"TARGET OVERLAYS"} />
-
-
-            <Columns>
-            <Column>
-                
-                      <Label title={"Show Targets"}>
-                      <AsyncToggle
-                        checked={targets_enabled}
-                        onClick={() => sendBoolMsg(namespace + '/targets_enable',!targets_enabled)}
-                      /> 
-                    </Label>
-
-                </Column>
-                <Column>
-
-                </Column>
-              </Columns>
-
-
-                <Columns>
-                <Column>
-
-                       <SliderAdjustment
-                            title={"Target Size"}
-                            msgType={"std_msgs/Float32"}
-                            adjustment={targets_size_ratio}
-                            topic={namespace + "/set_targets_size_ratio"}
-                            scaled={0.01}
-                            min={0}
-                            max={100}
-                            disabled={false}
-                            tooltip={"Overlay target size controls"}
-                            noTextBox={true}
-                        />
-
-                       <SliderAdjustment
-                            title={"Target Thickness"}
-                            msgType={"std_msgs/Float32"}
-                            adjustment={targets_thickness_ratio}
-                            topic={namespace + "/set_targets_thickness_ratio"}
-                            scaled={0.01}
-                            min={0}
-                            max={100}
-                            disabled={false}
-                            tooltip={"Overlay target thickness controls"}
-                            noTextBox={true}
-                        />
-
-                       <SliderAdjustment
-                            title={"Target Text"}
-                            msgType={"std_msgs/Float32"}
-                            adjustment={targets_text_ratio}
-                            topic={namespace + "/set_targets_text_ratio"}
-                            scaled={0.01}
-                            min={0}
-                            max={100}
-                            disabled={false}
-                            tooltip={"Overlay target text controls"}
-                            noTextBox={true}
-                        />
-                        
-                        <Label title={"Enable Click Target"}>
-                              <AsyncToggle
-                                disabled={message.zoom_ratio > 0.01}
-                                checked={click_target}
-                                onClick={() => sendBoolMsg(namespace + '/click_target_enable',!click_target)}
-                              /> 
-                            </Label>
-
-
-
-
-
-                </Column>
-                <Column>
-
-                            <Label title={"   Show Names"}>
-                              <AsyncToggle
-                                disabled={targets_enabled === false}
-                                checked={target_names}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_target_names',!target_names)}
-                              /> 
-                            </Label>
-
-                          <Label title={"   Show Pixels"}>
-                              <AsyncToggle
-                                disabled={targets_enabled === false}
-                                checked={target_pixels}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_target_pixels',!target_pixels)}
-                              /> 
-                            </Label>
-
-                            <Label title={"   Show Degs"}>
-                              <AsyncToggle
-                                disabled={targets_enabled === false}
-                                checked={target_degrees}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_target_degrees',!target_degrees)}
-                              /> 
-                            </Label>
-
-        
-                            <Label title={"   Show Msgs"}>
-                              <AsyncToggle
-                                disabled={targets_enabled === false}
-                                checked={target_msgs}
-                                onClick={() => sendBoolMsg(namespace + '/overlay_target_text',!target_msgs)}
-                              /> 
-                            </Label>
-
-                </Column>
-              </Columns>
-
-
-
-
-                            <Columns>
-                <Column>
-                                    
-                      <ButtonMenu>
-                          <Button onClick={() => sendTriggerMsg( namespace + "/clear_targets")}>{"Clear Targets"}</Button>
-                        </ButtonMenu>   
-                </Column>
-                <Column>
-
-                </Column>
-              </Columns>
-                
-
-                
-
-      </Column>
-      </Columns>
       )
     }
     else {
@@ -2881,8 +2681,7 @@ class Nepi_IF_ImageViewer extends Component {
     const show_render_controls = (this.props.show_render_controls !== undefined) ? this.props.show_render_controls && show_image_controls: show_image_controls
     const show_overlay_controls = (this.props.show_overlay_controls !== undefined) ? this.props.show_overlay_controls && show_image_controls: show_image_controls
     const show_overlay_text = (this.props.show_overlay_text !== undefined) ? this.props.show_overlay_text  && show_overlay_controls === true: true
-    const show_overlay_crosshairs = (this.props.show_overlay_crosshairs !== undefined) ? this.props.show_overlay_crosshairs && show_overlay_controls === true : true
-    const show_overlay_targets = (this.props.show_overlay_targets !== undefined) ? this.props.show_overlay_targets   && show_overlay_controls === true : true
+    const show_overlay_targets = (this.props.show_overlay_targets !== undefined) ? this.props.show_overlay_targets && show_overlay_controls === true : true
 
     const selected_control = this.state.selected_control
     const show_info = selected_control === 'INFO' && (userRestricted.indexOf('DATA-IMAGE-INFO-VIEW') === -1)
@@ -3185,17 +2984,8 @@ class Nepi_IF_ImageViewer extends Component {
                                   {}
                                 </div>
 
-                                <div style={{ width: '30%' }}>
-                                   {(show_overlay_crosshairs === true) ? this.renderCrosshairsControls() : null}
-                                </div>
-
-                                <div style={{ width: '3%' }}>
-                                  {}
-                                </div>
-
-                                <div style={{ width: '30%' }}>
+                                <div style={{ width: '63%' }}>
                                    {(show_overlay_targets === true) ? this.renderTargetsControls() : null}
-
                                 </div>
                 
                           </div>

@@ -19,9 +19,9 @@
  */
 
 /*
-  Nepi_IF_ImageViewer: the tools row above the image and the canvas the
-  stream is drawn on. The viewer's dividers, rows and scroll boxes are the
-  shared classes in layout.css.
+  Nepi_IF_ImageViewer: the tools row above the image, the canvas the
+  stream is drawn on, and the overlays panel's Targets row. The viewer's
+  dividers, rows and scroll boxes are the shared classes in layout.css.
 */
 
 .nepi-image-viewer__tools {
@@ -58,6 +58,42 @@
 
 .nepi-image-viewer__tools .nepi-button-menu {
   margin-top: 0;
+}
+
+/* The overlays panel's Targets row: a toggle per target style, then the
+   Controls switch. Label gives its name and its control half the row each,
+   control at the right end, which put every toggle against the next
+   style's name. Here each style is a column, its name centered over its
+   own toggle, with a wide gap to the next one; a narrow window wraps whole
+   columns, never a name. The descendant rules name two classes, to outrank
+   Label's own. */
+.nepi-image-viewer__targets-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--nepi-space-large);
+}
+
+.nepi-image-viewer__targets-item .nepi-label {
+  flex-direction: column;
+}
+
+.nepi-image-viewer__targets-item .nepi-label__title {
+  flex: none;
+  white-space: nowrap;
+  margin-bottom: var(--nepi-space-xs);
+}
+
+.nepi-image-viewer__targets-item .nepi-label__content {
+  flex: none;
+}
+
+/* The Controls switch shows the selected style's settings rather than
+   picking a style, so a rule sets it apart. The rule is on its Label, not
+   the item, so it spans the name and toggle and not Label's top margin,
+   and it wraps with the switch. */
+.nepi-image-viewer__targets-item--view .nepi-label {
+  border-left: var(--nepi-border-width) solid var(--nepi-color-divider);
+  padding-left: var(--nepi-space-large);
 }
 
 .nepi-image-viewer__canvas {
